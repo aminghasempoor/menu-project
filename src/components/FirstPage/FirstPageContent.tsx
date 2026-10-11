@@ -1,14 +1,15 @@
+"use client";
 import Image from "next/image";
 import backGround from "/public/random.jpg";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useUser } from "@/lib/utils/useUser";
+import { useVenue } from "@/components/VenueProvider";
 import AddresIconLight from "/public/AddressLight.svg";
 
 const FirstPageContent = () => {
     const t = useTranslations("FirstPage");
-    const user = useUser((state) => state.user);
+    const user = useVenue();
     return (
         <motion.div
             className="relative w-full h-screen overflow-hidden z-50"

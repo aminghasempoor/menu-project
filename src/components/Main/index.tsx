@@ -1,5 +1,5 @@
 import { CardItems } from "@/components/Main/CardItems";
-import { Food } from "@/lib/utils/useMenuStore";
+import { Food } from "@/lib/utils/menuTypes";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import RecommendedItemDialog from "@/components/Main/RecommendedItemDialog";

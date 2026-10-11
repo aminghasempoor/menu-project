@@ -1,44 +1,30 @@
 "use client";
+import type { MenuCategory } from "@/lib/utils/menuTypes";
 import { Banner } from "@/components/Banner";
 import { Main } from "@/components/Main";
 import ContactMapSection from "@/core/SimpleMap";
 import CustomerReview from "@/components/CustomerReview";
 import { ScrollToTopButton } from "@/core/ScrollToTopButton";
-import { useGetRestaurant } from "@/lib/hooks/useGetRestaurant";
-import { useUser } from "@/lib/utils/useUser";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import LoadingSection from "@/components/CaffeMenuPage/LoadingSection";
-import ErrorSection from "@/components/CaffeMenuPage/ErrorSection";
-import EmptySection from "@/components/CaffeMenuPage/EmptySection";
+import { useVenue } from "@/components/VenueProvider";
 import { motion } from "framer-motion";
+import ErrorSection from "./ErrorSection";
+import EmptySection from "./EmptySection";
 
-export function RestaurantMenuPage() {
-    const { menu, isLoading, error } = useGetRestaurant();
-    const user = useUser((state) => state.user);
-    const router = useRouter();
+export function MenuPage({ menu }: { menu: MenuCategory[] | null }) {
+    const user = useVenue();
 
-    useEffect(() => {
-        if (!user) {
-            router.push("/");
-        }
-    }, [user, router]);
-
-    if (isLoading) {
-        return <LoadingSection />;
-    }
-
-    if (error || !user) {
+    if (menu === null || !user) {
         return <ErrorSection />;
     }
 
-    if (!menu || menu.length === 0) {
+    if (menu.length === 0) {
         return <EmptySection />;
     }
+
     return (
         <>
             <motion.div initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                <Banner />
+                <Banner names={menu.map((c) => c.name_fa)} />
             </motion.div>
 
             {menu.map((item, index) => (

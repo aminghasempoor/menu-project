@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 
-export function BannerCarousel() {
+export function BannerCarousel({ names: menuNames }: { names: string[] }) {
     const pathname = usePathname();
     const locales = ["en", "fa"];
     const segments = pathname.split("/").filter(Boolean);
@@ -14,8 +14,6 @@ export function BannerCarousel() {
     const ref = useRef<HTMLDivElement>(null);
     const [isSticky, setIsSticky] = useState(false);
     const [height, setHeight] = useState(0);
-
-    const [menuNames, setMenuNames] = useState<string[]>([]);
 
     useEffect(() => {
         if (ref.current) {
@@ -33,18 +31,6 @@ export function BannerCarousel() {
 
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    useEffect(() => {
-        const stored = localStorage.getItem("banner");
-        if (stored) {
-            try {
-                const parsed = JSON.parse(stored) as string[];
-                setMenuNames(parsed);
-            } catch {
-                setMenuNames([]);
-            }
-        }
     }, []);
 
     return (

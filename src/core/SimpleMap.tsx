@@ -4,7 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { MapPin, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useUser } from "@/lib/utils/useUser";
+import { useVenue } from "@/components/VenueProvider";
 import markerIconPng from "/public/marker.svg";
 
 const markerIcon = new L.Icon({
@@ -16,7 +16,7 @@ const markerIcon = new L.Icon({
 
 export default function ContactMapSection() {
     const t = useTranslations("ContactUs");
-    const user = useUser((state) => state.user);
+    const user = useVenue();
     const lat = user?.lat;
     const lng = user?.lng;
 

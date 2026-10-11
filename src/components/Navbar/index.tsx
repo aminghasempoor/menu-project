@@ -3,13 +3,13 @@ import LanguageSwitcher from "@/core/LanguageToggleButton";
 import { ModeToggle } from "@/core/ThemeToggleButton";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { useUser } from "@/lib/utils/useUser";
+import { useVenue } from "@/components/VenueProvider";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export function Navbar() {
     const { theme } = useTheme();
-    const user = useUser((state) => state.user);
+    const user = useVenue();
     const [menuType, setMenuType] = useState<string | null>(null);
     const router = useRouter();
 

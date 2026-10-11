@@ -54,8 +54,6 @@ export default function UserSettings() {
         } catch (error) {
             console.log(error);
             setApiError(t("error_msg"));
-        } finally {
-            throw new Error("error");
         }
     };
 

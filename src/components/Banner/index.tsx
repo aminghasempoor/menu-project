@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { BannerCarousel } from "@/components/Banner/BannerCarousel";
 
-export function Banner() {
+export function Banner({ names }: { names: string[] }) {
     const t = useTranslations("Banner");
     return (
         <div className="flex flex-col justify-center items-center gap-y-6 px-5 py-10">
@@ -14,7 +14,7 @@ export function Banner() {
             {/*    />*/}
             {/*    <Search className="absolute right-4 top-1/2 -translate-y-1/2" size={20} />*/}
             {/*</div>*/}
-            <BannerCarousel />
+            <BannerCarousel names={names} />
         </div>
     );
 }

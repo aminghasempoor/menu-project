@@ -22,7 +22,7 @@ type LoginFormType = z.infer<ReturnType<typeof loginFormSchema>>;
 
 export function LoginForm() {
     const t = useTranslations();
-    const { setToken, getUser } = useUserStore();
+    const { getUser } = useUserStore();
     const requestServer = useRequest({ notification: true });
     const form = useForm({
         resolver: zodResolver(loginFormSchema(t)),
@@ -35,7 +35,7 @@ export function LoginForm() {
 
     async function onSubmit(values: LoginFormType) {
         try {
-            const response = (await requestServer(GET_LOGIN_ROUTE, "post", {
+            await requestServer(GET_LOGIN_ROUTE, "post", {
                 data: {
                     username: values.user_name,
                     password: values.password,
@@ -43,8 +43,7 @@ export function LoginForm() {
                 success: {
                     notification: { show: true },
                 },
-            })) as { data: { data: { token: string } } };
-            setToken(response.data.data.token);
+            });
             await getUser();
         } catch (error) {
             console.log(error);

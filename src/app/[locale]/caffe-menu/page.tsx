@@ -1,9 +1,6 @@
-import { CaffeMenuPage } from "@/components/CaffeMenuPage";
+import { MenuPage } from "@/components/MenuPage";
+import { getMenu } from "@/lib/server/venue";
 
-export default function CaffeHome() {
-    return (
-        <>
-            <CaffeMenuPage />
-        </>
-    );
+export default async function CaffeHome() {
+    return <MenuPage menu={await getMenu(1)} />;
 }

@@ -49,7 +49,7 @@ const defaultOptions: RequestOptions = {
 
 const useRequest = (initOptions: RequestOptions = {}) => {
     const t = useTranslations();
-    const { token, clearToken } = useUserStore();
+    const clearSession = useUserStore((state) => state.clearSession);
     const { pushToastList, dismissToastList } = ToastStore();
 
     function requestServer(url: string, method: string = "get", options?: RequestOptions) {
@@ -65,11 +65,14 @@ const useRequest = (initOptions: RequestOptions = {}) => {
                     headers: {
                         ...(_options.requestOptions?.headers || {}),
                         ...(isFormData ? {} : { "Content-Type": "application/json" }), // فقط اگه FormData نیست
-                        authorization: `Bearer ${token}`,
                     },
                 },
             };
         }
+
+        // authenticated calls go through the Next proxy, which adds the token from the httpOnly cookie
+        const base = process.env.NEXT_PUBLIC_API_URL;
+        if (_options.auth && base && url.startsWith(base)) url = "/api/proxy" + url.slice(base.length);
 
         const showFailed = (_options.notification ?? true) && (_options.failed?.notification?.show ?? true);
 
@@ -90,7 +93,7 @@ const useRequest = (initOptions: RequestOptions = {}) => {
             })
             .catch((error) => {
                 if (error.response) {
-                    errorResponse(pushToastList, dismissToastList, error.response, clearToken, t, showFailed);
+                    errorResponse(pushToastList, dismissToastList, error.response, clearSession, t, showFailed);
                 } else if (error.request) {
                     errorRequest(dismissToastList, t, showFailed);
                 } else {
