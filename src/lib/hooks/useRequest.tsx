@@ -47,16 +47,14 @@ const defaultOptions: RequestOptions = {
     },
 };
 
-const useRequest = (initOptions: RequestOptions) => {
+const useRequest = (initOptions: RequestOptions = {}) => {
     const t = useTranslations();
     const { token, clearToken } = useUserStore();
     const { pushToastList, dismissToastList } = ToastStore();
 
-    // Merge options with default options
-    let _options = { ...defaultOptions, ...initOptions };
-
     function requestServer(url: string, method: string = "get", options?: RequestOptions) {
-        _options = { ..._options, ...options };
+        // merged per call so options from one request never leak into the next
+        let _options: RequestOptions = { ...defaultOptions, ...initOptions, ...options };
 
         if (_options.auth) {
             const isFormData = _options.data instanceof FormData;
@@ -73,51 +71,33 @@ const useRequest = (initOptions: RequestOptions) => {
             };
         }
 
-        return new Promise((resolve) => {
-            if (
-                (_options.notification ?? true) &&
-                (_options.failed?.notification?.show ?? true) &&
-                (_options.pending ?? true)
-            ) {
-                dismissToastList(["pending", "warning", "error", "success"]);
-                Notifications(pushToastList, "pending", t);
-            }
+        const showFailed = (_options.notification ?? true) && (_options.failed?.notification?.show ?? true);
 
-            axios({
-                url: url,
-                method: method,
-                data: _options.data,
-                ..._options.requestOptions,
+        if (showFailed && (_options.pending ?? true)) {
+            dismissToastList(["pending", "warning", "error", "success"]);
+            Notifications(pushToastList, "pending", t);
+        }
+
+        return axios({
+            url: url,
+            method: method,
+            data: _options.data,
+            ..._options.requestOptions,
+        })
+            .then((response) => {
+                successRequest(pushToastList, dismissToastList, response, t, _options);
+                return response;
             })
-                .then((response) => {
-                    successRequest(pushToastList, dismissToastList, response, t, _options);
-                    resolve(response);
-                })
-                .catch((error) => {
-                    if (error.response) {
-                        errorResponse(
-                            pushToastList,
-                            dismissToastList,
-                            error.response,
-                            clearToken,
-                            t,
-                            (_options.notification ?? true) && (_options.failed?.notification?.show ?? true)
-                        );
-                    } else if (error.request) {
-                        errorRequest(
-                            dismissToastList,
-                            t,
-                            (_options.notification ?? true) && (_options.failed?.notification?.show ?? true)
-                        );
-                    } else {
-                        errorSetting(
-                            dismissToastList,
-                            t,
-                            (_options.notification ?? true) && (_options.failed?.notification?.show ?? true)
-                        );
-                    }
-                });
-        });
+            .catch((error) => {
+                if (error.response) {
+                    errorResponse(pushToastList, dismissToastList, error.response, clearToken, t, showFailed);
+                } else if (error.request) {
+                    errorRequest(dismissToastList, t, showFailed);
+                } else {
+                    errorSetting(dismissToastList, t, showFailed);
+                }
+                throw error; // callers' try/catch now actually runs
+            });
     }
 
     return requestServer;

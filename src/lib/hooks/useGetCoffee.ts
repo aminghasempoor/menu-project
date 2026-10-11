@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { MenuCategory, useMenuStore } from "@/lib/utils/useMenuStore ";
+import { MenuCategory, useMenuStore } from "@/lib/utils/useMenuStore";
 import useRequest from "@/lib/hooks/useRequest";
 import { GET_COFFEE_MENU } from "@/lib/utils/apiRoutes";
 import { useUser } from "@/lib/utils/useUser";

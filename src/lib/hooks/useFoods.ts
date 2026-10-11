@@ -20,7 +20,6 @@ interface ApiResponse {
 const useFoods = () => {
     const requestServer = useRequest({ notification: false, auth: true });
 
-    // @ts-ignore - no type for response
     const fetcher = (url: string) => requestServer(url).then((res: ApiResponse) => res.data.data);
 
     const { data, error, isLoading, mutate } = useSWR<Food[]>(

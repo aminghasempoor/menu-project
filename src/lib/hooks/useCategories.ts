@@ -19,7 +19,6 @@ const useCategories = () => {
     const requestServer = useRequest({ notification: false, auth: true });
 
     const fetcher = (url: string) =>
-        // @ts-expect-error typing will be fixed later
         requestServer(url).then((res: ApiResponse) => res.data.data);
 
     const { data, error, isLoading, mutate } = useSWR<Category[]>(
