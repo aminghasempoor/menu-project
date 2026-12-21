@@ -24,24 +24,31 @@ export default function CustomerReviewComponent() {
     const matches = data.filter((review) => {
         if (rating && review.stars !== Number(rating)) return false;
         const name = review.customer_name?.trim() || t("guest");
-        return !term || name.toLocaleLowerCase(locale).includes(term)
-            || review.description?.toLocaleLowerCase(locale).includes(term);
+        return (
+            !term ||
+            name.toLocaleLowerCase(locale).includes(term) ||
+            review.description?.toLocaleLowerCase(locale).includes(term)
+        );
     });
     const scored = data.filter(({ stars }) => validScore(stars));
-    const average = scored.length
-        ? scored.reduce((sum, review) => sum + review.stars, 0) / scored.length
-        : null;
+    const average = scored.length ? scored.reduce((sum, review) => sum + review.stars, 0) / scored.length : null;
 
     return (
         <section aria-labelledby="reviews-title" className="space-y-5">
-            <h2 id="reviews-title" className="text-2xl font-bold tracking-tight sm:text-3xl">{t("reviews")}</h2>
+            <h2 id="reviews-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
+                {t("reviews")}
+            </h2>
             {isLoading ? (
                 <ReviewSkeleton />
             ) : error ? (
                 <div className="rounded-3xl border bg-card p-6 text-center">
                     <p role="alert">{reviews("loadError")}</p>
-                    <Button type="button" disabled={isValidating} onClick={() => void mutate()}
-                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none">
+                    <Button
+                        type="button"
+                        disabled={isValidating}
+                        onClick={() => void mutate()}
+                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none"
+                    >
                         {isValidating ? t("loading") : t("retry")}
                     </Button>
                 </div>
@@ -61,7 +68,9 @@ export default function CustomerReviewComponent() {
                                 <p className="flex items-center gap-2 text-3xl font-semibold tabular-nums">
                                     <Star aria-hidden className="size-6 fill-current text-primary" />
                                     {average.toLocaleString(locale, { maximumFractionDigits: 1 })}
-                                    <span className="text-sm text-muted-foreground">/ {(5).toLocaleString(locale)}</span>
+                                    <span className="text-sm text-muted-foreground">
+                                        / {(5).toLocaleString(locale)}
+                                    </span>
                                 </p>
                             )}
                         </div>
@@ -85,7 +94,9 @@ export default function CustomerReviewComponent() {
                         >
                             <option value="">{reviews("allRatings")}</option>
                             {[5, 4, 3, 2, 1].map((stars) => (
-                                <option key={stars} value={stars}>{t("score", { stars })}</option>
+                                <option key={stars} value={stars}>
+                                    {t("score", { stars })}
+                                </option>
                             ))}
                         </select>
                         <Button
@@ -103,25 +114,46 @@ export default function CustomerReviewComponent() {
                         </Button>
                     </div>
                     <p role="status" className="text-sm text-muted-foreground">
-                        {matches.length ? reviews("results", { count: matches.length, total: data.length }) : reviews("noMatches")}
+                        {matches.length
+                            ? reviews("results", { count: matches.length, total: data.length })
+                            : reviews("noMatches")}
                     </p>
                     <ul className="grid gap-4 lg:grid-cols-2 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
                         {matches.map((review) => (
-                            <li key={review.id} className="min-w-0 space-y-4 rounded-3xl border bg-card p-5 text-card-foreground [overflow-wrap:anywhere]">
+                            <li
+                                key={review.id}
+                                className="min-w-0 space-y-4 rounded-3xl border bg-card p-5 text-card-foreground [overflow-wrap:anywhere]"
+                            >
                                 <div className="flex flex-wrap items-center justify-between gap-3">
-                                    <bdi className="min-w-0 font-semibold">{review.customer_name?.trim() || t("guest")}</bdi>
+                                    <bdi className="min-w-0 font-semibold">
+                                        {review.customer_name?.trim() || t("guest")}
+                                    </bdi>
                                     {validScore(review.stars) ? (
-                                        <span role="img" aria-label={t("score", { stars: review.stars })} className="flex gap-1">
+                                        <span
+                                            role="img"
+                                            aria-label={t("score", { stars: review.stars })}
+                                            className="flex gap-1"
+                                        >
                                             {[1, 2, 3, 4, 5].map((n) => (
-                                                <Star key={n} aria-hidden className={n <= review.stars
-                                                    ? "size-4 fill-current text-primary"
-                                                    : "size-4 text-muted-foreground"} />
+                                                <Star
+                                                    key={n}
+                                                    aria-hidden
+                                                    className={
+                                                        n <= review.stars
+                                                            ? "size-4 fill-current text-primary"
+                                                            : "size-4 text-muted-foreground"
+                                                    }
+                                                />
                                             ))}
                                         </span>
-                                    ) : <span className="text-sm text-muted-foreground">{reviews("unavailable")}</span>}
+                                    ) : (
+                                        <span className="text-sm text-muted-foreground">{reviews("unavailable")}</span>
+                                    )}
                                 </div>
                                 {review.description?.trim() && (
-                                    <p dir="auto" className="whitespace-pre-wrap leading-7">{review.description}</p>
+                                    <p dir="auto" className="whitespace-pre-wrap leading-7">
+                                        {review.description}
+                                    </p>
                                 )}
                             </li>
                         ))}

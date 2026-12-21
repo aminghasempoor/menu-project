@@ -9,7 +9,7 @@ import { useEditCategoryStore } from "@/lib/utils/useEditCategoryStore";
 import { EditItem } from "./Edit";
 
 export function EditController() {
-    const id = useEditCategoryStore((state) => state.isOpen ? state.id : null);
+    const id = useEditCategoryStore((state) => (state.isOpen ? state.id : null));
     const [attempt, setAttempt] = useState(0);
     if (id === null) return null;
     return <CategoryDetails key={`${id}-${attempt}`} id={id} retry={() => setAttempt((n) => n + 1)} />;
@@ -26,26 +26,41 @@ function CategoryDetails({ id, retry }: { id: number; retry: () => void }) {
     }
 
     return (
-        <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
-            <DialogContent aria-describedby={undefined} onCloseAutoFocus={(event) => {
-                event.preventDefault();
-                if (!useEditCategoryStore.getState().isOpen) {
-                    (document.getElementById(`category-row-${id}`) ?? document.getElementById("category-search"))?.focus();
-                }
-            }} className="w-[92vw] max-w-sm rounded-3xl bg-card p-5 text-card-foreground sm:rounded-3xl">
+        <Dialog
+            open
+            onOpenChange={(open) => {
+                if (!open) close();
+            }}
+        >
+            <DialogContent
+                aria-describedby={undefined}
+                onCloseAutoFocus={(event) => {
+                    event.preventDefault();
+                    if (!useEditCategoryStore.getState().isOpen) {
+                        (
+                            document.getElementById(`category-row-${id}`) ?? document.getElementById("category-search")
+                        )?.focus();
+                    }
+                }}
+                className="w-[92vw] max-w-sm rounded-3xl bg-card p-5 text-card-foreground sm:rounded-3xl"
+            >
                 <DialogTitle>{t("editCategory")}</DialogTitle>
                 {loading ? (
                     <p role="status" className="flex items-center gap-2">
                         <Loader2 aria-hidden className="size-5 text-primary motion-safe:animate-spin" />
                         {t("loading")}
                     </p>
-                ) : <p role="alert">{t("detailError")}</p>}
+                ) : (
+                    <p role="alert">{t("detailError")}</p>
+                )}
                 <div className="flex flex-wrap justify-end gap-2">
                     <Button type="button" className="min-h-11 rounded-full" variant="outline" onClick={close}>
                         {t("close")}
                     </Button>
                     {!loading && (
-                        <Button type="button" className="min-h-11 rounded-full" onClick={retry}>{t("retry")}</Button>
+                        <Button type="button" className="min-h-11 rounded-full" onClick={retry}>
+                            {t("retry")}
+                        </Button>
                     )}
                 </div>
             </DialogContent>

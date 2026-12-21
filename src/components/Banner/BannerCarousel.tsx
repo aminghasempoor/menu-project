@@ -28,8 +28,8 @@ export function BannerCarousel({ categories }: { categories: Category[] }) {
                 if (sections[mid].getBoundingClientRect().top <= margin + 2) first = mid;
                 else last = mid - 1;
             }
-            const atEnd = window.scrollY > 0 &&
-                window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+            const atEnd =
+                window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
             setActiveId(sections[atEnd ? sections.length - 1 : first].id);
         };
         const schedule = () => {
@@ -82,7 +82,10 @@ export function BannerCarousel({ categories }: { categories: Category[] }) {
             aria-label={t("title")}
             className="sticky top-0 z-20 mb-6 border-b border-border bg-background/95 text-foreground backdrop-blur-md"
         >
-            <div ref={rail} className="page-gutter flex gap-2 overflow-x-auto overscroll-x-contain py-3 [scrollbar-width:thin]">
+            <div
+                ref={rail}
+                className="page-gutter flex gap-2 overflow-x-auto overscroll-x-contain py-3 [scrollbar-width:thin]"
+            >
                 {categories.map(({ id, title }, index) => (
                     <button
                         key={id}

@@ -50,7 +50,8 @@ export function LoginForm() {
     const PasswordIcon = showPassword ? EyeOff : Eye;
     const inputClass = "h-12 rounded-xl border-input bg-card px-3.5 md:text-base motion-reduce:transition-none";
     const headingClass = "font-serif tracking-tight rtl:font-doran rtl:tracking-normal rtl:leading-relaxed";
-    const entrance = "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:[animation-duration:450ms]";
+    const entrance =
+        "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:[animation-duration:450ms]";
 
     return (
         <div className="grid min-h-svh grid-rows-[auto_1fr] bg-background font-sans text-foreground rtl:font-pinar md:grid-cols-[42%_1fr] md:grid-rows-1 lg:grid-cols-2">
@@ -64,14 +65,28 @@ export function LoginForm() {
                     className="-z-20 object-cover motion-safe:animate-in motion-safe:zoom-in-[1.06] motion-safe:[animation-duration:1600ms]"
                 />
                 <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#211109cf,transparent_42%,#190e09f5)]" />
-                <Link href="/" dir="ltr" className="flex min-h-11 items-center gap-2.5 rounded-lg font-serif text-3xl tracking-tight focus-visible:outline">
-                    <svg aria-hidden className="size-10 text-orange-200" viewBox="0 0 42 42" stroke="currentColor" strokeLinecap="round" fill="none" strokeWidth="2.1">
+                <Link
+                    href="/"
+                    dir="ltr"
+                    className="flex min-h-11 items-center gap-2.5 rounded-lg font-serif text-3xl tracking-tight focus-visible:outline"
+                >
+                    <svg
+                        aria-hidden
+                        className="size-10 text-orange-200"
+                        viewBox="0 0 42 42"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        fill="none"
+                        strokeWidth="2.1"
+                    >
                         <path d="M4 29a17 17 0 0 1 34 0ZM2 34h38M21 12v-2m-3 0h6M10 29a11 11 0 0 1 22 0M16 29a5 5 0 0 1 10 0" />
                         <path d="M6 9l2 2M34 11l2-2M21 2v3" />
                     </svg>
                     Menulita
                 </Link>
-                <p className={`${headingClass} ${entrance} max-w-[10em] text-balance text-4xl drop-shadow-md md:text-[clamp(42px,5vw,80px)] md:leading-[1.15]`}>
+                <p
+                    className={`${headingClass} ${entrance} max-w-[10em] text-balance text-4xl drop-shadow-md md:text-[clamp(42px,5vw,80px)] md:leading-[1.15]`}
+                >
                     {t("LoginPage.tagline")}
                 </p>
             </div>
@@ -98,7 +113,14 @@ export function LoginForm() {
                                 <FormItem>
                                     <FormLabel>{t("LoginPage.user_name")}</FormLabel>
                                     <FormControl>
-                                        <Input {...field} dir="ltr" autoComplete="username" autoCapitalize="none" spellCheck={false} className={inputClass} />
+                                        <Input
+                                            {...field}
+                                            dir="ltr"
+                                            autoComplete="username"
+                                            autoCapitalize="none"
+                                            spellCheck={false}
+                                            className={inputClass}
+                                        />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -121,7 +143,9 @@ export function LoginForm() {
                                         </FormControl>
                                         <button
                                             type="button"
-                                            aria-label={t(showPassword ? "LoginPage.hidePassword" : "LoginPage.showPassword")}
+                                            aria-label={t(
+                                                showPassword ? "LoginPage.hidePassword" : "LoginPage.showPassword"
+                                            )}
                                             onClick={() => setShowPassword((visible) => !visible)}
                                             className="absolute right-0.5 top-0.5 grid size-11 place-items-center rounded-xl hover:bg-accent focus-visible:outline"
                                         >
@@ -132,14 +156,18 @@ export function LoginForm() {
                                 </FormItem>
                             )}
                         />
-                        <p role="alert" className="mt-4 text-sm text-destructive empty:hidden">{errorMessage}</p>
+                        <p role="alert" className="mt-4 text-sm text-destructive empty:hidden">
+                            {errorMessage}
+                        </p>
                         <Button
                             disabled={form.formState.isSubmitting}
                             type="submit"
                             aria-label={t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}
                             className="mt-6 h-12 w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 motion-reduce:transition-none"
                         >
-                            <span role="status">{t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}</span>
+                            <span role="status">
+                                {t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}
+                            </span>
                             {!form.formState.isSubmitting && <ArrowRight aria-hidden className="rtl:rotate-180" />}
                         </Button>
                     </form>

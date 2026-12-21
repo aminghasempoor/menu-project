@@ -39,9 +39,10 @@ export default function ItemPanel(props: PanelProps) {
 
     function restoreFocus(event: Event) {
         if (!props.isEdit) return;
-        const row = useEditItemStore.getState().id === null
-            ? document.getElementById("item-search")
-            : document.getElementById(`item-row-${id}`);
+        const row =
+            useEditItemStore.getState().id === null
+                ? document.getElementById("item-search")
+                : document.getElementById(`item-row-${id}`);
         if (row) {
             event.preventDefault();
             row.focus();
@@ -67,8 +68,13 @@ export default function ItemPanel(props: PanelProps) {
         </Button>
     );
     const close = (
-        <Button type="button" variant="ghost" size="icon" aria-label={t("close")}
-            className="size-11 rounded-full bg-muted motion-reduce:transition-none">
+        <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t("close")}
+            className="size-11 rounded-full bg-muted motion-reduce:transition-none"
+        >
             <X aria-hidden />
         </Button>
     );
@@ -78,8 +84,11 @@ export default function ItemPanel(props: PanelProps) {
         return (
             <Dialog open={open} onOpenChange={changeOpen}>
                 {!props.isEdit && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-                <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}
-                    className="flex max-h-[90dvh] max-w-[min(94vw,48rem)] flex-col gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:rounded-3xl">
+                <DialogContent
+                    aria-describedby={undefined}
+                    onCloseAutoFocus={restoreFocus}
+                    className="flex max-h-[90dvh] max-w-[min(94vw,48rem)] flex-col gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:rounded-3xl"
+                >
                     <div className={header}>
                         <DialogTitle className="text-xl">{title}</DialogTitle>
                         <DialogClose asChild>{close}</DialogClose>
@@ -95,8 +104,11 @@ export default function ItemPanel(props: PanelProps) {
     return (
         <Drawer open={open} onOpenChange={changeOpen} shouldScaleBackground={false}>
             {!props.isEdit && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
-            <DrawerContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}
-                className="mx-auto max-h-[92dvh] w-full max-w-md rounded-t-3xl bg-card text-card-foreground">
+            <DrawerContent
+                aria-describedby={undefined}
+                onCloseAutoFocus={restoreFocus}
+                className="mx-auto max-h-[92dvh] w-full max-w-md rounded-t-3xl bg-card text-card-foreground"
+            >
                 <div className={header}>
                     <DrawerTitle>{title}</DrawerTitle>
                     <DrawerClose asChild>{close}</DrawerClose>

@@ -71,14 +71,28 @@ const DeleteForm = ({ user, onDeleted }: RowActionsProps & { onDeleted: () => vo
                         {t("delete_description", { username: `\u2068${user.username}\u2069` })}
                     </DialogDescription>
                 </DialogHeader>
-                {failed && <p role="alert" className="text-sm text-destructive">{t("deleteError")}</p>}
+                {failed && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {t("deleteError")}
+                    </p>
+                )}
                 <div className="flex flex-wrap justify-end gap-2 border-t pt-4" aria-busy={loading}>
-                    <Button type="button" variant="outline" onClick={() => changeOpen(false)} disabled={loading}
-                        className="min-h-11 rounded-full motion-reduce:transition-none">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => changeOpen(false)}
+                        disabled={loading}
+                        className="min-h-11 rounded-full motion-reduce:transition-none"
+                    >
                         {t("cancel")}
                     </Button>
-                    <Button type="button" variant="destructive" onClick={handleDelete} disabled={loading}
-                        className="min-h-11 rounded-full motion-reduce:transition-none">
+                    <Button
+                        type="button"
+                        variant="destructive"
+                        onClick={handleDelete}
+                        disabled={loading}
+                        className="min-h-11 rounded-full motion-reduce:transition-none"
+                    >
                         {loading ? t("deleting") : t("delete")}
                     </Button>
                 </div>

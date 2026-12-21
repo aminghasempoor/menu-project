@@ -6,7 +6,14 @@ import { isAxiosError } from "axios";
 import { toast } from "@/hooks/use-toast";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import useRequest from "@/lib/hooks/useRequest";
@@ -14,9 +21,15 @@ import type { User } from "@/lib/hooks/useUserManagement";
 import { GET_USERS } from "@/lib/utils/apiRoutes";
 
 const fields = [
-    ["username", "text"], ["name_fa", "text"], ["password", "password"],
-    ["email", "email"], ["phone_number", "tel"], ["telephone", "tel"],
-    ["address", "text"], ["lat", "text"], ["lng", "text"],
+    ["username", "text"],
+    ["name_fa", "text"],
+    ["password", "password"],
+    ["email", "email"],
+    ["phone_number", "tel"],
+    ["telephone", "tel"],
+    ["address", "text"],
+    ["lat", "text"],
+    ["lng", "text"],
 ] as const;
 type Values = Record<(typeof fields)[number][0], string>;
 
@@ -31,15 +44,26 @@ export default function UserDialog({ user, children, onSaved }: Props) {
     const id = useId();
     const [open, setOpen] = useState(false);
     const request = useRequest({ auth: true, notification: false });
-    const { register, reset, handleSubmit, setError, formState: { isSubmitting, errors } } = useForm<Values>();
+    const {
+        register,
+        reset,
+        handleSubmit,
+        setError,
+        formState: { isSubmitting, errors },
+    } = useForm<Values>();
 
     function changeOpen(next: boolean) {
         if (isSubmitting) return;
         reset({
-            username: user?.username ?? "", name_fa: user?.name_fa ?? "", password: "",
-            email: user?.email ?? "", phone_number: user?.phone_number ?? "",
-            telephone: user?.telephone ?? "", address: user?.address ?? "",
-            lat: user?.lat ?? "", lng: user?.lng ?? "",
+            username: user?.username ?? "",
+            name_fa: user?.name_fa ?? "",
+            password: "",
+            email: user?.email ?? "",
+            phone_number: user?.phone_number ?? "",
+            telephone: user?.telephone ?? "",
+            address: user?.address ?? "",
+            lat: user?.lat ?? "",
+            lng: user?.lng ?? "",
         });
         setOpen(next);
     }
@@ -91,9 +115,16 @@ export default function UserDialog({ user, children, onSaved }: Props) {
                             const fieldId = `${id}-${name}`;
                             const error = errors[name]?.message;
                             return (
-                                <div key={name} className={`min-w-0 space-y-2 ${name === "password" || name === "address" ? "sm:col-span-2" : ""}`}>
+                                <div
+                                    key={name}
+                                    className={`min-w-0 space-y-2 ${name === "password" || name === "address" ? "sm:col-span-2" : ""}`}
+                                >
                                     <Label htmlFor={fieldId}>{t(name)}</Label>
-                                    <Input id={fieldId} type={type} required={!optional} readOnly={isSubmitting}
+                                    <Input
+                                        id={fieldId}
+                                        type={type}
+                                        required={!optional}
+                                        readOnly={isSubmitting}
                                         dir={name === "name_fa" || name === "address" ? "auto" : "ltr"}
                                         autoComplete={name === "password" ? "new-password" : "off"}
                                         aria-invalid={!!error}
@@ -101,13 +132,26 @@ export default function UserDialog({ user, children, onSaved }: Props) {
                                         className="h-11 rounded-xl bg-background motion-reduce:transition-none"
                                         {...register(name, {
                                             required: optional ? false : t("required"),
-                                            validate: (value) => optional || name === "password" || !!value.trim() || t("required"),
-                                            minLength: name === "password" ? { value: 8, message: t("passwordHint") } : undefined,
-                                            pattern: name === "email" ? { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("invalid_email") } : undefined,
+                                            validate: (value) =>
+                                                optional || name === "password" || !!value.trim() || t("required"),
+                                            minLength:
+                                                name === "password"
+                                                    ? { value: 8, message: t("passwordHint") }
+                                                    : undefined,
+                                            pattern:
+                                                name === "email"
+                                                    ? {
+                                                          value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                                          message: t("invalid_email"),
+                                                      }
+                                                    : undefined,
                                         })}
                                     />
                                     {(error || name === "password") && (
-                                        <p id={fieldId + "-hint"} className={`text-sm [overflow-wrap:anywhere] ${error ? "text-destructive" : "text-muted-foreground"}`}>
+                                        <p
+                                            id={fieldId + "-hint"}
+                                            className={`text-sm [overflow-wrap:anywhere] ${error ? "text-destructive" : "text-muted-foreground"}`}
+                                        >
                                             {error || t("passwordHint")}
                                         </p>
                                     )}
@@ -115,11 +159,26 @@ export default function UserDialog({ user, children, onSaved }: Props) {
                             );
                         })}
                     </div>
-                    {errors.root && <p role="alert" className="text-sm text-destructive">{errors.root.message}</p>}
+                    {errors.root && (
+                        <p role="alert" className="text-sm text-destructive">
+                            {errors.root.message}
+                        </p>
+                    )}
                     <div className="flex flex-wrap justify-end gap-2 border-t pt-4">
-                        <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => changeOpen(false)}
-                            className="min-h-11 rounded-full motion-reduce:transition-none">{t("cancel")}</Button>
-                        <Button type="submit" disabled={isSubmitting} className="min-h-11 rounded-full motion-reduce:transition-none">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            disabled={isSubmitting}
+                            onClick={() => changeOpen(false)}
+                            className="min-h-11 rounded-full motion-reduce:transition-none"
+                        >
+                            {t("cancel")}
+                        </Button>
+                        <Button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="min-h-11 rounded-full motion-reduce:transition-none"
+                        >
                             {isSubmitting ? t("saving") : t(user ? "save_change" : "add_user")}
                         </Button>
                     </div>

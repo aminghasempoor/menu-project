@@ -41,9 +41,12 @@ export function createBasket(venueId: number, storage: StorageAccess = () => win
     const key = `menulita:basket:v1:${venueId}`;
     const valid = z.array(line).refine((items) => {
         const { count, total } = basketTotals(items);
-        return items.every((item) => item.user_id === venueId) &&
+        return (
+            items.every((item) => item.user_id === venueId) &&
             new Set(items.map((item) => item.id)).size === items.length &&
-            Number.isSafeInteger(count) && Number.isSafeInteger(total);
+            Number.isSafeInteger(count) &&
+            Number.isSafeInteger(total)
+        );
     });
 
     return createStore<Basket>((set, get) => {
@@ -60,10 +63,11 @@ export function createBasket(venueId: number, storage: StorageAccess = () => win
         }
 
         function adjust(id: number, delta: 1 | -1) {
-            save(get().items.map((item) => item.id === id
-                ? { ...item, quantity: item.quantity + delta }
-                : item
-            ).filter((item) => item.quantity > 0));
+            save(
+                get()
+                    .items.map((item) => (item.id === id ? { ...item, quantity: item.quantity + delta } : item))
+                    .filter((item) => item.quantity > 0)
+            );
         }
 
         return {
@@ -84,7 +88,7 @@ export function createBasket(venueId: number, storage: StorageAccess = () => win
                 const { items } = get();
                 const current = items.find((item) => item.id === food.id);
                 const next = { ...food, quantity: (current?.quantity ?? 0) + 1 };
-                save(current ? items.map((item) => item === current ? next : item) : [...items, next]);
+                save(current ? items.map((item) => (item === current ? next : item)) : [...items, next]);
             },
             increment: (id) => adjust(id, 1),
             decrement: (id) => adjust(id, -1),

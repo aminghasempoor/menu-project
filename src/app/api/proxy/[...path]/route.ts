@@ -24,7 +24,7 @@ async function handler(req: NextRequest, { params }: { params: Promise<{ path: s
             duplex: "half",
             cache: "no-store",
         } as RequestInit);
-        console.log("Up",up);
+        console.log("Up", up);
     } catch {
         return NextResponse.json({}, { status: 502 }); // Laravel unreachable
     }

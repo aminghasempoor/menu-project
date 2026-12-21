@@ -30,7 +30,10 @@ function Navigation({ compact = false }: { compact?: boolean }) {
                     {!compact && "Menulita"}
                 </Link>
                 {isMobile && (
-                    <Dialog.Close aria-label={t("close")} className="grid size-11 place-items-center rounded-full hover:bg-white/10 focus-visible:outline">
+                    <Dialog.Close
+                        aria-label={t("close")}
+                        className="grid size-11 place-items-center rounded-full hover:bg-white/10 focus-visible:outline"
+                    >
                         <X aria-hidden className="size-5" />
                     </Dialog.Close>
                 )}
@@ -67,7 +70,9 @@ export function DashboardSidebar({ trigger }: { trigger: RefObject<HTMLButtonEle
 
     if (!isMobile) {
         return (
-            <aside className={`sticky top-0 hidden h-dvh shrink-0 overflow-hidden motion-safe:transition-[width] md:block ${open ? "w-60" : "w-[4.25rem]"}`}>
+            <aside
+                className={`sticky top-0 hidden h-dvh shrink-0 overflow-hidden motion-safe:transition-[width] md:block ${open ? "w-60" : "w-[4.25rem]"}`}
+            >
                 <Navigation compact={!open} />
             </aside>
         );

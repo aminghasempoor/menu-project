@@ -24,17 +24,22 @@ export function useUserManagement() {
     const request = useRequest({ auth: true, notification: false });
     const key = role === "admin" && username ? ["dashboard-users", username] : null;
 
-    return useSWR<User[]>(key, async () => {
-        const response = await request(GET_USERS);
-        const users = response.data?.data;
-        if (!Array.isArray(users) || users.some((user) =>
-            !Number.isInteger(user?.id) || typeof user.username !== "string"
-        )) {
-            throw new Error("Invalid users response");
+    return useSWR<User[]>(
+        key,
+        async () => {
+            const response = await request(GET_USERS);
+            const users = response.data?.data;
+            if (
+                !Array.isArray(users) ||
+                users.some((user) => !Number.isInteger(user?.id) || typeof user.username !== "string")
+            ) {
+                throw new Error("Invalid users response");
+            }
+            return users;
+        },
+        {
+            revalidateOnFocus: false,
+            shouldRetryOnError: false,
         }
-        return users;
-    }, {
-        revalidateOnFocus: false,
-        shouldRetryOnError: false,
-    });
+    );
 }

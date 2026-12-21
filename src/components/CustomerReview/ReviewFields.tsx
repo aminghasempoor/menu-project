@@ -21,7 +21,10 @@ export default function ReviewFields() {
                                 <legend className="font-semibold">{t("rating")}</legend>
                                 <div className="mt-2 flex">
                                     {[1, 2, 3, 4, 5].map((score) => (
-                                        <label key={score} className="relative grid size-11 cursor-pointer place-items-center">
+                                        <label
+                                            key={score}
+                                            className="relative grid size-11 cursor-pointer place-items-center"
+                                        >
                                             <input
                                                 type="radio"
                                                 className="peer sr-only"
@@ -36,9 +39,11 @@ export default function ReviewFields() {
                                             <span className="rounded-full p-2 motion-safe:transition-transform motion-safe:duration-150 motion-safe:peer-checked:scale-110 peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
                                                 <Star
                                                     aria-hidden
-                                                    className={score <= field.value
-                                                        ? "size-6 fill-current text-primary"
-                                                        : "size-6 text-muted-foreground"}
+                                                    className={
+                                                        score <= field.value
+                                                            ? "size-6 fill-current text-primary"
+                                                            : "size-6 text-muted-foreground"
+                                                    }
                                                 />
                                             </span>
                                         </label>

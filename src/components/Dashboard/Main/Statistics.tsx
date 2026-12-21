@@ -28,7 +28,10 @@ export function Statistics({ foodViews }: { foodViews: FoodView[] }) {
             ) : (
                 <p className="my-8 text-sm text-muted-foreground">{t("staffEmpty")}</p>
             )}
-            <Link href="/dashboard/items" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-primary hover:underline focus-visible:outline">
+            <Link
+                href="/dashboard/items"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-primary hover:underline focus-visible:outline"
+            >
                 {t("items")}
                 <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" />
             </Link>

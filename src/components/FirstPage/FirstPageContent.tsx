@@ -85,14 +85,18 @@ const FirstPageContent = () => {
                             <a className={contactLink} href={`mailto:${email}`}>
                                 <Mail aria-hidden size={16} className="shrink-0 text-[#efbf80]" />
                                 <span className="sr-only">{t("contact")} </span>
-                                <bdi dir="ltr" className="[overflow-wrap:anywhere]">{email}</bdi>
+                                <bdi dir="ltr" className="[overflow-wrap:anywhere]">
+                                    {email}
+                                </bdi>
                             </a>
                         )}
                         {phone && (
                             <a className={contactLink} href={`tel:${phone.replace(/[\s()-]/g, "")}`}>
                                 <Phone aria-hidden size={16} className="shrink-0 text-[#efbf80]" />
                                 <span className="sr-only">{t("number")} </span>
-                                <bdi dir="ltr" className="[overflow-wrap:anywhere]">{phone}</bdi>
+                                <bdi dir="ltr" className="[overflow-wrap:anywhere]">
+                                    {phone}
+                                </bdi>
                             </a>
                         )}
                     </motion.address>

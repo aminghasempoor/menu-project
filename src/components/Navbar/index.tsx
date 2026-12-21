@@ -19,7 +19,10 @@ export function Navbar() {
 
     return (
         <header className="page-gutter flex flex-wrap items-center justify-between gap-x-1 gap-y-2 min-[360px]:gap-3 border-b border-current/10 bg-background py-4 text-foreground">
-            <Link href="/" className="venue-title inline-flex min-h-11 min-w-11 max-w-full items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <Link
+                href="/"
+                className="venue-title inline-flex min-h-11 min-w-11 max-w-full items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
                 {logo ? (
                     <Image
                         src={logo}

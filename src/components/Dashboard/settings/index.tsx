@@ -63,18 +63,28 @@ export default function UserSettings() {
     };
 
     return (
-        <section aria-labelledby="settings-title" className="mx-auto grid max-w-5xl items-start gap-5 lg:grid-cols-5 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
+        <section
+            aria-labelledby="settings-title"
+            className="mx-auto grid max-w-5xl items-start gap-5 lg:grid-cols-5 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]"
+        >
             <h2 id="settings-title" className="text-2xl font-bold tracking-tight sm:text-3xl lg:col-span-5">
                 {t("title")}
             </h2>
-            <section aria-labelledby="profile-title" className="min-w-0 rounded-3xl border bg-card p-5 text-card-foreground sm:p-6 lg:col-span-2">
-                <h3 id="profile-title" className="text-lg font-semibold">{t("profile")}</h3>
+            <section
+                aria-labelledby="profile-title"
+                className="min-w-0 rounded-3xl border bg-card p-5 text-card-foreground sm:p-6 lg:col-span-2"
+            >
+                <h3 id="profile-title" className="text-lg font-semibold">
+                    {t("profile")}
+                </h3>
                 <dl className="mt-2 divide-y">
-                    {([
-                        ["user_name", user.username],
-                        ["email", user.email],
-                        ["phone_number", user.phone_number],
-                    ] as const).map(([label, value]) => (
+                    {(
+                        [
+                            ["user_name", user.username],
+                            ["email", user.email],
+                            ["phone_number", user.phone_number],
+                        ] as const
+                    ).map(([label, value]) => (
                         <div key={label} className="space-y-1 py-4 last:pb-0">
                             <dt className="text-sm text-muted-foreground">{t(label)}</dt>
                             <dd className="font-medium [overflow-wrap:anywhere]">
@@ -89,23 +99,36 @@ export default function UserSettings() {
                 </dl>
             </section>
 
-            <form aria-labelledby="password-title" noValidate onChange={() => setFeedback(null)}
-                onSubmit={handleSubmit(onSubmit)} aria-busy={isSubmitting}
-                className="min-w-0 space-y-5 rounded-3xl border bg-card p-5 text-card-foreground sm:p-6 lg:col-span-3">
-                <h3 id="password-title" className="text-lg font-semibold">{t("changePassword")}</h3>
-                <p className="text-sm text-muted-foreground" id="password-hint">{t("password_min_length")}</p>
+            <form
+                aria-labelledby="password-title"
+                noValidate
+                onChange={() => setFeedback(null)}
+                onSubmit={handleSubmit(onSubmit)}
+                aria-busy={isSubmitting}
+                className="min-w-0 space-y-5 rounded-3xl border bg-card p-5 text-card-foreground sm:p-6 lg:col-span-3"
+            >
+                <h3 id="password-title" className="text-lg font-semibold">
+                    {t("changePassword")}
+                </h3>
+                <p className="text-sm text-muted-foreground" id="password-hint">
+                    {t("password_min_length")}
+                </p>
                 {(["current_password", "new_password", "confirm_password"] as const).map((name) => {
                     const error = errors[name];
                     const Icon = visible[name] ? EyeOff : Eye;
                     const confirm = name === "confirm_password";
                     return (
                         <div key={name} className="space-y-2">
-                            <label htmlFor={name} className="block text-sm font-medium">{t(name)}</label>
+                            <label htmlFor={name} className="block text-sm font-medium">
+                                {t(name)}
+                            </label>
                             <div className="relative">
                                 <input
                                     {...register(name, {
                                         required: t("required"),
-                                        minLength: confirm ? undefined : { value: 8, message: t("password_min_length") },
+                                        minLength: confirm
+                                            ? undefined
+                                            : { value: 8, message: t("password_min_length") },
                                         validate: (value, values) =>
                                             !confirm || value === values.new_password || t("passwords_do_not_match"),
                                     })}
@@ -129,16 +152,26 @@ export default function UserSettings() {
                                 </button>
                             </div>
                             {error && (
-                                <p id={name + "-error"} role="alert" className="text-sm text-destructive [overflow-wrap:anywhere]">
+                                <p
+                                    id={name + "-error"}
+                                    role="alert"
+                                    className="text-sm text-destructive [overflow-wrap:anywhere]"
+                                >
                                     {error.message}
                                 </p>
                             )}
                         </div>
                     );
                 })}
-                {feedback === "error" && <p role="alert" className="text-sm text-destructive">{t("error_msg")}</p>}
+                {feedback === "error" && (
+                    <p role="alert" className="text-sm text-destructive">
+                        {t("error_msg")}
+                    </p>
+                )}
                 {feedback === "success" && (
-                    <p role="status" className="text-sm font-medium">{t("password_changed_successfully")}</p>
+                    <p role="status" className="text-sm font-medium">
+                        {t("password_changed_successfully")}
+                    </p>
                 )}
                 <button
                     type="submit"

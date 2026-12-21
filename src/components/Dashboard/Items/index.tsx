@@ -80,7 +80,10 @@ export function ItemsComponent() {
             ) : errorFoods ? (
                 <div className="rounded-3xl border bg-card p-6 text-center">
                     <p role="alert">{t("loadError")}</p>
-                    <Button className="mt-4 min-h-11 rounded-full motion-reduce:transition-none" onClick={() => void mutateFoods()}>
+                    <Button
+                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none"
+                        onClick={() => void mutateFoods()}
+                    >
                         {t("retry")}
                     </Button>
                 </div>
@@ -90,7 +93,9 @@ export function ItemsComponent() {
                 </p>
             ) : (
                 <>
-                    <p role="status" className="text-sm text-muted-foreground">{t("count", { count: matches.length })}</p>
+                    <p role="status" className="text-sm text-muted-foreground">
+                        {t("count", { count: matches.length })}
+                    </p>
                     <ul className="divide-y rounded-3xl border bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
                         {matches.map((food) => (
                             <li key={food.id} className="p-1">

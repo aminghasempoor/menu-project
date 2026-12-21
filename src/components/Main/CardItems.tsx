@@ -19,7 +19,11 @@ export function CardItems({ food, ...props }: FoodDetailsProps & { food: Food })
     return (
         <div className="relative h-full">
             {isDesktop ? <DialogContentComponent {...props} /> : <DrawerContentComponent {...props} />}
-            <div className={props.recommended ? "absolute bottom-5 end-5 sm:bottom-6 sm:end-6" : "absolute bottom-5 end-5"}>
+            <div
+                className={
+                    props.recommended ? "absolute bottom-5 end-5 sm:bottom-6 sm:end-6" : "absolute bottom-5 end-5"
+                }
+            >
                 <BasketControls food={food} title={props.title} />
             </div>
         </div>

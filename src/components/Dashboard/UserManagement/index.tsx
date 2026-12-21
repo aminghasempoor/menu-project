@@ -24,8 +24,11 @@ export default function UserManagementComponent() {
             {error ? (
                 <div className="rounded-3xl border bg-card p-6 text-center">
                     <p role="alert">{t("loadError")}</p>
-                    <Button disabled={isValidating} onClick={() => void mutate()}
-                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none">
+                    <Button
+                        disabled={isValidating}
+                        onClick={() => void mutate()}
+                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none"
+                    >
                         {isValidating ? common("loading") : common("retry")}
                     </Button>
                 </div>

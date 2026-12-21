@@ -28,8 +28,14 @@ export default function DeleteItem() {
     }
 
     return (
-        <Button type="button" id="delete_item" variant="destructive" onClick={remove}
-            disabled={isLoadingData} className="min-h-11 rounded-full motion-reduce:transition-none">
+        <Button
+            type="button"
+            id="delete_item"
+            variant="destructive"
+            onClick={remove}
+            disabled={isLoadingData}
+            className="min-h-11 rounded-full motion-reduce:transition-none"
+        >
             {t("delete_item")}
         </Button>
     );

@@ -69,7 +69,10 @@ export function CategoryComponent() {
             ) : errorCategories ? (
                 <div className="rounded-3xl border bg-card p-6 text-center">
                     <p role="alert">{t("loadError")}</p>
-                    <Button className="mt-4 min-h-11 rounded-full motion-reduce:transition-none" onClick={() => void mutateCategories()}>
+                    <Button
+                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none"
+                        onClick={() => void mutateCategories()}
+                    >
                         {t("retry")}
                     </Button>
                 </div>
@@ -79,7 +82,9 @@ export function CategoryComponent() {
                 </p>
             ) : (
                 <>
-                    <p role="status" className="text-sm text-muted-foreground">{t("count", { count: matches.length })}</p>
+                    <p role="status" className="text-sm text-muted-foreground">
+                        {t("count", { count: matches.length })}
+                    </p>
                     <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
                         {matches.map((category) => (
                             <li key={category.id} className="min-w-0">

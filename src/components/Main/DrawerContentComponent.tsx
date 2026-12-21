@@ -2,12 +2,26 @@ import { useState } from "react";
 import Image from "next/image";
 import { Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
+import {
+    Drawer,
+    DrawerClose,
+    DrawerContent,
+    DrawerDescription,
+    DrawerTitle,
+    DrawerTrigger,
+} from "@/components/ui/drawer";
 import { CardContentComponent } from "./CardContentComponent";
 import { RecommendedItem } from "./RecommendedItem";
 import type { FoodDetailsProps } from "./CardItems";
 
-export function DrawerContentComponent({ picture, title, description, ingredients, price, recommended }: FoodDetailsProps) {
+export function DrawerContentComponent({
+    picture,
+    title,
+    description,
+    ingredients,
+    price,
+    recommended,
+}: FoodDetailsProps) {
     const t = useTranslations("Items");
     const badge = useTranslations("RecommendedItem");
     const [failedPicture, setFailedPicture] = useState<string | null>(null);
@@ -50,7 +64,11 @@ export function DrawerContentComponent({ picture, title, description, ingredient
                         <DrawerTitle className="text-3xl font-bold leading-snug">
                             <bdi>{title}</bdi>
                         </DrawerTitle>
-                        <DrawerDescription className={description ? "mt-3 whitespace-pre-line font-pinar text-base leading-7" : "sr-only"}>
+                        <DrawerDescription
+                            className={
+                                description ? "mt-3 whitespace-pre-line font-pinar text-base leading-7" : "sr-only"
+                            }
+                        >
                             <bdi>{description || title}</bdi>
                         </DrawerDescription>
                         {ingredients?.trim() && (

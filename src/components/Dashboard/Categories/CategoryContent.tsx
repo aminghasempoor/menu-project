@@ -24,9 +24,7 @@ export function CategoryContent({ category, admin }: { category: Category; admin
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1 [overflow-wrap:anywhere]">
                 <bdi className="font-semibold">{primary}</bdi>
-                {secondary && secondary !== primary && (
-                    <bdi className="text-sm text-muted-foreground">{secondary}</bdi>
-                )}
+                {secondary && secondary !== primary && <bdi className="text-sm text-muted-foreground">{secondary}</bdi>}
                 {admin && category.username && <bdi className="text-sm font-medium">{category.username}</bdi>}
             </span>
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground group-hover:bg-primary group-hover:text-primary-foreground motion-safe:transition-colors">

@@ -20,7 +20,11 @@ export const RegisterFormSchema = (t: (key: string, params?: Record<string, unkn
     });
 export const CustomerReviewSchema = (t: (key: string) => string) =>
     z.object({
-        stars: z.number().int().min(1, { message: t("choose_rating") }).max(5),
+        stars: z
+            .number()
+            .int()
+            .min(1, { message: t("choose_rating") })
+            .max(5),
         description: z.string().max(255, { message: t("comment_limit") }),
     });
 export const itemImageTypes = ["image/jpeg", "image/jpg", "image/png", "image/svg+xml", "image/webp"];
@@ -28,27 +32,39 @@ export const itemImageTypes = ["image/jpeg", "image/jpg", "image/png", "image/sv
 export const addItemSchema = (t: (key: string, params?: TranslationValues) => string, editing = false) =>
     z.object({
         name: z.string().max(255, { message: t("fieldLimit") }),
-        name_fa: z.string().trim().min(1, { message: t("required") }).max(255, { message: t("fieldLimit") }),
+        name_fa: z
+            .string()
+            .trim()
+            .min(1, { message: t("required") })
+            .max(255, { message: t("fieldLimit") }),
         price: z
             .string()
             .regex(/^\d+$/, { message: t("price_should_be_number") })
             .min(1, { message: t("required") }),
-        ingredients: z.string().trim().min(1, { message: t("required") }).max(255, { message: t("fieldLimit") }),
+        ingredients: z
+            .string()
+            .trim()
+            .min(1, { message: t("required") })
+            .max(255, { message: t("fieldLimit") }),
         description: z.string().max(255, { message: t("fieldLimit") }),
         menu_type: z.string().nullable(),
         is_recommended: z.boolean().or(z.string().transform((val) => val === "true" || val === "1")),
-        image: z.custom<File | string | undefined>(
-            (value) => (editing && (value === undefined || typeof value === "string")) || value instanceof File,
-            { message: t("upload_image_err") }
-        ).refine(
-            (value) => !(value instanceof File) || itemImageTypes.includes(value.type.toLowerCase()),
-            { message: t("imageFormat") }
-        ),
+        image: z
+            .custom<File | string | undefined>(
+                (value) => (editing && (value === undefined || typeof value === "string")) || value instanceof File,
+                { message: t("upload_image_err") }
+            )
+            .refine((value) => !(value instanceof File) || itemImageTypes.includes(value.type.toLowerCase()), {
+                message: t("imageFormat"),
+            }),
         category_id: z.string().min(1, { message: t("required") }),
     });
 export const addCategorySchema = (t: (key: string, params?: TranslationValues) => string) =>
     z.object({
-        name_fa: z.string().trim().min(1, { message: t("required") }),
+        name_fa: z
+            .string()
+            .trim()
+            .min(1, { message: t("required") }),
         name: z.string(),
     });
 export const OtpFormSchema = (t: (key: string) => string) =>

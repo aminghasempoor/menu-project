@@ -6,7 +6,8 @@ import { useRef } from "react";
 import { useBasket } from "@/components/BasketProvider";
 import type { Food } from "@/lib/utils/menuTypes";
 
-const button = "grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-safe:transition-transform motion-safe:active:scale-90";
+const button =
+    "grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-safe:transition-transform motion-safe:active:scale-90";
 
 export function BasketControls({ food, title }: { food: Food; title: string }) {
     const t = useTranslations("Basket");
@@ -35,10 +36,7 @@ export function BasketControls({ food, title }: { food: Food; title: string }) {
                     >
                         {count === 1 ? <Trash2 aria-hidden size={17} /> : <Minus aria-hidden size={18} />}
                     </button>
-                    <span
-                        aria-hidden
-                        className="w-8 shrink-0 overflow-hidden text-center text-sm font-bold"
-                    >
+                    <span aria-hidden className="w-8 shrink-0 overflow-hidden text-center text-sm font-bold">
                         {format.number(count)}
                     </span>
                 </>

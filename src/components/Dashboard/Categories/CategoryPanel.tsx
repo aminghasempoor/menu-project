@@ -89,8 +89,13 @@ export default function CategoryPanel({ data }: { data?: EditItemProps }) {
         </Button>
     );
     const close = (
-        <Button type="button" variant="ghost" size="icon" aria-label={t("close")}
-            className="size-11 rounded-full bg-muted motion-reduce:transition-none">
+        <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={t("close")}
+            className="size-11 rounded-full bg-muted motion-reduce:transition-none"
+        >
             <X aria-hidden />
         </Button>
     );
@@ -100,8 +105,11 @@ export default function CategoryPanel({ data }: { data?: EditItemProps }) {
         return (
             <Dialog open={open} onOpenChange={changeOpen}>
                 {!data && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-                <DialogContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}
-                    className="flex max-h-[90dvh] max-w-lg flex-col gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:rounded-3xl">
+                <DialogContent
+                    aria-describedby={undefined}
+                    onCloseAutoFocus={restoreFocus}
+                    className="flex max-h-[90dvh] max-w-lg flex-col gap-0 overflow-hidden bg-card p-0 text-card-foreground sm:rounded-3xl"
+                >
                     <div className={header}>
                         <DialogTitle className="text-xl">{title}</DialogTitle>
                         <DialogClose asChild>{close}</DialogClose>
@@ -117,8 +125,11 @@ export default function CategoryPanel({ data }: { data?: EditItemProps }) {
     return (
         <Drawer open={open} onOpenChange={changeOpen} shouldScaleBackground={false}>
             {!data && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
-            <DrawerContent aria-describedby={undefined} onCloseAutoFocus={restoreFocus}
-                className="mx-auto max-h-[92dvh] w-full max-w-md rounded-t-3xl bg-card text-card-foreground">
+            <DrawerContent
+                aria-describedby={undefined}
+                onCloseAutoFocus={restoreFocus}
+                className="mx-auto max-h-[92dvh] w-full max-w-md rounded-t-3xl bg-card text-card-foreground"
+            >
                 <div className={header}>
                     <DrawerTitle>{title}</DrawerTitle>
                     <DrawerClose asChild>{close}</DrawerClose>

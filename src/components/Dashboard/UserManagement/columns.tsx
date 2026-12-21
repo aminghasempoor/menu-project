@@ -24,9 +24,15 @@ export function UserColumns({ user, onSaved }: { user: User; onSaved: () => void
                 {(["email", "phone_number"] as const).map((field) => (
                     <div key={field}>
                         <dt className="sr-only">{settings(field)}</dt>
-                        <dd>{user[field]?.trim() ? <bdi dir="ltr">{user[field]}</bdi> : (
-                            <span className="text-muted-foreground">{settings(field)} · {settings("notProvided")}</span>
-                        )}</dd>
+                        <dd>
+                            {user[field]?.trim() ? (
+                                <bdi dir="ltr">{user[field]}</bdi>
+                            ) : (
+                                <span className="text-muted-foreground">
+                                    {settings(field)} · {settings("notProvided")}
+                                </span>
+                            )}
+                        </dd>
                     </div>
                 ))}
             </dl>

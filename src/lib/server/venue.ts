@@ -25,7 +25,10 @@ async function getJson<T>(url: string, fresh = false): Promise<T | null> {
 export const getVenue = cache(async () => getJson<Venue>(`${GET_USER_HOME}${await getUsername()}`));
 
 export const getMenu = async (menuType: 1 | 2, fresh = false) => {
-    const menu = await getJson<MenuCategory[]>(`${GET_COFFEE_MENU}?username=${await getUsername()}&menu_type=${menuType}`, fresh);
+    const menu = await getJson<MenuCategory[]>(
+        `${GET_COFFEE_MENU}?username=${await getUsername()}&menu_type=${menuType}`,
+        fresh
+    );
     if (!menu) return null;
     return menu.map((category) => ({
         ...category,

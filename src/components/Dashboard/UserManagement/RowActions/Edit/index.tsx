@@ -7,7 +7,9 @@ export default function EditForm({ user, onSaved }: RowActionsProps & { onSaved:
     const t = useTranslations("UserManagement");
     return (
         <UserDialog user={user} onSaved={onSaved}>
-            <Button variant="outline" size="sm">{t("edit")}</Button>
+            <Button variant="outline" size="sm">
+                {t("edit")}
+            </Button>
         </UserDialog>
     );
 }

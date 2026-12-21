@@ -23,8 +23,7 @@ const useCategories = () => {
     const username = useUserStore((state) => state.user.username);
     const requestServer = useRequest({ notification: false, auth: true });
 
-    const fetcher = ([url]: [string, string]) =>
-        requestServer(url).then((res: ApiResponse) => res.data.data);
+    const fetcher = ([url]: [string, string]) => requestServer(url).then((res: ApiResponse) => res.data.data);
 
     const { data, error, isLoading, mutate } = useSWR<Category[]>(
         [`${GET_CATEGORIES}?menu_type=${menuType}`, username],

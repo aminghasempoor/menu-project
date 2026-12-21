@@ -2,12 +2,26 @@ import { useState } from "react";
 import Image from "next/image";
 import { Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
 import { CardContentComponent } from "./CardContentComponent";
 import { RecommendedItem } from "./RecommendedItem";
 import type { FoodDetailsProps } from "./CardItems";
 
-export function DialogContentComponent({ picture, title, description, price, ingredients, recommended }: FoodDetailsProps) {
+export function DialogContentComponent({
+    picture,
+    title,
+    description,
+    price,
+    ingredients,
+    recommended,
+}: FoodDetailsProps) {
     const t = useTranslations("Items");
     const badge = useTranslations("RecommendedItem");
     const [failedPicture, setFailedPicture] = useState<string | null>(null);
@@ -52,7 +66,9 @@ export function DialogContentComponent({ picture, title, description, price, ing
                     <DialogTitle className="text-4xl font-bold leading-snug">
                         <bdi>{title}</bdi>
                     </DialogTitle>
-                    <DialogDescription className={description ? "mt-4 whitespace-pre-line font-pinar text-base leading-8" : "sr-only"}>
+                    <DialogDescription
+                        className={description ? "mt-4 whitespace-pre-line font-pinar text-base leading-8" : "sr-only"}
+                    >
                         <bdi>{description || title}</bdi>
                     </DialogDescription>
                     {ingredients?.trim() && (

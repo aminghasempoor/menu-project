@@ -21,9 +21,7 @@ export default function ContactMapSection() {
     const phone = user?.telephone?.trim();
     const lat = Number(user?.lat);
     const lng = Number(user?.lng);
-    const hasMap = Boolean(
-        user?.lat?.trim() && user?.lng?.trim() && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
-    );
+    const hasMap = Boolean(user?.lat?.trim() && user?.lng?.trim() && Math.abs(lat) <= 90 && Math.abs(lng) <= 180);
     if (!address && !phone && !hasMap) return null;
 
     return (
@@ -36,7 +34,9 @@ export default function ContactMapSection() {
                                 <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
                                 <div className="min-w-0">
                                     <p className="text-sm text-muted-foreground">{t("address")}</p>
-                                    <bdi className="mt-1 block text-lg font-semibold [overflow-wrap:anywhere]">{address}</bdi>
+                                    <bdi className="mt-1 block text-lg font-semibold [overflow-wrap:anywhere]">
+                                        {address}
+                                    </bdi>
                                 </div>
                             </div>
                         )}
@@ -48,7 +48,12 @@ export default function ContactMapSection() {
                                 <Phone aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
                                 <span className="min-w-0">
                                     <span className="text-sm text-muted-foreground">{t("number")}</span>
-                                    <bdi dir="ltr" className="mt-1 block text-lg font-semibold text-primary underline-offset-4 hover:underline [overflow-wrap:anywhere]">{phone}</bdi>
+                                    <bdi
+                                        dir="ltr"
+                                        className="mt-1 block text-lg font-semibold text-primary underline-offset-4 hover:underline [overflow-wrap:anywhere]"
+                                    >
+                                        {phone}
+                                    </bdi>
                                 </span>
                             </a>
                         )}
@@ -56,12 +61,7 @@ export default function ContactMapSection() {
                 )}
                 {hasMap && (
                     <div className="isolate h-64 min-w-0 md:h-80 md:flex-1">
-                        <MapContainer
-                            center={[lat, lng]}
-                            zoom={16}
-                            scrollWheelZoom={false}
-                            className="h-full w-full"
-                        >
+                        <MapContainer center={[lat, lng]} zoom={16} scrollWheelZoom={false} className="h-full w-full">
                             <TileLayer
                                 url="https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.png"
                                 attribution='&copy; <a href="https://stadiamaps.com/">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

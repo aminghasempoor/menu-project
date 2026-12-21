@@ -21,28 +21,47 @@ export default function CategoryForm({ form, onSubmit, originalName }: Props) {
 
     return (
         <Form {...form}>
-            <form noValidate onSubmit={form.handleSubmit(onSubmit)} aria-busy={isSubmitting}
-                className="space-y-5 px-5 py-4">
+            <form
+                noValidate
+                onSubmit={form.handleSubmit(onSubmit)}
+                aria-busy={isSubmitting}
+                className="space-y-5 px-5 py-4"
+            >
                 {(["name_fa", "name"] as const).map((name) => (
-                    <FormField key={name} control={form.control} name={name} render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>{t(name === "name_fa" ? "persianName" : "englishName")}</FormLabel>
-                            <FormControl>
-                                <Input {...field} dir={name === "name_fa" ? "rtl" : "ltr"}
-                                    lang={name === "name_fa" ? "fa" : "en"} autoComplete="off"
-                                    aria-required={name === "name_fa"} readOnly={busy}
-                                    className="h-12 rounded-2xl bg-background px-4 md:text-base motion-reduce:transition-none" />
-                            </FormControl>
-                            <FormMessage role="alert" className="[overflow-wrap:anywhere]" />
-                        </FormItem>
-                    )} />
+                    <FormField
+                        key={name}
+                        control={form.control}
+                        name={name}
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t(name === "name_fa" ? "persianName" : "englishName")}</FormLabel>
+                                <FormControl>
+                                    <Input
+                                        {...field}
+                                        dir={name === "name_fa" ? "rtl" : "ltr"}
+                                        lang={name === "name_fa" ? "fa" : "en"}
+                                        autoComplete="off"
+                                        aria-required={name === "name_fa"}
+                                        readOnly={busy}
+                                        className="h-12 rounded-2xl bg-background px-4 md:text-base motion-reduce:transition-none"
+                                    />
+                                </FormControl>
+                                <FormMessage role="alert" className="[overflow-wrap:anywhere]" />
+                            </FormItem>
+                        )}
+                    />
                 ))}
                 {errors.root?.server && (
-                    <p role="alert" className="text-sm text-destructive">{errors.root.server.message}</p>
+                    <p role="alert" className="text-sm text-destructive">
+                        {errors.root.server.message}
+                    </p>
                 )}
                 <div className="flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center">
-                    <Button disabled={busy || isSubmitting} type="submit"
-                        className="min-h-12 flex-1 rounded-full font-semibold motion-reduce:transition-none">
+                    <Button
+                        disabled={busy || isSubmitting}
+                        type="submit"
+                        className="min-h-12 flex-1 rounded-full font-semibold motion-reduce:transition-none"
+                    >
                         {t(isSubmitting ? "saving" : editing ? "save" : "add_item")}
                     </Button>
                     {editing && <DeleteCategory name={originalName} />}

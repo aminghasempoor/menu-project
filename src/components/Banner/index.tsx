@@ -17,7 +17,10 @@ function DishHero({ food }: { food: Food }) {
     const title = locale === "en" ? food.name?.trim() || food.name_fa : food.name_fa;
 
     return (
-        <div ref={frame} className="relative isolate flex min-h-[clamp(16rem,44svh,32rem)] items-end overflow-hidden bg-[#171311] text-[#fff6e6]">
+        <div
+            ref={frame}
+            className="relative isolate flex min-h-[clamp(16rem,44svh,32rem)] items-end overflow-hidden bg-[#171311] text-[#fff6e6]"
+        >
             {!failed && (
                 <motion.div className="absolute -inset-y-[10%] inset-x-0 -z-20" style={{ y: reduce ? 0 : y }}>
                     <Image
@@ -47,10 +50,13 @@ function DishHero({ food }: { food: Food }) {
 
 export function Banner({ menu }: { menu: MenuCategory[] }) {
     const t = useTranslations("Banner");
-    const photos = menu.flatMap((category) => category.foods).filter((food) =>
-        /\.(jpe?g|png|webp)(?:[?#]|$)/i.test(food.image?.trim()) ||
-        /^\/api\/food-photo\/\d+\/[\w-]+\.heic$/i.test(food.image?.trim())
-    );
+    const photos = menu
+        .flatMap((category) => category.foods)
+        .filter(
+            (food) =>
+                /\.(jpe?g|png|webp)(?:[?#]|$)/i.test(food.image?.trim()) ||
+                /^\/api\/food-photo\/\d+\/[\w-]+\.heic$/i.test(food.image?.trim())
+        );
     const featured = photos.find((food) => food.is_recommended) ?? photos[0];
 
     return featured ? (

@@ -59,7 +59,9 @@ export function LineChartComponent() {
                     <p className="text-sm text-muted-foreground">{t("period")}</p>
                 </div>
                 {!total ? (
-                    <p role="status" className="py-16 text-center text-muted-foreground">{t("empty")}</p>
+                    <p role="status" className="py-16 text-center text-muted-foreground">
+                        {t("empty")}
+                    </p>
                 ) : (
                     <>
                         <div className="my-5 flex flex-wrap items-center gap-3">
@@ -101,8 +103,12 @@ export function LineChartComponent() {
                             <dl className="flex justify-between gap-1">
                                 {days.map(({ day, visits }) => (
                                     <div key={day} className="min-w-0 text-center">
-                                        <dt dir="auto" className="text-xs text-muted-foreground">{day}</dt>
-                                        <dd className="mt-1 break-all font-semibold tabular-nums">{number.format(visits)}</dd>
+                                        <dt dir="auto" className="text-xs text-muted-foreground">
+                                            {day}
+                                        </dt>
+                                        <dd className="mt-1 break-all font-semibold tabular-nums">
+                                            {number.format(visits)}
+                                        </dd>
                                     </div>
                                 ))}
                             </dl>

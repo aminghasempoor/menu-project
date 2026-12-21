@@ -27,11 +27,20 @@ function Heading({ title, href }: { title: string; href: string }) {
 
 function PanelStatus({ retry }: { retry?: () => void }) {
     const t = useTranslations("Overview");
-    if (!retry) return <p role="status" className="py-6 text-muted-foreground motion-safe:animate-pulse">{t("loading")}</p>;
+    if (!retry)
+        return (
+            <p role="status" className="py-6 text-muted-foreground motion-safe:animate-pulse">
+                {t("loading")}
+            </p>
+        );
     return (
         <div className="py-4">
             <p role="alert">{t("error")}</p>
-            <button type="button" className="mt-3 min-h-11 rounded-full bg-primary px-4 text-primary-foreground" onClick={retry}>
+            <button
+                type="button"
+                className="mt-3 min-h-11 rounded-full bg-primary px-4 text-primary-foreground"
+                onClick={retry}
+            >
                 {t("retry")}
             </button>
         </div>
@@ -43,8 +52,18 @@ function Thumbnail({ src }: { src: string }) {
     return (
         <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-muted">
             {src && !failed ? (
-                <Image src={src} width={56} height={56} unoptimized alt="" className="size-full object-cover" onError={() => setFailed(true)} />
-            ) : <Utensils aria-hidden className="size-5 text-muted-foreground" />}
+                <Image
+                    src={src}
+                    width={56}
+                    height={56}
+                    unoptimized
+                    alt=""
+                    className="size-full object-cover"
+                    onError={() => setFailed(true)}
+                />
+            ) : (
+                <Utensils aria-hidden className="size-5 text-muted-foreground" />
+            )}
         </span>
     );
 }
@@ -63,10 +82,14 @@ function MenuPreview() {
                 <li key={food.id} className="flex items-center gap-3 py-4">
                     <Thumbnail key={food.image} src={food.image} />
                     <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                        <bdi className="line-clamp-2 font-semibold">{locale === "en" ? food.name?.trim() || food.name_fa : food.name_fa}</bdi>
+                        <bdi className="line-clamp-2 font-semibold">
+                            {locale === "en" ? food.name?.trim() || food.name_fa : food.name_fa}
+                        </bdi>
                         <bdi className="block truncate text-sm text-muted-foreground">{food.username}</bdi>
                     </div>
-                    {food.is_recommended && <Star aria-label={t("featured")} className="size-5 shrink-0 fill-current text-primary" />}
+                    {food.is_recommended && (
+                        <Star aria-label={t("featured")} className="size-5 shrink-0 fill-current text-primary" />
+                    )}
                 </li>
             ))}
         </ul>
@@ -86,7 +109,9 @@ function ReviewPreview() {
         <>
             <div className="my-3 flex flex-wrap items-center gap-2">
                 <Star aria-hidden className="size-5 fill-current text-primary" />
-                <strong className="text-3xl tabular-nums">{average.toLocaleString(locale, { maximumFractionDigits: 1 })}</strong>
+                <strong className="text-3xl tabular-nums">
+                    {average.toLocaleString(locale, { maximumFractionDigits: 1 })}
+                </strong>
                 <span className="text-sm text-muted-foreground">{t("count", { count: reviews.length })}</span>
             </div>
             <ul className="divide-y">
@@ -96,7 +121,11 @@ function ReviewPreview() {
                             <bdi className="truncate font-semibold">{review.customer_name?.trim() || t("guest")}</bdi>
                             <span className="shrink-0 text-sm text-primary">{t("score", { stars: review.stars })}</span>
                         </div>
-                        {review.description && <p dir="auto" className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground">{review.description}</p>}
+                        {review.description && (
+                            <p dir="auto" className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground">
+                                {review.description}
+                            </p>
+                        )}
                     </li>
                 ))}
             </ul>

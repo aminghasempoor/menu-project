@@ -24,7 +24,10 @@ const SidebarFooterComponent = ({ compact }: { compact: boolean }) => {
             <div className="border-t border-current/20 pt-3">
                 {!compact && (
                     <div className="flex items-center gap-3 px-2 py-3">
-                        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
+                        <span
+                            aria-hidden
+                            className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground"
+                        >
                             {user.username.slice(0, 1).toUpperCase()}
                         </span>
                         <bdi className="truncate">{user.username}</bdi>

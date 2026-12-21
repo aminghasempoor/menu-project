@@ -30,8 +30,13 @@ export default function DeleteCategory({ name }: { name: string }) {
     }
 
     return (
-        <Button type="button" variant="destructive" disabled={isLoadingData} onClick={remove}
-            className="min-h-11 rounded-full motion-reduce:transition-none">
+        <Button
+            type="button"
+            variant="destructive"
+            disabled={isLoadingData}
+            onClick={remove}
+            className="min-h-11 rounded-full motion-reduce:transition-none"
+        >
             {t("delete_item")}
         </Button>
     );

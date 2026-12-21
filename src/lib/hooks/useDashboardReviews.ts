@@ -11,13 +11,17 @@ export function useDashboardReviews() {
     const request = useRequest({ auth: true, notification: false });
     const url = username ? GET_RATING + encodeURIComponent(username) : null;
 
-    return useSWR<CustomerReview[]>(url ? ["dashboard-reviews", url] : null, async ([, endpoint]: [string, string]) => {
-        const response = await request(endpoint);
-        const ratings = response.data.data;
-        if (!Array.isArray(ratings)) throw new Error("Invalid ratings response");
-        return ratings;
-    }, {
-        revalidateOnFocus: false,
-        shouldRetryOnError: false,
-    });
+    return useSWR<CustomerReview[]>(
+        url ? ["dashboard-reviews", url] : null,
+        async ([, endpoint]: [string, string]) => {
+            const response = await request(endpoint);
+            const ratings = response.data.data;
+            if (!Array.isArray(ratings)) throw new Error("Invalid ratings response");
+            return ratings;
+        },
+        {
+            revalidateOnFocus: false,
+            shouldRetryOnError: false,
+        }
+    );
 }

@@ -9,7 +9,10 @@ import { useTranslations } from "next-intl";
 export function LoginStatus({ redirecting = false }: { redirecting?: boolean }) {
     const t = useTranslations("LoginPage");
     return (
-        <div role="status" className="flex min-h-svh items-center justify-center gap-3 bg-background px-6 text-foreground">
+        <div
+            role="status"
+            className="flex min-h-svh items-center justify-center gap-3 bg-background px-6 text-foreground"
+        >
             <LoaderCircle aria-hidden className="size-6 text-primary motion-safe:animate-spin" />
             {t(redirecting ? "redirecting" : "checking")}
         </div>

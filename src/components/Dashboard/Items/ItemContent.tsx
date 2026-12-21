@@ -32,17 +32,27 @@ export function ItemContent({ food }: { food: Food }) {
                         className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
                         onError={() => setFailed(food.image)}
                     />
-                ) : <Utensils aria-hidden className="size-6 text-muted-foreground" />}
+                ) : (
+                    <Utensils aria-hidden className="size-6 text-muted-foreground" />
+                )}
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-2 [overflow-wrap:anywhere] sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                 <span className="min-w-0">
                     <span className="flex items-center gap-2 font-semibold sm:text-lg">
                         <bdi className="line-clamp-2">{title}</bdi>
-                        {food.is_recommended && <Star aria-label={t("featured")} className="size-4 shrink-0 fill-current text-primary" />}
+                        {food.is_recommended && (
+                            <Star aria-label={t("featured")} className="size-4 shrink-0 fill-current text-primary" />
+                        )}
                     </span>
                     {isAdmin && food.username && <bdi className="block text-sm font-medium">{food.username}</bdi>}
-                    {food.category_name_fa && <bdi className="block truncate text-sm text-muted-foreground">{food.category_name_fa}</bdi>}
-                    {food.description && <span dir="auto" className="mt-1 line-clamp-2 text-sm text-muted-foreground">{food.description}</span>}
+                    {food.category_name_fa && (
+                        <bdi className="block truncate text-sm text-muted-foreground">{food.category_name_fa}</bdi>
+                    )}
+                    {food.description && (
+                        <span dir="auto" className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                            {food.description}
+                        </span>
+                    )}
                 </span>
                 <span className="font-semibold tabular-nums text-primary sm:max-w-[35%] sm:shrink-0">
                     <bdi>{price}</bdi> <span className="text-xs">{t("unit")}</span>
