@@ -48,7 +48,8 @@ function DishHero({ food }: { food: Food }) {
 export function Banner({ menu }: { menu: MenuCategory[] }) {
     const t = useTranslations("Banner");
     const photos = menu.flatMap((category) => category.foods).filter((food) =>
-        /\.(jpe?g|png|webp)(?:[?#]|$)/i.test(food.image?.trim())
+        /\.(jpe?g|png|webp)(?:[?#]|$)/i.test(food.image?.trim()) ||
+        /^\/api\/food-photo\/\d+\/[\w-]+\.heic$/i.test(food.image?.trim())
     );
     const featured = photos.find((food) => food.is_recommended) ?? photos[0];
 

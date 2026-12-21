@@ -28,7 +28,7 @@ export const useCustomerReviewData = () => {
 
     React.useEffect(() => {
         setLoadingData(isLoading);
-    }, [isLoading]);
+    }, [isLoading, setLoadingData]);
 
     return {
         data,

@@ -20,6 +20,8 @@ const menu = [
         foods: [
             {
                 id: 1,
+                user_id: venue.id,
+                name: null,
                 name_fa: "اسپرسو تست",
                 price: "50000",
                 ingredients: "قهوه",
@@ -54,6 +56,12 @@ http.createServer((req, res) => {
         if (req.headers.authorization !== `Bearer ${TOKEN}`) return send(401, {});
         if (path.endsWith("/profile/info")) {
             return send(200, { data: { username: "demo", email: null, phone_number: null, role: "admin" } });
+        }
+        if (path === "/api/profile/change_password" && req.method === "POST") {
+            const { current_password } = JSON.parse(body || "{}");
+            return current_password === "goodpass"
+                ? send(200, {})
+                : send(422, { message: "Current password is incorrect." });
         }
         send(200, { data: [] });
     });

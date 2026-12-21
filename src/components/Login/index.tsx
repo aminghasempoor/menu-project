@@ -136,6 +136,7 @@ export function LoginForm() {
                         <Button
                             disabled={form.formState.isSubmitting}
                             type="submit"
+                            aria-label={t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}
                             className="mt-6 h-12 w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 motion-reduce:transition-none"
                         >
                             <span role="status">{t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}</span>

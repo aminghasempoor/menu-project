@@ -48,3 +48,23 @@ test("login sets an httpOnly cookie and opens the dashboard", async ({ page, con
     expect(cookie.httpOnly).toBe(true);
     expect(await page.evaluate(() => document.cookie)).not.toContain("_token");
 });
+
+test("basket controls stay separate from details and survive a menu and language change", async ({ page }) => {
+    await page.goto("/en/caffe-menu");
+    const add = page.getByRole("button", { name: "Add اسپرسو تست to basket" });
+    await expect(add).toBeEnabled();
+    await add.press("Enter");
+    const increase = page.getByRole("button", { name: "Increase quantity of اسپرسو تست" });
+    await expect(increase).toBeFocused();
+    await increase.press("Space");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("status").filter({ hasText: "in basket: 2" })).toHaveCount(1);
+
+    await page.reload();
+    await page.getByRole("button", { name: "Decrease quantity of اسپرسو تست" }).click();
+    await page.goto("/fa/restaurant-menu");
+    await page.getByRole("button", { name: "حذف اسپرسو تست از سبد خرید" }).press("Enter");
+    await expect(page.getByRole("button", { name: "افزودن اسپرسو تست به سبد خرید" })).toBeFocused();
+    await page.getByText("اسپرسو تست", { exact: true }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+});

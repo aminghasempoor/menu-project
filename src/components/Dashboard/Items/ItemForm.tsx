@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,6 @@ const control = "min-h-12 rounded-2xl bg-background px-4 text-start md:text-base
 
 export default function ItemForm({ form, onSubmit, isEdit }: ItemFormProps) {
     const t = useTranslations("Items");
-    const dir = useLocale() === "fa" ? "rtl" : "ltr";
     const busy = useEditItemStore((state) => state.isLoadingData);
     const { categories, loadingCategories, errorCategories, mutateCategories } = useCategories();
 
@@ -43,7 +42,7 @@ export default function ItemForm({ form, onSubmit, isEdit }: ItemFormProps) {
                         <FormField control={form.control} name="category_id" render={({ field }) => (
                             <FormItem>
                                 <FormLabel>{t("choose_category")}</FormLabel>
-                                <Select dir={dir} value={field.value} onValueChange={field.onChange}
+                                <Select value={field.value} onValueChange={field.onChange}
                                     disabled={loadingCategories || errorCategories || !categories.length}>
                                     <FormControl>
                                         <SelectTrigger ref={field.ref} onBlur={field.onBlur} className={control}>

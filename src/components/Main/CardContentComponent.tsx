@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -36,12 +35,9 @@ export function CardContentComponent({
                 {description && (
                     <bdi className="line-clamp-2 font-pinar text-sm leading-6 text-muted-foreground">{description}</bdi>
                 )}
-                <span className="mt-auto flex items-center justify-between gap-3 pt-3">
+                <span className="mt-auto flex min-h-14 items-center pe-32 pt-3">
                     <span className="text-lg font-bold tabular-nums text-primary">
                         <bdi>{price}</bdi> <span className="text-sm font-normal">{t("unit")}</span>
-                    </span>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground">
-                        <ArrowUpRight aria-hidden size={18} className="rtl:-scale-x-100" />
                     </span>
                 </span>
             </span>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import type { MenuCategory } from "@/lib/utils/menuTypes";
+import { BasketProvider } from "@/components/BasketProvider";
 import { Banner } from "@/components/Banner";
 import { BannerCarousel } from "@/components/Banner/BannerCarousel";
 import { useLocale } from "next-intl";
@@ -50,7 +51,7 @@ export function MenuPage({ menu }: { menu: MenuCategory[] | null }) {
     }));
 
     return (
-        <>
+        <BasketProvider key={user.id} venueId={user.id}>
             <motion.div {...entrance}>
                 <Banner menu={menu} />
             </motion.div>
@@ -81,6 +82,6 @@ export function MenuPage({ menu }: { menu: MenuCategory[] | null }) {
                 </div>
                 <ContactMapSection />
             </motion.div>
-        </>
+        </BasketProvider>
     );
 }

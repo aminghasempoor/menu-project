@@ -44,6 +44,13 @@
     "dashboard": "Dashboard",
     "login": "Login"
   },
+  "Basket": {
+    "add": "Add {title} to basket",
+    "increase": "Increase quantity of {title}",
+    "decrease": "Decrease quantity of {title}",
+    "remove": "Remove {title} from basket",
+    "quantity": "{title} in basket: {count, number}"
+  },
   "Items": {
     "fieldLimit": "Use up to 255 characters.",
     "confirmDelete": "Permanently delete this item?",
@@ -164,6 +171,21 @@
     "unit": "hezar toman"
   },
   "UserManagement": {
+    "saving": "Saving…",
+    "createSuccess": "Manager account created.",
+    "saveError": "Couldn’t save the account. Check the details and try again.",
+    "passwordHint": "Use at least 8 characters.",
+    "addHint": "New accounts are managers. The username sets the public menu address.",
+    "search": "Search by name, email or phone",
+    "clear": "Clear search",
+    "results": "{count, number} of {total, number} users",
+    "noResults": "No users match your search.",
+    "pagination": "User list pages",
+    "page": "Page {current, number} of {pages, number}",
+    "admin": "Admin",
+    "manager": "Manager",
+    "empty": "No users yet.",
+    "loadError": "Couldn’t load users.",
     "password": "Password",
     "role_id": "Role",
     "lat": "Latitude",
@@ -171,27 +193,29 @@
     "address": "Address",
     "telephone": "Telephone",
     "icon": "Icon",
-    "name_fa": "Username",
+    "name_fa": "Venue name in Persian",
     "required": "Required",
     "invalid_email": "Invalid Email",
     "invalid_phone": "Invalid Phone",
-    "username": "User Name: ",
-    "email": "Email: ",
+    "username": "Username",
+    "email": "Email (optional)",
     "user_management": "User Management",
     "add_user": "Add User",
-    "edit_success": "Edited Successfully",
+    "edit_success": "Account updated.",
     "edit_failed": "Error On Editing User",
     "deleting": "Deleting...",
-    "delete_description": "Are you sure Deleting : «{username}»",
-    "edit_description": "Edit User Info",
+    "delete_description": "Permanently delete “{username}” and all data owned by this manager? This cannot be undone.",
+    "deleteError": "Couldn’t delete this account. Please try again.",
+    "deleteSuccess": "Manager account deleted.",
+    "edit_description": "Changing the username changes the public menu address.",
     "edit": "Edit",
     "previous": "Previous",
     "next": "Next",
     "delete": "Delete",
     "description": "Are You Sure ?",
     "cancel": "Cancel",
-    "phone_number": "Phone: ",
-    "save_change": "Save Change"
+    "phone_number": "Mobile (optional)",
+    "save_change": "Save changes"
   },
   "Loading": {
     "title": "Loading..."
@@ -223,6 +247,9 @@
     "title": "you don not have permission to this page..."
   },
   "Settings": {
+    "profile": "Account details",
+    "notProvided": "Not provided",
+    "changePassword": "Change password",
     "title": "Settings",
     "user_name": "Username",
     "required": "Required",
@@ -230,12 +257,15 @@
     "invalid_format": "Invalid Format",
     "phone_number": "Phone Number",
     "enter_phone_number": "Enter Phone Number",
-    "submit": "Submit",
+    "show": "Show {field}",
+    "hide": "Hide {field}",
+    "saving": "Changing password…",
+    "submit": "Change password",
     "success_msg" : "Successfully Saved",
     "current_password" : "Current Password",
     "new_password" : "New Password",
     "confirm_password" : "Confirm Password",
-    "password_min_length" : "Password Min Length is 6 Character",
+    "password_min_length" : "Use at least 8 characters.",
     "password_changed_successfully" : "Password Changed Successfully",
     "passwords_do_not_match" : "Passwords Do Not Match",
     "error_msg" : "Error Saving Data"
@@ -292,6 +322,17 @@
     "title": "dashboard",
     "most_view": "most viewed items"
   },
+  "DashboardReviews": {
+    "search": "Search names or comments",
+    "rating": "Filter by rating",
+    "allRatings": "All ratings",
+    "reset": "Reset filters",
+    "results": "Showing {count, number} of {total, number}",
+    "noMatches": "No reviews match these filters.",
+    "average": "Average rating",
+    "unavailable": "Rating unavailable",
+    "loadError": "Couldn’t load guest reviews."
+  },
   "Overview": {
     "items": "Menu items",
     "reviews": "Guest reviews",
@@ -334,6 +375,7 @@
     "items": "Manage items"
   },
   "Notifications": {
+    "dismiss": "Dismiss notification",
     "code": "Code",
     "title": "You're Request has been sent",
     "error": "Error",

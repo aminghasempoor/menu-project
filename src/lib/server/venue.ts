@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { menuPhotoSrc } from "./foodPhoto";
 import { headers } from "next/headers";
 import { GET_COFFEE_MENU, GET_USER_HOME } from "@/lib/utils/apiRoutes";
 import type { MenuCategory } from "@/lib/utils/menuTypes";
@@ -23,5 +24,11 @@ async function getJson<T>(url: string, fresh = false): Promise<T | null> {
 // cache(): layout and page share one fetch per request
 export const getVenue = cache(async () => getJson<Venue>(`${GET_USER_HOME}${await getUsername()}`));
 
-export const getMenu = async (menuType: 1 | 2, fresh = false) =>
-    getJson<MenuCategory[]>(`${GET_COFFEE_MENU}?username=${await getUsername()}&menu_type=${menuType}`, fresh);
+export const getMenu = async (menuType: 1 | 2, fresh = false) => {
+    const menu = await getJson<MenuCategory[]>(`${GET_COFFEE_MENU}?username=${await getUsername()}&menu_type=${menuType}`, fresh);
+    if (!menu) return null;
+    return menu.map((category) => ({
+        ...category,
+        foods: category.foods.map((food) => ({ ...food, image: menuPhotoSrc(food.image) })),
+    }));
+};

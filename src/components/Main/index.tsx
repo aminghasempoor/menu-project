@@ -52,6 +52,7 @@ export function Main({
                                 variants={itemVariants}
                             >
                                 <CardItems
+                                    food={item}
                                     recommended
                                     ingredients={item.ingredients}
                                     title={locale === "en" ? item.name?.trim() || item.name_fa : item.name_fa}
@@ -72,6 +73,7 @@ export function Main({
                             variants={itemVariants}
                         >
                             <CardItems
+                                food={item}
                                 ingredients={item.ingredients}
                                 picture={item.image}
                                 title={locale === "en" ? item.name?.trim() || item.name_fa : item.name_fa}

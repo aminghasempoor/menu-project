@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import LanguageSwitcher from "@/core/LanguageToggleButton";
 import { ModeToggle } from "@/core/ThemeToggleButton";
 import { Link, usePathname } from "@/i18n/routing";
@@ -20,7 +21,15 @@ export function Navbar() {
         <header className="page-gutter flex flex-wrap items-center justify-between gap-x-1 gap-y-2 min-[360px]:gap-3 border-b border-current/10 bg-background py-4 text-foreground">
             <Link href="/" className="venue-title inline-flex min-h-11 min-w-11 max-w-full items-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                 {logo ? (
-                    <img src={logo} alt={name} width={100} height={48} className="h-12 w-auto max-w-32 object-contain" />
+                    <Image
+                        src={logo}
+                        alt={name}
+                        width={100}
+                        height={48}
+                        unoptimized
+                        loading="eager"
+                        className="h-12 w-auto max-w-32 object-contain"
+                    />
                 ) : (
                     <bdi>{name}</bdi>
                 )}

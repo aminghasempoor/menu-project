@@ -1,7 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
-import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { Eye, EyeOff } from "lucide-react";
+import { isAxiosError } from "axios";
 import useUserStore from "@/lib/utils/userStore";
 import { useTranslations } from "next-intl";
 import useRequest from "@/lib/hooks/useRequest";
@@ -15,12 +16,13 @@ interface PasswordForm {
 
 export default function UserSettings() {
     const t = useTranslations("Settings");
-    const requestServer = useRequest({ auth: true, notification: true });
+    const requestServer = useRequest({ auth: true, notification: false });
     const user = useUserStore((state) => state.user);
     const {
-        control,
+        register,
+        setError,
         handleSubmit,
-        formState: { isDirty, isSubmitting },
+        formState: { errors, isSubmitting },
         reset,
     } = useForm<PasswordForm>({
         defaultValues: {
@@ -30,18 +32,11 @@ export default function UserSettings() {
         },
     });
 
-    const [apiError, setApiError] = useState<string | null>(null);
-    const [successMsg, setSuccessMsg] = useState<string | null>(null);
+    const [visible, setVisible] = useState<Partial<Record<keyof PasswordForm, boolean>>>({});
+    const [feedback, setFeedback] = useState<"success" | "error" | null>(null);
 
     const onSubmit = async (data: PasswordForm) => {
-        setApiError(null);
-        setSuccessMsg(null);
-
-        if (data.new_password !== data.confirm_password) {
-            setApiError(t("passwords_do_not_match"));
-            return;
-        }
-
+        setFeedback(null);
         try {
             await requestServer(CHANGE_PASSWORD, "post", {
                 data: {
@@ -49,147 +44,110 @@ export default function UserSettings() {
                     current_password: data.current_password,
                 },
             });
-            setSuccessMsg(t("password_changed_successfully"));
             reset();
+            setVisible({});
+            setFeedback("success");
         } catch (error) {
-            console.log(error);
-            setApiError(t("error_msg"));
+            const response = isAxiosError(error) ? error.response : undefined;
+            if (response?.status === 422) {
+                const { errors: fields, message } = response.data ?? {};
+                const name = fields?.new_password && !fields.current_password ? "new_password" : "current_password";
+                const detail = fields?.[name]?.[0] ?? message;
+                if (typeof detail === "string" && detail.trim()) {
+                    setError(name, { type: "server", message: detail }, { shouldFocus: true });
+                    return;
+                }
+            }
+            setFeedback("error");
         }
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-md mx-auto p-6 bg-card rounded-lg shadow-md mt-8"
-        >
-            <h2 className="text-xl font-bold mb-6 text-center">{t("title")}</h2>
-
-            <div className="mb-6 space-y-3 text-center">
-                <div className={"flex gap-x-5 items-center justify-center"}>
-                    <span className="font-medium">{t("user_name")} : </span>
-                    <p className="mt-1">{user.username || "-"}</p>
-                </div>
-                <div className={"flex gap-x-5 items-center justify-center"}>
-                    <span className="font-medium">{t("email")} : </span>
-                    <p className="mt-1">{user.email || "-"}</p>
-                </div>
-                <div className={"flex gap-x-5 items-center justify-center"}>
-                    <span className="font-medium">{t("phone_number")} : </span>
-                    <p className="mt-1">{user.phone_number || "-"}</p>
-                </div>
-            </div>
-
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                <div>
-                    <label htmlFor="current_password" className="block mb-1 font-medium">
-                        {t("current_password")}
-                    </label>
-                    <Controller
-                        name="current_password"
-                        control={control}
-                        rules={{ required: t("required") }}
-                        render={({ field, fieldState }) => (
-                            <>
-                                <input
-                                    {...field}
-                                    id="current_password"
-                                    type="password"
-                                    className={`w-full rounded px-3 py-2 focus:outline-none focus:ring ${
-                                        fieldState.error
-                                            ? "border-red-500 focus:ring-red-400"
-                                            : "border-gray-300 focus:ring-blue-400"
-                                    }`}
-                                />
-                                {fieldState.error && (
-                                    <p className="text-red-600 text-sm mt-1">{fieldState.error.message}</p>
+        <section aria-labelledby="settings-title" className="mx-auto grid max-w-5xl items-start gap-5 lg:grid-cols-5 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
+            <h2 id="settings-title" className="text-2xl font-bold tracking-tight sm:text-3xl lg:col-span-5">
+                {t("title")}
+            </h2>
+            <section aria-labelledby="profile-title" className="min-w-0 rounded-3xl border bg-card p-5 text-card-foreground sm:p-6 lg:col-span-2">
+                <h3 id="profile-title" className="text-lg font-semibold">{t("profile")}</h3>
+                <dl className="mt-2 divide-y">
+                    {([
+                        ["user_name", user.username],
+                        ["email", user.email],
+                        ["phone_number", user.phone_number],
+                    ] as const).map(([label, value]) => (
+                        <div key={label} className="space-y-1 py-4 last:pb-0">
+                            <dt className="text-sm text-muted-foreground">{t(label)}</dt>
+                            <dd className="font-medium [overflow-wrap:anywhere]">
+                                {value?.trim() ? (
+                                    <bdi dir={label === "user_name" ? "auto" : "ltr"}>{value}</bdi>
+                                ) : (
+                                    <span className="text-muted-foreground">{t("notProvided")}</span>
                                 )}
-                            </>
-                        )}
-                    />
-                </div>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
 
-                <div>
-                    <label htmlFor="new_password" className="block mb-1 font-medium">
-                        {t("new_password")}
-                    </label>
-                    <Controller
-                        name="new_password"
-                        control={control}
-                        rules={{
-                            required: t("required"),
-                            minLength: { value: 6, message: t("password_min_length") },
-                        }}
-                        render={({ field, fieldState }) => (
-                            <>
+            <form aria-labelledby="password-title" noValidate onChange={() => setFeedback(null)}
+                onSubmit={handleSubmit(onSubmit)} aria-busy={isSubmitting}
+                className="min-w-0 space-y-5 rounded-3xl border bg-card p-5 text-card-foreground sm:p-6 lg:col-span-3">
+                <h3 id="password-title" className="text-lg font-semibold">{t("changePassword")}</h3>
+                <p className="text-sm text-muted-foreground" id="password-hint">{t("password_min_length")}</p>
+                {(["current_password", "new_password", "confirm_password"] as const).map((name) => {
+                    const error = errors[name];
+                    const Icon = visible[name] ? EyeOff : Eye;
+                    const confirm = name === "confirm_password";
+                    return (
+                        <div key={name} className="space-y-2">
+                            <label htmlFor={name} className="block text-sm font-medium">{t(name)}</label>
+                            <div className="relative">
                                 <input
-                                    {...field}
-                                    id="new_password"
-                                    type="password"
-                                    className={`w-full rounded px-3 py-2 focus:outline-none focus:ring ${
-                                        fieldState.error
-                                            ? "border-red-500 focus:ring-red-400"
-                                            : "border-gray-300 focus:ring-blue-400"
-                                    }`}
+                                    {...register(name, {
+                                        required: t("required"),
+                                        minLength: confirm ? undefined : { value: 8, message: t("password_min_length") },
+                                        validate: (value, values) =>
+                                            !confirm || value === values.new_password || t("passwords_do_not_match"),
+                                    })}
+                                    id={name}
+                                    required
+                                    readOnly={isSubmitting}
+                                    type={visible[name] ? "text" : "password"}
+                                    autoComplete={name === "current_password" ? "current-password" : "new-password"}
+                                    aria-invalid={!!error}
+                                    aria-describedby={error ? name + "-error" : confirm ? undefined : "password-hint"}
+                                    className="h-12 w-full rounded-xl border border-input bg-background ps-4 pe-12 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive"
                                 />
-                                {fieldState.error && (
-                                    <p className="text-red-600 text-sm mt-1">{fieldState.error.message}</p>
-                                )}
-                            </>
-                        )}
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="confirm_password" className="block mb-1 font-medium">
-                        {t("confirm_password")}
-                    </label>
-                    <Controller
-                        name="confirm_password"
-                        control={control}
-                        rules={{ required: t("required") }}
-                        render={({ field, fieldState }) => (
-                            <>
-                                <input
-                                    {...field}
-                                    id="confirm_password"
-                                    type="password"
-                                    className={`w-full rounded px-3 py-2 focus:outline-none focus:ring ${
-                                        fieldState.error
-                                            ? "border-red-500 focus:ring-red-400"
-                                            : "border-gray-300 focus:ring-blue-400"
-                                    }`}
-                                />
-                                {fieldState.error && (
-                                    <p className="text-red-600 text-sm mt-1">{fieldState.error.message}</p>
-                                )}
-                            </>
-                        )}
-                    />
-                </div>
-
-                {apiError && (
-                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-600 text-center">
-                        {apiError}
-                    </motion.p>
+                                <button
+                                    type="button"
+                                    aria-controls={name}
+                                    aria-label={t(visible[name] ? "hide" : "show", { field: t(name) })}
+                                    onClick={() => setVisible((previous) => ({ ...previous, [name]: !previous[name] }))}
+                                    className="absolute end-0.5 top-0.5 grid size-11 place-items-center rounded-xl hover:bg-accent focus-visible:outline"
+                                >
+                                    <Icon aria-hidden className="size-5" />
+                                </button>
+                            </div>
+                            {error && (
+                                <p id={name + "-error"} role="alert" className="text-sm text-destructive [overflow-wrap:anywhere]">
+                                    {error.message}
+                                </p>
+                            )}
+                        </div>
+                    );
+                })}
+                {feedback === "error" && <p role="alert" className="text-sm text-destructive">{t("error_msg")}</p>}
+                {feedback === "success" && (
+                    <p role="status" className="text-sm font-medium">{t("password_changed_successfully")}</p>
                 )}
-                {successMsg && (
-                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-green-600 text-center">
-                        {successMsg}
-                    </motion.p>
-                )}
-
                 <button
                     type="submit"
-                    disabled={!isDirty || isSubmitting}
-                    className={`w-full py-2 rounded font-semibold transition-colors ${
-                        !isDirty || isSubmitting ? " cursor-not-allowed" : "bg-muted"
-                    }`}
+                    disabled={isSubmitting}
+                    className="min-h-12 w-full rounded-xl bg-primary px-4 py-3 font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-offset-2 disabled:opacity-60 motion-safe:transition-opacity"
                 >
-                    {t("submit")}
+                    {t(isSubmitting ? "saving" : "submit")}
                 </button>
             </form>
-        </motion.div>
+        </section>
     );
 }

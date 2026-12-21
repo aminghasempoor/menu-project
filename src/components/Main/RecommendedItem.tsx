@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -39,12 +39,9 @@ export function RecommendedItem({
                 {description && (
                     <bdi className="line-clamp-2 font-pinar text-sm leading-6 text-white/90">{description}</bdi>
                 )}
-                <span className="mt-1 flex items-center justify-between gap-3">
+                <span className="mt-1 flex min-h-11 items-center pe-32">
                     <span className="text-lg font-bold tabular-nums text-[#efbf80]">
                         <bdi>{price}</bdi> <span className="text-sm font-normal">{t("unit")}</span>
-                    </span>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#fff6e6] text-[#171311]">
-                        <ArrowUpRight aria-hidden size={18} className="rtl:-scale-x-100" />
                     </span>
                 </span>
             </span>
