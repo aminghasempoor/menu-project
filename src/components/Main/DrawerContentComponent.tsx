@@ -1,50 +1,71 @@
-import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
-import { CardContentComponent } from "@/components/Main/CardContentComponent";
+import { useState } from "react";
 import Image from "next/image";
-import React from "react";
+import { Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
+import { CardContentComponent } from "./CardContentComponent";
+import { RecommendedItem } from "./RecommendedItem";
+import type { FoodDetailsProps } from "./CardItems";
 
-export function DrawerContentComponent({
-    picture,
-    title,
-    description,
-    price,
-}: {
-    picture: string;
-    title: string;
-    description: string;
-    price: string;
-}) {
-    const t = useTranslations("CardItem");
+export function DrawerContentComponent({ picture, title, description, ingredients, price, recommended }: FoodDetailsProps) {
+    const t = useTranslations("Items");
+    const badge = useTranslations("RecommendedItem");
+    const [failedPicture, setFailedPicture] = useState<string | null>(null);
+    const Card = recommended ? RecommendedItem : CardContentComponent;
+
     return (
-        <Drawer>
-            <DrawerTrigger className={"w-full"}>
-                <CardContentComponent picture={picture} title={title} description={description} price={price} />
+        <Drawer shouldScaleBackground={false}>
+            <DrawerTrigger className="h-full w-full rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <Card picture={picture} title={title} description={description} price={price} />
             </DrawerTrigger>
-            <DrawerContent className="w-full max-w-md mx-auto rounded-t-3xl pb-6">
-                <DrawerHeader className="flex items-center justify-around text-center m-0 px-0">
-                    <div className="w-1/2 relative aspect-[3/1.5]">
-                        <Image
-                            loading="lazy"
-                            fill
-                            className="object-cover rounded-lg w-36 h-36"
-                            src={picture}
-                            alt="picture"
-                        />
-                    </div>
-                    <DrawerTitle className="text-xl font-normal">{title}</DrawerTitle>
-                </DrawerHeader>
-                <div className="px-5 space-y-4">
-                    <div>
-                        <p className="text-sm text-foreground/60">{t("items")}</p>
-                        <p className="font-semibold text-sm">{description}</p>
-                    </div>
-                    <DrawerFooter className="flex justify-between items-center pt-4">
-                        <div className="bg-gray-100 text-green-700 px-4 py-2 rounded-lg text-lg font-semibold">
-                            {parseInt(price).toLocaleString()}هزارتومان
-                        </div>
-                    </DrawerFooter>
+            <DrawerContent className="mx-auto max-h-[92dvh] w-full max-w-lg overflow-hidden rounded-t-3xl bg-card text-card-foreground">
+                <div className="flex shrink-0 items-center justify-between gap-3 px-5 py-2">
+                    {recommended && (
+                        <span className="flex items-center gap-2 text-sm font-bold text-primary">
+                            <Star aria-hidden size={16} fill="currentColor" />
+                            {badge("name")}
+                        </span>
+                    )}
+                    <DrawerClose
+                        aria-label={t("close")}
+                        className="ms-auto grid size-11 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                        <X aria-hidden size={20} />
+                    </DrawerClose>
                 </div>
+                <div className="min-h-0 overflow-y-auto overscroll-contain text-start [overflow-wrap:anywhere]">
+                    {picture && picture !== failedPicture && (
+                        <div className="relative aspect-[16/10] max-h-[34dvh] w-full bg-muted">
+                            <Image
+                                src={picture}
+                                fill
+                                sizes="(max-width: 512px) 100vw, 512px"
+                                alt=""
+                                className="object-cover"
+                                onError={() => setFailedPicture(picture)}
+                            />
+                        </div>
+                    )}
+                    <div className="p-5">
+                        <DrawerTitle className="text-3xl font-bold leading-snug">
+                            <bdi>{title}</bdi>
+                        </DrawerTitle>
+                        <DrawerDescription className={description ? "mt-3 whitespace-pre-line font-pinar text-base leading-7" : "sr-only"}>
+                            <bdi>{description || title}</bdi>
+                        </DrawerDescription>
+                        {ingredients?.trim() && (
+                            <div className="mt-5">
+                                <h3 className="text-lg font-bold">{t("ingredient")}</h3>
+                                <p className="mt-1 whitespace-pre-line font-pinar text-sm leading-7 text-muted-foreground">
+                                    <bdi>{ingredients}</bdi>
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+                <p className="shrink-0 border-t border-border px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-start text-2xl font-bold tabular-nums text-primary [overflow-wrap:anywhere]">
+                    <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
+                </p>
             </DrawerContent>
         </Drawer>
     );

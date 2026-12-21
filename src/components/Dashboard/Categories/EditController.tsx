@@ -1,31 +1,54 @@
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useMenuType } from "@/lib/hooks/useMenuType";
 import { useGetEditCategory } from "@/lib/hooks/useGetEditCategory";
 import { useEditCategoryStore } from "@/lib/utils/useEditCategoryStore";
 import { EditItem } from "./Edit";
 
-export const EditController = () => {
+export function EditController() {
+    const id = useEditCategoryStore((state) => state.isOpen ? state.id : null);
+    const [attempt, setAttempt] = useState(0);
+    if (id === null) return null;
+    return <CategoryDetails key={`${id}-${attempt}`} id={id} retry={() => setAttempt((n) => n + 1)} />;
+}
+
+function CategoryDetails({ id, retry }: { id: number; retry: () => void }) {
     const t = useTranslations("Categories");
-    const isOpen = useEditCategoryStore((state) => state.isOpen);
-    const editID = useEditCategoryStore((state) => state.id);
-    const { loading: loadingEditContent, data } = useGetEditCategory(editID);
+    const close = useEditCategoryStore((state) => state.closeEditDialog);
+    const menuType = useMenuType();
+    const { loading, data } = useGetEditCategory(id);
+
+    if (data?.id === id && String(data.menu_type) === menuType) {
+        return <EditItem data={data} />;
+    }
 
     return (
-        <>
-            {isOpen && (
-                <>
-                    {loadingEditContent ? (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm bg-white/50">
-                            <div className="flex flex-col items-center">
-                                <Loader2 className="animate-spin w-10 h-10 text-primary" />
-                                <p className="mt-4 text-muted-foreground">{t("loading")}</p>
-                            </div>
-                        </div>
-                    ) : (
-                        <EditItem data={data!} />
+        <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
+            <DialogContent aria-describedby={undefined} onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                if (!useEditCategoryStore.getState().isOpen) {
+                    (document.getElementById(`category-row-${id}`) ?? document.getElementById("category-search"))?.focus();
+                }
+            }} className="w-[92vw] max-w-sm rounded-3xl bg-card p-5 text-card-foreground sm:rounded-3xl">
+                <DialogTitle>{t("editCategory")}</DialogTitle>
+                {loading ? (
+                    <p role="status" className="flex items-center gap-2">
+                        <Loader2 aria-hidden className="size-5 text-primary motion-safe:animate-spin" />
+                        {t("loading")}
+                    </p>
+                ) : <p role="alert">{t("detailError")}</p>}
+                <div className="flex flex-wrap justify-end gap-2">
+                    <Button type="button" className="min-h-11 rounded-full" variant="outline" onClick={close}>
+                        {t("close")}
+                    </Button>
+                    {!loading && (
+                        <Button type="button" className="min-h-11 rounded-full" onClick={retry}>{t("retry")}</Button>
                     )}
-                </>
-            )}
-        </>
+                </div>
+            </DialogContent>
+        </Dialog>
     );
-};
+}

@@ -4,10 +4,10 @@ import { createContext, useContext } from "react";
 export interface Venue {
     id: number;
     username: string;
-    icon: string;
-    icon_dark: string;
+    icon: string | null;
+    icon_dark: string | null;
     name_fa: string;
-    email: string;
+    email: string | null;
     telephone: string | null;
     has_restaurant: boolean;
     lat: string;

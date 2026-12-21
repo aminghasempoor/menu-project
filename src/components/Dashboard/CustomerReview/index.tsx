@@ -1,10 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useCustomerReview } from "@/lib/utils/useCustomerReview";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertCircle, Star } from "lucide-react";
 import { motion } from "framer-motion";
-import { useCustomerReviewData } from "@/hooks/useGetRating";
+import { useDashboardReviews } from "@/lib/hooks/useDashboardReviews";
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -30,11 +29,9 @@ const itemVariants = {
 };
 
 const CustomerReviewComponent = () => {
-    useCustomerReviewData();
     const t = useTranslations("CustomerReview");
-    const ratings = useCustomerReview((state) => state.ratings);
-    const isLoadingData = useCustomerReview((state) => state.isLoadingData);
-    const error = useCustomerReview((state) => state.error);
+    const overview = useTranslations("Overview");
+    const { data: ratings = [], isLoading: isLoadingData, error, mutate } = useDashboardReviews();
 
     return (
         <>
@@ -64,8 +61,13 @@ const CustomerReviewComponent = () => {
                 ) : error ? (
                     <div className="flex flex-col items-center justify-center text-red-500 py-8 col-span-full">
                         <AlertCircle className="w-10 h-10 mb-2" />
-                        <p>{t("error_loading_data")}</p>
+                        <p role="alert">{t("error_loading_data")}</p>
+                        <button className="min-h-11 rounded-full bg-primary px-4 text-primary-foreground" onClick={() => void mutate()}>
+                            {overview("retry")}
+                        </button>
                     </div>
+                ) : !ratings.length ? (
+                    <p role="status" className="col-span-full text-center">{overview("noReviews")}</p>
                 ) : (
                     ratings.map((rating) => (
                         <motion.div
@@ -75,10 +77,10 @@ const CustomerReviewComponent = () => {
                         >
                             <div className="flex items-center gap-3 mb-2">
                                 <div className="h-12 w-12 flex items-center justify-center rounded-full bg-orange-100 text-orange-600 font-semibold text-lg select-none">
-                                    {rating.customer_name ? rating.customer_name[0] : rating.username[0]}
+                                    {(rating.customer_name?.trim() || overview("guest"))[0]}
                                 </div>
                                 <div>
-                                    <p className="font-semibold">{rating.customer_name || rating.username}</p>
+                                    <p className="font-semibold">{rating.customer_name?.trim() || overview("guest")}</p>
                                     <div className="flex items-center gap-1">
                                         {[...Array(5)].map((_, i) => (
                                             <Star

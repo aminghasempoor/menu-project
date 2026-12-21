@@ -78,6 +78,7 @@ const errorClient = (
             if (notification) Notifications(pushToastList, "error", t, response.status);
             break;
         case 422:
+            if (!notification) break;
             if (response.data?.message) {
                 Notifications(pushToastList, "error", t, response.status, response.data.message as string);
                 break;

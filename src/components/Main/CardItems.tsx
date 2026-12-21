@@ -1,25 +1,18 @@
 "use client";
-import React from "react";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { DialogContentComponent } from "./DialogContentComponent";
 import { DrawerContentComponent } from "./DrawerContentComponent";
 
-export function CardItems({
-    picture,
-    title,
-    description,
-    price,
-}: {
+export type FoodDetailsProps = {
     picture: string;
     title: string;
     description: string;
+    ingredients: string;
     price: string;
-}) {
+    recommended?: boolean;
+};
+
+export function CardItems(props: FoodDetailsProps) {
     const isDesktop = useMediaQuery("(min-width: 768px)");
-
-    if (isDesktop) {
-        return <DialogContentComponent title={title} description={description} price={price} picture={picture} />;
-    }
-
-    return <DrawerContentComponent picture={picture} title={title} description={description} price={price} />;
+    return isDesktop ? <DialogContentComponent {...props} /> : <DrawerContentComponent {...props} />;
 }

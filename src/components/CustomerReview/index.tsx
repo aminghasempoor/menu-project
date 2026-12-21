@@ -43,7 +43,7 @@ const CustomerReview = () => {
     async function onSubmit(values: CustomerReviewSchemaForm) {
         setLoadingData(true);
         try {
-            const response = (await requestServer(`${CREATE_REVIEW}${user?.username}`, "post", {
+            await requestServer(`${CREATE_REVIEW}${user?.username}`, "post", {
                 data: {
                     stars: `${values.stars}`,
                     description: values.description,
@@ -51,8 +51,8 @@ const CustomerReview = () => {
                 success: {
                     notification: { show: true },
                 },
-            })) as { data: { data: { token: string } } };
-            console.log(response);
+            });
+            form.reset();
             closeDialog();
             closeDrawer();
         } catch (error) {

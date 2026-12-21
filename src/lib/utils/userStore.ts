@@ -64,7 +64,7 @@ const useUserStore = create<UserStoreState>((set, get) => ({
     changeLanguageState: (userChangedLanguage: boolean) => set({ userChangedLanguage }),
 
     // the token lives in an httpOnly cookie (cleared by the server); this only resets client state
-    clearSession: () => set({ isAuth: false, initAuthState: true }),
+    clearSession: () => set({ isAuth: false, initAuthState: true, errorState: false }),
 
     logout: async () => {
         get().clearUser();

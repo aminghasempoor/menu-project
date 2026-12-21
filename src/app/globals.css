@@ -5,30 +5,27 @@
 
 @layer base {
     :root {
-        --background: 49 31% 93%;
-        --foreground: 0 0% 14%;
-        --card: 86 32% 96%;
-        --card-foreground: 0 0% 14%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 14%;
+        --background: 42 56% 92%;
+        --foreground: 18 28% 12%;
+        --card: 40 100% 97%;
+        --card-foreground: var(--foreground);
+        --popover: var(--card);
+        --popover-foreground: var(--foreground);
 
-        --primary: 84 12% 33%;
-        --primary-foreground: 0 0% 100%;
+        --primary: 12 55% 30%;
+        --primary-foreground: 38 100% 95%;
+        --secondary: 36 42% 85%;
+        --secondary-foreground: var(--foreground);
+        --muted: 38 34% 87%;
+        --muted-foreground: 20 15% 36%;
+        --accent: 34 78% 79%;
+        --accent-foreground: var(--foreground);
+        --destructive: 3 65% 39%;
+        --destructive-foreground: 0 0% 100%;
 
-        --secondary: 84 11% 63%;
-        --secondary-foreground: 0 0% 14%;
-
-        --muted: 24 56% 90%;
-        --muted-foreground: 84 12% 33%;
-
-        --accent: 84 11% 63%;
-        --accent-foreground: 0 0% 14%;
-
-        --destructive: 24 57% 71%;
-
-        --border: 24 57% 71%;
-        --input: 24 57% 71%;
-        --ring: 84 11% 63%;
+        --border: 32 25% 77%;
+        --input: 25 17% 48%;
+        --ring: var(--primary);
 
         --radius: 0.5rem;
 
@@ -50,30 +47,27 @@
     }
 
     .dark {
-        --background: 24 15% 15%;
-        --foreground: 30 45% 94%;
-        --card: 30 8% 20%;
-        --card-foreground: 30 45% 94%;
-        --popover: 30 11% 15%;
-        --popover-foreground: 30 45% 94%;
+        --background: 20 15% 8%;
+        --foreground: 38 100% 95%;
+        --card: 20 16% 13%;
+        --card-foreground: var(--foreground);
+        --popover: var(--card);
+        --popover-foreground: var(--foreground);
 
-        --primary: 84 11% 63%;
-        --primary-foreground: 24 20% 10%;
+        --primary: 34 78% 72%;
+        --primary-foreground: 18 28% 12%;
+        --secondary: 20 18% 21%;
+        --secondary-foreground: var(--foreground);
+        --muted: 20 12% 18%;
+        --muted-foreground: 32 24% 74%;
+        --accent: 18 36% 26%;
+        --accent-foreground: var(--foreground);
+        --destructive: 5 88% 73%;
+        --destructive-foreground: 18 28% 12%;
 
-        --secondary: 24 56% 90%;
-        --secondary-foreground: 24 20% 10%;
-
-        --muted: 24 13% 21%;
-        --muted-foreground: 30 20% 84%;
-
-        --accent: 24 57% 71%;
-        --accent-foreground: 0 0% 11%;
-
-        --destructive: 17 47% 45%;
-
-        --border: 30 11% 33%;
-        --input: 30 11% 33%;
-        --ring: 84 11% 63%;
+        --border: 22 14% 28%;
+        --input: 26 15% 49%;
+        --ring: var(--primary);
 
         --chart-1: 24 57% 71%;
         --chart-2: 84 11% 63%;
@@ -99,5 +93,24 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .page-gutter {
+        padding-inline: clamp(1.25rem, 5vw, 5rem);
+    }
+
+    .venue-title,
+    .section-title {
+        @apply font-doran font-bold;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
     }
 }

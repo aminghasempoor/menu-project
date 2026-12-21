@@ -1,5 +1,13 @@
 import { test, expect } from "@playwright/test";
 
+// keep tests hermetic: map tiles and other third-party requests can hang the "load" event
+test.beforeEach(async ({ page }) => {
+    await page.route(
+        (url) => url.hostname !== "localhost",
+        (route) => route.abort()
+    );
+});
+
 test("home shows the venue loaded on the server", async ({ page }) => {
     await page.goto("/fa");
     await expect(page.getByText("02112345678")).toBeVisible();

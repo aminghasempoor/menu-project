@@ -1,35 +1,37 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "@/i18n/routing";
+import type { FoodView } from "@/lib/hooks/useReports";
 
-export function Statistics({ view }: { view: number }) {
-    const t = useTranslations("Statistics");
-
-    const stats = [
-        { label: "review", value: view },
-        { label: "items", value: "52" },
-        { label: "categories", value: "11" },
-    ];
+export function Statistics({ foodViews }: { foodViews: FoodView[] }) {
+    const t = useTranslations("LineChart");
+    const number = new Intl.NumberFormat(useLocale());
+    const top = [...foodViews].sort((a, b) => b.sum - a.sum).slice(0, 5);
 
     return (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <Card className="w-full max-w-xl mx-auto rounded-2xl shadow-md mt-5">
-                <CardContent className="flex justify-between items-center p-4 gap-4 text-center text-sm font-medium">
-                    {stats.map((stat, index) => (
-                        <motion.div
-                            key={index}
-                            className="flex-1"
-                            whileHover={{ scale: 1.05 }}
-                            transition={{ type: "spring", stiffness: 300 }}
-                        >
-                            <div className="text-xl sm:text-2xl font-bold">{stat.value}</div>
-                            <div className="mt-1">{t(stat.label)}</div>
-                        </motion.div>
+        <section className="min-w-0 rounded-3xl border bg-card p-4 text-card-foreground sm:p-7">
+            <h2 className="text-xl font-semibold">{t("staff")}</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("staffHint")}</p>
+            {top.length ? (
+                <ol className="my-4 divide-y">
+                    {top.map(({ id, name, sum }) => (
+                        <li key={id} className="flex items-center justify-between gap-3 py-3">
+                            <bdi className="min-w-0 [overflow-wrap:anywhere]">{name}</bdi>
+                            <span className="rounded-full bg-secondary px-3 py-1 font-semibold tabular-nums text-secondary-foreground">
+                                {number.format(sum)}
+                            </span>
+                        </li>
                     ))}
-                </CardContent>
-            </Card>
-        </motion.div>
+                </ol>
+            ) : (
+                <p className="my-8 text-sm text-muted-foreground">{t("staffEmpty")}</p>
+            )}
+            <Link href="/dashboard/items" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-primary hover:underline focus-visible:outline">
+                {t("items")}
+                <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" />
+            </Link>
+        </section>
     );
 }

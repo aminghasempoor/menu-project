@@ -1,86 +1,80 @@
+import { useLocale } from "next-intl";
 import { CardItems } from "@/components/Main/CardItems";
 import { Food } from "@/lib/utils/menuTypes";
-import { motion } from "framer-motion";
-import { useMediaQuery } from "@/hooks/use-media-query";
-import RecommendedItemDialog from "@/components/Main/RecommendedItemDialog";
-import RecommendedItemDrawer from "@/components/Main/RecommendedItemDrawer";
+import { motion, useReducedMotion } from "framer-motion";
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 12 },
     visible: (i: number) => ({
         opacity: 1,
         y: 0,
         transition: {
-            delay: i * 0.1,
+            duration: 0.32,
+            ease: "easeOut" as const,
+            delay: Math.min(i, 2) * 0.04,
         },
     }),
 };
 
 export function Main({
-    id,
     title,
     recommendedItems,
     foodItem,
     isLast,
 }: {
-    id: string;
     title: string;
     recommendedItems: Food[];
     foodItem: Food[];
     isLast: boolean;
 }) {
-    const isDesktop = useMediaQuery("(min-width: 768px)");
+    const locale = useLocale();
+    const reduce = useReducedMotion();
+    const entrance = reduce
+        ? { initial: false as const, animate: "visible" }
+        : {
+              initial: "hidden",
+              whileInView: "visible",
+              viewport: { once: true, margin: "0px 0px 80px 0px" },
+          };
     return (
-        <div id={id} className={`mx-5 ${isLast ? "mb-20" : "mb-10"}`}>
-            <div className="flex items-center pb-5">
-                <div className="border-t-2 flex-grow mr-2 border-black" />
-                <h1 className="scroll-m-20 text-3xl font-bold tracking-tight lg:text-4xl px-4">{title}</h1>
-                <div className="border-t-2 flex-grow ml-2 border-black" />
-            </div>
+        <div className={`page-gutter ${isLast ? "mb-20" : "mb-10"}`}>
+            <h1 className="section-title mb-5 border-b border-border pb-3 text-start">{title}</h1>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
                 {recommendedItems.length > 0 &&
                     recommendedItems
                         .filter((item) => item.is_recommended)
                         .map((item, index) => (
                             <motion.div
-                                key={`recommended-${index}`}
+                                key={`recommended-${item.id}`}
+                                className={index === 0 ? "min-w-0 sm:col-span-2" : "min-w-0"}
                                 custom={index}
-                                initial="hidden"
-                                animate="visible"
+                                {...entrance}
                                 variants={itemVariants}
                             >
-                                {isDesktop ? (
-                                    <RecommendedItemDialog
-                                        ingredients={item.ingredients}
-                                        title={item.name_fa}
-                                        description={item.description}
-                                        price={item.price}
-                                        picture={item.image}
-                                    />
-                                ) : (
-                                    <RecommendedItemDrawer
-                                        ingredients={item.ingredients}
-                                        title={item.name_fa}
-                                        description={item.description}
-                                        price={item.price}
-                                        picture={item.image}
-                                    />
-                                )}
+                                <CardItems
+                                    recommended
+                                    ingredients={item.ingredients}
+                                    title={locale === "en" ? item.name?.trim() || item.name_fa : item.name_fa}
+                                    description={item.description}
+                                    price={item.price}
+                                    picture={item.image}
+                                />
                             </motion.div>
                         ))}
                 {foodItem
                     .filter((item) => !item.is_recommended)
                     .map((item, index) => (
                         <motion.div
-                            key={`food-${index}`}
+                            key={`food-${item.id}`}
+                            className="min-w-0"
                             custom={index}
-                            initial="hidden"
-                            animate="visible"
+                            {...entrance}
                             variants={itemVariants}
                         >
                             <CardItems
+                                ingredients={item.ingredients}
                                 picture={item.image}
-                                title={item.name_fa}
+                                title={locale === "en" ? item.name?.trim() || item.name_fa : item.name_fa}
                                 description={item.description}
                                 price={item.price}
                             />

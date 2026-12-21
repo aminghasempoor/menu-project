@@ -33,9 +33,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
     return (
         <WithAuthMiddleware>
-            <DashboardLayout>
-                <div className={"px-10"}>{children}</div>
-            </DashboardLayout>
+            <DashboardLayout>{children}</DashboardLayout>
         </WithAuthMiddleware>
     );
 };

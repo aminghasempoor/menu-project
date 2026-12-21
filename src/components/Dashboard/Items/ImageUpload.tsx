@@ -1,51 +1,60 @@
-import React, { useEffect, useState } from "react";
-import UploadSystem from "@/core/UploadSystem";
+import Image from "next/image";
+import { ImagePlus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { itemImageTypes } from "@/lib/utils/schemas";
+import { useFormField } from "@/components/ui/form";
 
 interface ImageUploadProps {
-    value: string | File | null;
+    value: string | File | null | undefined;
     onChange: (file: File) => void;
+    inputRef: (input: HTMLInputElement | null) => void;
 }
 
-const ImageUpload: React.FC<ImageUploadProps> = ({ value, onChange }) => {
-    const [beforeImg, setBeforeImg] = useState<string | null>(
-        value ? (typeof value === "string" ? value : URL.createObjectURL(value)) : null
-    );
-    const [beforeFileType, setBeforeFileType] = useState<string | null>(value ? "image/" : null);
-    const [showBeforeImage, setShowBeforeImage] = useState<boolean>(!value);
+export default function ImageUpload({ value, onChange, inputRef }: ImageUploadProps) {
+    const t = useTranslations("Items");
+    const { error, formItemId, formMessageId } = useFormField();
+    const [preview, setPreview] = useState<string | null>(null);
+    const [failed, setFailed] = useState<string | null>(null);
 
     useEffect(() => {
-        if (value) {
-            setShowBeforeImage(false);
-            if (typeof value === "string") {
-                setBeforeImg(value);
-                setBeforeFileType("image/");
-            } else if (value instanceof File) {
-                setBeforeImg(URL.createObjectURL(value));
-                setBeforeFileType(value.type);
-            }
+        if (!(value instanceof File)) {
+            setPreview(null);
+            return;
         }
+        const url = URL.createObjectURL(value);
+        setPreview(url);
+        return () => URL.revokeObjectURL(url);
     }, [value]);
 
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const uploadedFile = event.target?.files?.[0];
-        if (uploadedFile) {
-            const fileType = uploadedFile.type;
-            setBeforeImg(URL.createObjectURL(uploadedFile));
-            setBeforeFileType(fileType);
-            onChange(uploadedFile);
-            setShowBeforeImage(false);
-        }
-    };
-
+    const src = typeof value === "string" ? value : preview;
     return (
-        <UploadSystem
-            selectedImage={beforeImg}
-            handleUploadChange={handleFileChange}
-            fileType={beforeFileType}
-            // imageSize={[250, 150]}
-            showAddIcon={showBeforeImage}
-        />
+        <label className="relative flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-muted p-3 text-center focus-within:ring-2 focus-within:ring-ring">
+            <input
+                ref={inputRef}
+                id={formItemId}
+                type="file"
+                accept={itemImageTypes.join(",")}
+                className="sr-only"
+                aria-invalid={!!error}
+                aria-describedby={error ? formMessageId : undefined}
+                onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) onChange(file);
+                    event.target.value = "";
+                }}
+            />
+            {src && src !== failed ? (
+                <Image src={src} alt="" fill unoptimized className="object-cover" onError={() => setFailed(src)} />
+            ) : (
+                <span className="text-sm text-muted-foreground" role="status">
+                    {src ? t("photoUnavailable") : t("choosePhoto")}
+                </span>
+            )}
+            <span className="relative mt-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 text-sm font-semibold text-card-foreground shadow-sm">
+                <ImagePlus aria-hidden className="size-4 shrink-0" />
+                {value ? t("replacePhoto") : t("upload_image")}
+            </span>
+        </label>
     );
-};
-
-export default ImageUpload;
+}

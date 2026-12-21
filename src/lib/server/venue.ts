@@ -11,9 +11,9 @@ const getUsername = async () => {
     return (h.get("x-forwarded-host") ?? h.get("host") ?? "").split(".")[0];
 };
 
-async function getJson<T>(url: string): Promise<T | null> {
+async function getJson<T>(url: string, fresh = false): Promise<T | null> {
     try {
-        const res = await fetch(url, { next: { revalidate: 60 } });
+        const res = await fetch(url, fresh ? { cache: "no-store" } : { next: { revalidate: 60 } });
         return res.ok ? ((await res.json()).data as T) : null;
     } catch {
         return null;
@@ -23,5 +23,5 @@ async function getJson<T>(url: string): Promise<T | null> {
 // cache(): layout and page share one fetch per request
 export const getVenue = cache(async () => getJson<Venue>(`${GET_USER_HOME}${await getUsername()}`));
 
-export const getMenu = async (menuType: 1 | 2) =>
-    getJson<MenuCategory[]>(`${GET_COFFEE_MENU}?username=${await getUsername()}&menu_type=${menuType}`);
+export const getMenu = async (menuType: 1 | 2, fresh = false) =>
+    getJson<MenuCategory[]>(`${GET_COFFEE_MENU}?username=${await getUsername()}&menu_type=${menuType}`, fresh);

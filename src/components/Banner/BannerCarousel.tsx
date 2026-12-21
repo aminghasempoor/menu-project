@@ -1,85 +1,111 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { Card, CardContent } from "@/components/ui/card";
-import { usePathname } from "next/navigation";
-import clsx from "clsx";
+import { useTranslations } from "next-intl";
 
-export function BannerCarousel({ names: menuNames }: { names: string[] }) {
-    const pathname = usePathname();
-    const locales = ["en", "fa"];
-    const segments = pathname.split("/").filter(Boolean);
-    const currentDirection = locales.includes(segments[0]) ? segments[0] : "fa";
+type Category = { id: string; title: string };
 
-    const ref = useRef<HTMLDivElement>(null);
-    const [isSticky, setIsSticky] = useState(false);
-    const [height, setHeight] = useState(0);
+export function BannerCarousel({ categories }: { categories: Category[] }) {
+    const t = useTranslations("Categories");
+    const rail = useRef<HTMLDivElement>(null);
+    const [activeId, setActiveId] = useState(categories[0]?.id);
 
     useEffect(() => {
-        if (ref.current) {
-            setHeight(ref.current.offsetHeight);
-        }
+        const sections = categories
+            .map(({ id }) => document.getElementById(id))
+            .filter((section): section is HTMLElement => section !== null);
+        if (!sections.length) return;
 
-        const handleScroll = () => {
-            const offset = ref.current?.offsetTop || 0;
-            if (window.scrollY > offset + 50) {
-                setIsSticky(true);
-            } else {
-                setIsSticky(false);
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const margin = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) || 0;
+            let first = 0;
+            let last = sections.length - 1;
+            // Find the last heading above the same line used by category jumps.
+            while (first < last) {
+                const mid = Math.ceil((first + last) / 2);
+                if (sections[mid].getBoundingClientRect().top <= margin + 2) first = mid;
+                else last = mid - 1;
             }
+            const atEnd = window.scrollY > 0 &&
+                window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+            setActiveId(sections[atEnd ? sections.length - 1 : first].id);
+        };
+        const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        };
+        const observer = new ResizeObserver(schedule);
+        sections.forEach((section) => observer.observe(section));
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule);
+        update();
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("scroll", schedule);
+            window.removeEventListener("resize", schedule);
+            cancelAnimationFrame(frame);
+        };
+    }, [categories]);
+
+    useEffect(() => {
+        const row = rail.current;
+        const button = row?.querySelector<HTMLButtonElement>('[aria-current="location"]');
+        if (!row || !button) return;
+        const reveal = (behavior: ScrollBehavior) => {
+            const bounds = row.getBoundingClientRect();
+            const item = button.getBoundingClientRect();
+            if (item.left >= bounds.left && item.right <= bounds.right) return;
+
+            // Keep the current category visible without moving the page or changing focus.
+            row.scrollBy({
+                left: item.left + item.width / 2 - bounds.left - bounds.width / 2,
+                behavior,
+            });
         };
 
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        reveal(reduce ? "instant" : "smooth");
+
+        let width = row.clientWidth;
+        const observer = new ResizeObserver(() => {
+            if (width === row.clientWidth) return;
+            width = row.clientWidth;
+            reveal("instant");
+        });
+        observer.observe(row);
+        return () => observer.disconnect();
+    }, [activeId, categories]);
 
     return (
-        <>
-            {isSticky && <div style={{ height }} />}
-            <div
-                ref={ref}
-                className={clsx(
-                    "transition-all duration-300 w-full z-20",
-                    isSticky ? "fixed top-0 left-0 right-0 backdrop-blur-md shadow-md" : ""
-                )}
-            >
-                <Carousel
-                    opts={{
-                        align: "start",
-                        loop: false,
-                        direction: currentDirection === "fa" ? "rtl" : "ltr",
-                        dragFree: true,
-                    }}
-                    className="w-full max-w-4xl lg:max-w-7xl mx-auto px-4 py-2"
-                >
-                    <CarouselContent className="-ml-2">
-                        {menuNames.length > 0 ? (
-                            menuNames.map((nameFa, index) => (
-                                <CarouselItem
-                                    key={index}
-                                    className="basis-1/3 tablet:basis-1/3 tablet_big:basis-1/4 lg:basis-1/6 pl-2"
-                                >
-                                    <Card
-                                        onClick={() => {
-                                            const section = document.getElementById(nameFa);
-                                            section?.scrollIntoView({ behavior: "smooth" });
-                                        }}
-                                        className="rounded-xl border bg-white/40 backdrop-blur-md shadow-sm hover:shadow-md transition cursor-pointer"
-                                    >
-                                        <CardContent className="flex items-center justify-center gap-1 p-2">
-                                            {/* فقط متن بدون آیکون */}
-                                            <span className="text-sm font-medium">{nameFa}</span>
-                                        </CardContent>
-                                    </Card>
-                                </CarouselItem>
-                            ))
-                        ) : (
-                            // اگر داده نبود می‌تونی یه پیام یا Skeleton اینجا بذاری
-                            <p className="p-4 text-center w-full">دسته بندی موجود نیست.</p>
-                        )}
-                    </CarouselContent>
-                </Carousel>
+        <nav
+            aria-label={t("title")}
+            className="sticky top-0 z-20 mb-6 border-b border-border bg-background/95 text-foreground backdrop-blur-md"
+        >
+            <div ref={rail} className="page-gutter flex gap-2 overflow-x-auto overscroll-x-contain py-3 [scrollbar-width:thin]">
+                {categories.map(({ id, title }, index) => (
+                    <button
+                        key={id}
+                        type="button"
+                        title={title}
+                        aria-controls={id}
+                        aria-current={activeId === id ? "location" : undefined}
+                        onClick={() => {
+                            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                            document.getElementById(id)?.scrollIntoView({
+                                behavior: reduce ? "instant" : "smooth",
+                                block: "start",
+                            });
+                        }}
+                        className="aria-[current=location]:border-primary aria-[current=location]:bg-primary aria-[current=location]:text-primary-foreground inline-flex min-h-11 max-w-full shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-card px-4 font-bold hover:border-primary hover:bg-accent hover:text-accent-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:transition-colors"
+                    >
+                        <span aria-hidden className="shrink-0 text-xs tabular-nums opacity-80">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <bdi className="truncate">{title}</bdi>
+                    </button>
+                ))}
             </div>
-        </>
+        </nav>
     );
 }
