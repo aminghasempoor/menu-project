@@ -5,11 +5,25 @@ import { Input } from "@/components/ui/input";
 import { useLocale, useTranslations } from "next-intl";
 import { MessageSquare, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDashboardReviews } from "@/lib/hooks/useDashboardReviews";
 import ReviewSkeleton from "./ReviewSkeleton";
 
 function validScore(stars: number) {
     return Number.isInteger(stars) && stars >= 1 && stars <= 5;
+}
+
+function RatingStars({ stars }: { stars: number }) {
+    return (
+        <span aria-hidden className="flex gap-1">
+            {[1, 2, 3, 4, 5].map((n) => (
+                <Star
+                    key={n}
+                    className={n <= stars ? "size-4 fill-current text-primary" : "size-4 text-muted-foreground"}
+                />
+            ))}
+        </span>
+    );
 }
 
 export default function CustomerReviewComponent() {
@@ -76,7 +90,7 @@ export default function CustomerReviewComponent() {
                         </div>
                         <p className="font-medium">{t("count", { count: data.length })}</p>
                     </div>
-                    <div className="flex flex-col gap-3 sm:flex-row">
+                    <div className="flex flex-col gap-3 lg:flex-row">
                         <Input
                             ref={searchRef}
                             type="search"
@@ -86,19 +100,41 @@ export default function CustomerReviewComponent() {
                             onChange={(event) => setQuery(event.target.value)}
                             className="h-12 min-w-0 rounded-full bg-card px-4 motion-reduce:transition-none"
                         />
-                        <select
-                            aria-label={reviews("rating")}
-                            value={rating}
-                            onChange={(event) => setRating(event.target.value)}
-                            className="h-12 shrink-0 rounded-full border border-input bg-card px-4 focus-visible:ring-2 focus-visible:ring-ring"
+                        <Select
+                            value={rating || "all"}
+                            onValueChange={(value) => setRating(value === "all" ? "" : value)}
                         >
-                            <option value="">{reviews("allRatings")}</option>
-                            {[5, 4, 3, 2, 1].map((stars) => (
-                                <option key={stars} value={stars}>
-                                    {t("score", { stars })}
-                                </option>
-                            ))}
-                        </select>
+                            <SelectTrigger
+                                aria-label={reviews("rating")}
+                                className="h-12 shrink-0 rounded-full bg-card px-4 text-start hover:border-primary/60 focus-visible:ring-2 motion-safe:transition-colors lg:w-56 motion-safe:[&>svg]:transition-transform [&[data-state=open]>svg]:rotate-180"
+                            >
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent
+                                sideOffset={4}
+                                collisionPadding={12}
+                                className="max-h-[var(--radix-select-content-available-height)] rounded-2xl bg-card font-sans text-card-foreground shadow-xl motion-reduce:!animate-none rtl:font-pinar data-[state=open]:duration-200 data-[state=closed]:duration-150 data-[state=open]:zoom-in-100 data-[state=closed]:zoom-out-100"
+                            >
+                                {["all", "5", "4", "3", "2", "1"].map((value) => (
+                                    <SelectItem
+                                        key={value}
+                                        value={value}
+                                        className="min-h-11 rounded-xl text-start motion-safe:transition-colors data-[state=checked]:bg-secondary data-[state=checked]:font-semibold data-[highlighted]:ring-1 data-[highlighted]:ring-inset data-[highlighted]:ring-primary/60"
+                                    >
+                                        {value === "all" ? (
+                                            reviews("allRatings")
+                                        ) : (
+                                            <span
+                                                dir={locale === "fa" ? "rtl" : "ltr"}
+                                                className="flex items-center gap-3">
+                                                {t("score", { stars: Number(value) })}
+                                                <RatingStars stars={Number(value)} />
+                                            </span>
+                                        )}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                         <Button
                             type="button"
                             variant="outline"
@@ -129,22 +165,8 @@ export default function CustomerReviewComponent() {
                                         {review.customer_name?.trim() || t("guest")}
                                     </bdi>
                                     {validScore(review.stars) ? (
-                                        <span
-                                            role="img"
-                                            aria-label={t("score", { stars: review.stars })}
-                                            className="flex gap-1"
-                                        >
-                                            {[1, 2, 3, 4, 5].map((n) => (
-                                                <Star
-                                                    key={n}
-                                                    aria-hidden
-                                                    className={
-                                                        n <= review.stars
-                                                            ? "size-4 fill-current text-primary"
-                                                            : "size-4 text-muted-foreground"
-                                                    }
-                                                />
-                                            ))}
+                                        <span role="img" aria-label={t("score", { stars: review.stars })}>
+                                            <RatingStars stars={review.stars} />
                                         </span>
                                     ) : (
                                         <span className="text-sm text-muted-foreground">{reviews("unavailable")}</span>

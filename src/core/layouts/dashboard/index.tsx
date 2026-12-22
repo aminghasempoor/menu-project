@@ -30,7 +30,7 @@ function Workspace({ children }: { children: React.ReactNode }) {
                         onClick={toggleSidebar}
                         aria-label={t("toggle")}
                         aria-expanded={isMobile ? openMobile : open}
-                        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-accent focus-visible:outline"
+                        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-accent focus-visible:outline active:bg-secondary motion-safe:transition-[background-color,transform] motion-safe:active:scale-90"
                     >
                         <Icon aria-hidden className="size-5 rtl:-scale-x-100" />
                     </button>

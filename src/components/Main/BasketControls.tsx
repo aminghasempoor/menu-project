@@ -9,7 +9,13 @@ import type { Food } from "@/lib/utils/menuTypes";
 const button =
     "grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current motion-safe:transition-transform motion-safe:active:scale-90";
 
-export function BasketControls({ food, title }: { food: Food; title: string }) {
+type BasketControlsProps = {
+    food: Pick<Food, "id" | "user_id" | "name" | "name_fa" | "price">;
+    title: string;
+    onRemove?: () => void;
+};
+
+export function BasketControls({ food, title, onRemove }: BasketControlsProps) {
     const t = useTranslations("Basket");
     const format = useFormatter();
     const plus = useRef<HTMLButtonElement>(null);
@@ -30,7 +36,10 @@ export function BasketControls({ food, title }: { food: Food; title: string }) {
                         className={button}
                         aria-label={t(count === 1 ? "remove" : "decrease", { title })}
                         onClick={() => {
-                            if (count === 1) plus.current?.focus({ preventScroll: true });
+                            if (count === 1) {
+                                if (onRemove) onRemove();
+                                else plus.current?.focus({ preventScroll: true });
+                            }
                             decrement(food.id);
                         }}
                     >

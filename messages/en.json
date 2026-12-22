@@ -4,6 +4,15 @@
   "unit": "hezar toman",
   "error": "Error Loading Data",
   "logo": "Menulita",
+  "Palettes": {
+    "default": "Menulita",
+    "midnight": "Midnight",
+    "sage": "Sage",
+    "terracotta": "Terracotta",
+    "asphalt": "Asphalt",
+    "dusk": "Dusk",
+    "ocean": "Ocean"
+  },
   "MenuControls": {
     "theme": "Choose theme",
     "language": "Language",
@@ -45,6 +54,15 @@
     "login": "Login"
   },
   "Basket": {
+    "edit": "Edit",
+    "done": "Done",
+    "editHint": "Changes are saved in this tab.",
+    "view": "View basket",
+    "title": "Your basket",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "hint": "Show this list to your waiter. No order has been sent.",
+    "total": "Total",
+    "close": "Close basket",
     "add": "Add {title} to basket",
     "increase": "Increase quantity of {title}",
     "decrease": "Decrease quantity of {title}",
@@ -238,6 +256,10 @@
     "items": "Items",
     "category": "Categories",
     "log_out": "Log Out",
+    "loggingOut": "Logging out…",
+    "logoutFailed": "Couldn’t log out. Try again.",
+    "retryLogout": "Retry logout",
+    "user": "User",
     "settings": "Settings",
     "application": "Application",
     "global_title": "menulita",

@@ -12,6 +12,7 @@ import { ScrollToTopButton } from "@/core/ScrollToTopButton";
 import { useVenue } from "@/components/VenueProvider";
 import { motion, useReducedMotion, type MotionProps } from "framer-motion";
 import MenuState from "./MenuState";
+import { BasketBar } from "./BasketBar";
 
 const ContactMapSection = dynamic(() => import("@/core/SimpleMap"), {
     ssr: false,
@@ -70,6 +71,8 @@ export function MenuPage({ menu }: { menu: MenuCategory[] | null }) {
                     </motion.div>
                 </section>
             ))}
+
+            <BasketBar />
 
             <motion.div {...entrance}>
                 <div className="page-gutter flex flex-col gap-3 py-6 sm:flex-row sm:items-center">

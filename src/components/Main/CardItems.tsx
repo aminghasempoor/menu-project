@@ -6,6 +6,7 @@ import { DialogContentComponent } from "./DialogContentComponent";
 import { DrawerContentComponent } from "./DrawerContentComponent";
 
 export type FoodDetailsProps = {
+    food: Food;
     picture: string;
     title: string;
     description: string;
@@ -14,7 +15,7 @@ export type FoodDetailsProps = {
     recommended?: boolean;
 };
 
-export function CardItems({ food, ...props }: FoodDetailsProps & { food: Food }) {
+export function CardItems(props: FoodDetailsProps) {
     const isDesktop = useMediaQuery("(min-width: 768px)");
     return (
         <div className="relative h-full">
@@ -24,7 +25,7 @@ export function CardItems({ food, ...props }: FoodDetailsProps & { food: Food })
                     props.recommended ? "absolute bottom-5 end-5 sm:bottom-6 sm:end-6" : "absolute bottom-5 end-5"
                 }
             >
-                <BasketControls food={food} title={props.title} />
+                <BasketControls food={props.food} title={props.title} />
             </div>
         </div>
     );

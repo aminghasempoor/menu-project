@@ -44,11 +44,21 @@ for (const locale of ["en", "fa"] as const) {
             await expect(rows).toHaveCount(1);
             await expect(rows).toContainText("قهوه");
             await search.fill("قهوه");
-            await rating.selectOption("5");
+            await rating.click();
+            const options = page.getByRole("option");
+            await expect(options).toHaveCount(6);
+            await options.nth(1).click();
+            await expect(rating.locator("svg.fill-current")).toHaveCount(5);
             await expect(panel.getByRole("status")).toHaveText(
                 locale === "fa" ? "نمایش ۱ از ۳ نظر" : "Showing 1 of 3"
             );
-            await rating.selectOption("4");
+            await rating.press("Enter");
+            await expect(options.nth(1)).toBeFocused();
+            await page.keyboard.press("ArrowDown");
+            await expect(options.nth(2)).toBeFocused();
+            await page.keyboard.press("Enter");
+            await expect(rating).toBeFocused();
+            await expect(rating.locator("svg.fill-current")).toHaveCount(4);
             await expect(rows).toHaveCount(0);
             await expect(panel.getByRole("status")).toHaveText(reviews.noMatches);
             await expect(average).toBeVisible();
@@ -58,7 +68,7 @@ for (const locale of ["en", "fa"] as const) {
             await reset.press("Enter");
             await expect(search).toBeFocused();
             await expect(search).toHaveValue("");
-            await expect(rating).toHaveValue("");
+            await expect(rating).toHaveText(reviews.allRatings);
             await expect(rows).toHaveCount(3);
             await expect(reset).toBeDisabled();
             expect(requests).toEqual(["demo", "demo"]);

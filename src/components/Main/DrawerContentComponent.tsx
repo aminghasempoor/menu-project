@@ -1,3 +1,4 @@
+import { BasketControls } from "./BasketControls";
 import { useState } from "react";
 import Image from "next/image";
 import { Star, X } from "lucide-react";
@@ -15,6 +16,7 @@ import { RecommendedItem } from "./RecommendedItem";
 import type { FoodDetailsProps } from "./CardItems";
 
 export function DrawerContentComponent({
+    food,
     picture,
     title,
     description,
@@ -81,9 +83,14 @@ export function DrawerContentComponent({
                         )}
                     </div>
                 </div>
-                <p className="shrink-0 border-t border-border px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-start text-2xl font-bold tabular-nums text-primary [overflow-wrap:anywhere]">
-                    <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
-                </p>
+                <div className="shrink-0 border-t border-border px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-start flex flex-wrap items-center justify-between gap-3">
+                    <p className="min-w-0 text-2xl font-bold tabular-nums text-primary [overflow-wrap:anywhere]">
+                        <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
+                    </p>
+                    <div data-vaul-no-drag="" className="flex w-[120px] shrink-0 justify-end">
+                        <BasketControls food={food} title={title} />
+                    </div>
+                </div>
             </DrawerContent>
         </Drawer>
     );
