@@ -126,7 +126,8 @@ export default function CustomerReviewComponent() {
                                         ) : (
                                             <span
                                                 dir={locale === "fa" ? "rtl" : "ltr"}
-                                                className="flex items-center gap-3">
+                                                className="flex items-center gap-3"
+                                            >
                                                 {t("score", { stars: Number(value) })}
                                                 <RatingStars stars={Number(value)} />
                                             </span>

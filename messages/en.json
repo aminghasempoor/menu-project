@@ -54,14 +54,12 @@
     "login": "Login"
   },
   "Basket": {
-    "edit": "Edit",
-    "done": "Done",
-    "editHint": "Changes are saved in this tab.",
     "view": "View basket",
     "title": "Your basket",
     "count": "{count, plural, one {# item} other {# items}}",
     "hint": "Show this list to your waiter. No order has been sent.",
     "total": "Total",
+    "clear": "Clear basket",
     "close": "Close basket",
     "add": "Add {title} to basket",
     "increase": "Increase quantity of {title}",

@@ -162,7 +162,8 @@ export function DashboardSidebar({ trigger }: { trigger: RefObject<HTMLButtonEle
                         [rtl ? "right" : "left"]: rtl
                             ? "calc(env(safe-area-inset-right, 0px) + 12px)"
                             : "calc(env(safe-area-inset-left, 0px) + 12px)",
-                        maxWidth: "calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 44px)",
+                        maxWidth:
+                            "calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 44px)",
                     }}
                     className={cn(
                         "fixed z-50 w-72 overflow-hidden rounded-3xl border border-border/70 bg-card font-sans shadow-2xl outline-none [touch-action:pan-y_pinch-zoom] rtl:font-pinar",

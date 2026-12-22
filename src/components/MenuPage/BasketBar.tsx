@@ -1,29 +1,47 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { BasketControls } from "@/components/Main/BasketControls";
-import { ChevronUp, ShoppingBasket, X } from "lucide-react";
+import { ChevronUp, ShoppingBasket, Trash2, X } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useBasket } from "@/components/BasketProvider";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+    Drawer,
+    DrawerClose,
+    DrawerContent,
+    DrawerDescription,
+    DrawerTitle,
+    DrawerTrigger,
+} from "@/components/ui/drawer";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { basketTotals } from "@/lib/utils/basket";
 
 export function BasketBar() {
     const items = useBasket((state) => state.items);
+    const clear = useBasket((state) => state.clear);
     const t = useTranslations("Basket");
     const unit = useTranslations("Items")("unit");
     const format = useFormatter();
     const locale = useLocale();
     const desktop = useMediaQuery("(min-width: 768px)");
-    const [editing, setEditing] = useState(false);
-    const editButton = useRef<HTMLButtonElement>(null);
+    const list = useRef<HTMLUListElement>(null);
     const emptied = useRef(false);
     if (!items.length) return null;
 
     const { count, total } = basketTotals(items);
-    const price = <bdi>{format.number(total)} {unit}</bdi>;
+    const price = (
+        <bdi>
+            {format.number(total)} {unit}
+        </bdi>
+    );
 
     const Trigger = desktop ? DialogTrigger : DrawerTrigger;
     const Content = desktop ? DialogContent : DrawerContent;
@@ -31,10 +49,7 @@ export function BasketBar() {
     const Description = desktop ? DialogDescription : DrawerDescription;
     const Close = desktop ? DialogClose : DrawerClose;
     function onOpenChange(open: boolean) {
-        if (open) {
-            emptied.current = false;
-            setEditing(false);
-        }
+        if (open) emptied.current = false;
     }
 
     const panel = (
@@ -54,63 +69,72 @@ export function BasketBar() {
                     event.preventDefault();
                     document.querySelector<HTMLButtonElement>('nav button[aria-current="location"]')?.focus();
                 }}
-                className={desktop
-                    ? "flex max-h-[85dvh] w-[92vw] max-w-lg flex-col gap-4 rounded-3xl bg-card p-6 text-start text-card-foreground sm:rounded-3xl"
-                    : "mx-auto max-h-[92dvh] w-full max-w-lg gap-3 rounded-t-3xl bg-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-start text-card-foreground"
+                className={
+                    desktop
+                        ? "flex max-h-[85dvh] w-[92vw] max-w-lg flex-col gap-4 rounded-3xl bg-card p-6 text-start text-card-foreground sm:rounded-3xl"
+                        : "mx-auto max-h-[92dvh] w-full max-w-lg gap-3 rounded-t-3xl bg-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-start text-card-foreground"
                 }
             >
                 <div className="flex items-center justify-between gap-3">
                     <Title className="text-2xl">{t("title")}</Title>
-                    <Close aria-label={t("close")} className="grid size-11 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <Close
+                        aria-label={t("close")}
+                        className="grid size-11 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                    >
                         <X aria-hidden size={20} />
                     </Close>
                 </div>
-                <div className="flex items-center justify-between gap-3">
-                    <Description>{editing ? t("editHint") : t("hint")}</Description>
-                    <button
-                        type="button"
-                        ref={editButton}
-                        data-vaul-no-drag=""
-                        className="min-h-11 shrink-0 rounded-full bg-secondary px-4 font-bold text-secondary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                        onClick={() => setEditing((current) => !current)}
-                    >
-                        {editing ? t("done") : t("edit")}
-                    </button>
-                </div>
-                <ul tabIndex={0} aria-label={t("title")} className="min-h-0 divide-y divide-border overflow-y-auto overscroll-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <Description>{t("hint")}</Description>
+                <ul
+                    ref={list}
+                    tabIndex={0}
+                    aria-label={t("title")}
+                    className="min-h-0 divide-y divide-border overflow-y-auto overscroll-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                >
                     {items.map((item) => {
                         const title = locale === "en" ? item.name?.trim() || item.name_fa : item.name_fa;
                         return (
-                            <li key={item.id} className="flex items-start justify-between gap-3 py-4 text-lg font-bold [overflow-wrap:anywhere]">
+                            <li
+                                key={item.id}
+                                className="flex items-start justify-between gap-3 py-4 text-lg font-bold [overflow-wrap:anywhere]"
+                            >
                                 <div className="min-w-0">
                                     <bdi>{title}</bdi>
                                     <bdi className="mt-1 block text-sm font-normal text-muted-foreground">
                                         {format.number(Number(item.price) * item.quantity)} {unit}
                                     </bdi>
                                 </div>
-                                {editing ? (
-                                    <div data-vaul-no-drag="" className="shrink-0">
-                                        <BasketControls
-                                            food={item}
-                                            title={title}
-                                            onRemove={() => {
-                                                emptied.current = items.length === 1;
-                                                if (!emptied.current) editButton.current?.focus({ preventScroll: true });
-                                            }}
-                                        />
-                                    </div>
-                                ) : (
-                                    <bdi className="rounded-full bg-secondary px-3 py-1 text-secondary-foreground tabular-nums">
-                                        × {format.number(item.quantity)}
-                                    </bdi>
-                                )}
+                                <div data-vaul-no-drag="" className="shrink-0">
+                                    <BasketControls
+                                        food={item}
+                                        title={title}
+                                        onRemove={() => {
+                                            emptied.current = items.length === 1;
+                                            if (!emptied.current) list.current?.focus({ preventScroll: true });
+                                        }}
+                                    />
+                                </div>
                             </li>
                         );
                     })}
                 </ul>
-                <div className="flex flex-wrap justify-between gap-2 border-t border-border pt-4 font-bold [overflow-wrap:anywhere]">
-                    <span>{t("total")}</span>
-                    {price}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 font-bold [overflow-wrap:anywhere]">
+                    <button
+                        type="button"
+                        data-vaul-no-drag=""
+                        onClick={() => {
+                            emptied.current = true;
+                            clear();
+                        }}
+                        className="flex min-h-11 items-center gap-2 rounded-full border border-destructive/40 px-4 text-sm text-destructive focus-visible:outline focus-visible:outline-2 focus-visible:outline-destructive motion-safe:transition-colors hover:bg-destructive/10"
+                    >
+                        <Trash2 aria-hidden size={17} />
+                        {t("clear")}
+                    </button>
+                    <span className="flex items-center gap-2">
+                        <span>{t("total")}</span>
+                        {price}
+                    </span>
                 </div>
             </Content>
         </>
@@ -121,7 +145,9 @@ export function BasketBar() {
             {desktop ? (
                 <Dialog onOpenChange={onOpenChange}>{panel}</Dialog>
             ) : (
-                <Drawer onOpenChange={onOpenChange} autoFocus shouldScaleBackground={false}>{panel}</Drawer>
+                <Drawer onOpenChange={onOpenChange} autoFocus shouldScaleBackground={false}>
+                    {panel}
+                </Drawer>
             )}
         </div>
     );

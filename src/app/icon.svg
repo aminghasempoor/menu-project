@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Menulita">
+  <rect width="64" height="64" rx="14" fill="#3E2A21" />
+  <path d="M24 21c-3-4 3-6 0-10M36 21c-3-4 3-6 0-10" fill="none" stroke="#DFEFCA" stroke-width="4" stroke-linecap="round" />
+  <path d="M44 32h3a6 6 0 0 1 0 12h-3" fill="none" stroke="#F5ECD8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M14 29h30v8a13 13 0 0 1-13 13h-4A13 13 0 0 1 14 37z" fill="#F5ECD8" />
+  <rect x="12" y="27" width="34" height="5" rx="2.5" fill="#B48B7D" />
+  <rect x="12" y="50" width="40" height="5" rx="2.5" fill="#B48B7D" />
+</svg>

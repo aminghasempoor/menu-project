@@ -107,7 +107,7 @@ test("basket bar shows the saved total and restores focus on close", async ({ pa
     await bar.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Your basket" });
     await expect(dialog.getByRole("listitem")).toContainText("اسپرسو تست");
-    await expect(dialog.getByRole("listitem")).toContainText("× 2");
+    await expect(dialog.getByRole("status")).toContainText("in basket: 2");
     await expect(dialog.getByRole("listitem")).toContainText("100,000");
     await expect(dialog).toHaveAttribute("data-vaul-drawer", "");
     await page.keyboard.press("Escape");
@@ -132,25 +132,40 @@ for (const width of [320, 1440]) {
         await page.goto("/en/caffe-menu");
         const bar = page.getByRole("button", { name: /View basket/ });
         const dialog = page.getByRole("dialog", { name: "Your basket" });
-        const edit = dialog.getByRole("button", { name: "Edit", exact: true });
         await page.getByRole("button", { name: "Add اسپرسو تست to basket" }).click();
         await bar.press("Enter");
-        await edit.click();
+        await expect(dialog.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0);
         await dialog.getByRole("button", { name: "Increase quantity of اسپرسو تست" }).click();
         await expect(dialog.getByRole("listitem")).toContainText("100,000");
-        await dialog.getByRole("button", { name: "Done" }).click();
-        await expect(dialog.getByRole("listitem")).toContainText("× 2");
+        await expect(dialog.getByRole("status")).toContainText("in basket: 2");
         await page.keyboard.press("Escape");
         await expect(bar).toBeFocused();
         await expect(bar).toContainText("2 items");
         await page.reload();
         await bar.press("Enter");
-        await edit.click();
         await dialog.getByRole("button", { name: "Decrease quantity of اسپرسو تست" }).click();
         await dialog.getByRole("button", { name: "Remove اسپرسو تست from basket" }).click();
         await expect(dialog).toHaveCount(0);
         await expect(bar).toHaveCount(0);
         await expect(page.locator('nav button[aria-current="location"]')).toBeFocused();
         await expect(page.getByRole("button", { name: "Add اسپرسو تست to basket" })).toBeEnabled();
+    });
+
+    test(`clear basket removes every item at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: width === 320 ? 568 : 900 });
+        await page.goto("/en/caffe-menu");
+        const add = page.getByRole("button", { name: "Add اسپرسو تست to basket" });
+        const bar = page.getByRole("button", { name: /View basket/ });
+        const dialog = page.getByRole("dialog", { name: "Your basket" });
+        await add.click();
+        await page.getByRole("button", { name: "Increase quantity of اسپرسو تست" }).click();
+        await bar.press("Enter");
+        await expect(dialog.getByRole("status")).toContainText("in basket: 2");
+        await dialog.getByRole("button", { name: "Clear basket" }).click();
+        await expect(dialog).toHaveCount(0);
+        await expect(bar).toHaveCount(0);
+        await expect(page.locator('nav button[aria-current="location"]')).toBeFocused();
+        await expect(add).toBeEnabled();
+        await expect(page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith("menulita:basket:")))).resolves.toEqual([]);
     });
 }

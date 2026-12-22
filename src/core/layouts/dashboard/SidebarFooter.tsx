@@ -58,7 +58,11 @@ export default function SidebarFooterComponent({ compact, logout }: FooterProps)
                         {initial || <UserRound className="size-5" />}
                     </span>
                     <div className={compact ? "sr-only" : "min-w-0 text-sm"}>
-                        {name && <bdi title={name} className="block truncate font-semibold">{name}</bdi>}
+                        {name && (
+                            <bdi title={name} className="block truncate font-semibold">
+                                {name}
+                            </bdi>
+                        )}
                         <span className="text-xs text-muted-foreground">{role}</span>
                     </div>
                 </div>
@@ -77,7 +81,9 @@ export default function SidebarFooterComponent({ compact, logout }: FooterProps)
                         className={cn(
                             "flex min-h-11 w-full items-center gap-3 rounded-xl text-sm font-medium focus-visible:outline focus-visible:outline-primary motion-safe:transition-[background-color,transform]",
                             compact ? "justify-center" : "px-3",
-                            pending ? "cursor-wait bg-secondary" : "hover:bg-secondary/60 active:bg-secondary motion-safe:active:scale-95",
+                            pending
+                                ? "cursor-wait bg-secondary"
+                                : "hover:bg-secondary/60 active:bg-secondary motion-safe:active:scale-95",
                             failed && "bg-destructive/10 text-destructive"
                         )}
                     >
