@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Image from "next/image";
 import backGround from "/public/random.jpg";
 import { motion, useReducedMotion } from "framer-motion";
@@ -19,6 +20,7 @@ const FirstPageContent = () => {
     const user = useVenue();
     const reduce = useReducedMotion();
     const { resolvedTheme } = useTheme();
+    const [failedLogo, setFailedLogo] = useState<string>();
     if (!user) return null;
     const logo = resolvedTheme === "dark" ? user.icon_dark || user.icon : user.icon || user.icon_dark;
 
@@ -33,7 +35,7 @@ const FirstPageContent = () => {
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             >
-                <Image src={backGround} alt="" priority fill sizes="100vw" className="object-cover" />
+                <Image src={backGround} alt="" placeholder="blur" priority fill sizes="100vw" className="object-cover" />
             </motion.div>
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#171311] via-black/50 to-black/30" />
             <div className="page-gutter flex min-h-svh flex-col items-center justify-end gap-8 pb-8 pt-16 text-center">
@@ -43,8 +45,18 @@ const FirstPageContent = () => {
                     transition={{ duration: 0.55, ease: "easeOut" }}
                     className="flex max-w-full flex-col items-center gap-4 mb-36"
                 >
-                    {logo && (
-                        <Image src={logo} alt="" width={528} height={296} unoptimized className=" object-contain" />
+                    {logo && logo !== failedLogo ? (
+                        <Image
+                            src={logo}
+                            alt={user.name_fa}
+                            width={528}
+                            height={296}
+                            unoptimized
+                            onError={() => setFailedLogo(logo)}
+                            className="object-contain"
+                        />
+                    ) : (
+                        <h1 className="venue-title [overflow-wrap:anywhere]">{user.name_fa}</h1>
                     )}
                 </motion.div>
 

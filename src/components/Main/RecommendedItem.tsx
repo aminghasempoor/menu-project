@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MenuPhoto from "@/components/MenuPhoto";
 import { Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -20,13 +20,12 @@ export function RecommendedItem({
     return (
         <span className="group relative isolate flex h-full min-h-80 flex-col items-start justify-between gap-16 overflow-hidden rounded-3xl bg-[#171311] p-5 text-start text-[#fff6e6] sm:p-6">
             {picture && picture !== failedPicture && (
-                <Image
+                <MenuPhoto
+                    backdrop
+                    zoom
                     src={picture}
-                    alt=""
-                    fill
                     sizes="(min-width: 1024px) 60vw, 90vw"
                     onError={() => setFailedPicture(picture)}
-                    className="-z-20 object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:scale-105"
                 />
             )}
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60 to-black/10" />

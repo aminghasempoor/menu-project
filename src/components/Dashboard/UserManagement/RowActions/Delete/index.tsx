@@ -1,5 +1,6 @@
 "use client";
 
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
 import { useRef, useState } from "react";
 import {
     Dialog,
@@ -93,7 +94,11 @@ const DeleteForm = ({ user, onDeleted }: RowActionsProps & { onDeleted: () => vo
                         disabled={loading}
                         className="min-h-11 rounded-full motion-reduce:transition-none"
                     >
-                        {loading ? t("deleting") : t("delete")}
+                        <SubmitLabel
+                            pending={loading}
+                            label={t("delete")}
+                            pendingLabel={t("deleting")}
+                        />
                     </Button>
                 </div>
             </DialogContent>

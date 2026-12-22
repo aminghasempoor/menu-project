@@ -34,9 +34,8 @@ const LanguageSwitcher = () => {
 
     return (
         <DropdownMenu dir={currentLocale === "fa" ? "rtl" : "ltr"}>
-            <DropdownMenuTrigger className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2 text-sm hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <DropdownMenuTrigger className="flex min-h-7 min-w-7 items-center justify-center gap-1 rounded-full text-sm hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                 <span className="sr-only">{t("language")} </span>
-                <span>{currentLocale === "en" ? "En" : "فارسی"}</span>
                 <Earth aria-hidden className="size-4 sm:size-5" />
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-32 rounded-2xl motion-reduce:!animate-none">

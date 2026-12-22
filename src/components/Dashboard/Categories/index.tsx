@@ -9,6 +9,7 @@ import useCategories from "@/lib/hooks/useCategories";
 import { AddCategory } from "./Create/AddCategory";
 import { CategoryContent } from "./CategoryContent";
 import useUserStore from "@/lib/utils/userStore";
+import { CatalogSkeleton } from "../DashboardSkeletons";
 import { EditController } from "./EditController";
 
 export function CategoryComponent() {
@@ -60,12 +61,7 @@ export function CategoryComponent() {
                 <AddCategory />
             </div>
             {loadingCategories ? (
-                <div role="status" className="space-y-3">
-                    <span className="sr-only">{t("loading")}</span>
-                    {[0, 1, 2].map((id) => (
-                        <div key={id} className="h-24 rounded-3xl border bg-card motion-safe:animate-pulse" />
-                    ))}
-                </div>
+                <CatalogSkeleton categories />
             ) : errorCategories ? (
                 <div className="rounded-3xl border bg-card p-6 text-center">
                     <p role="alert">{t("loadError")}</p>

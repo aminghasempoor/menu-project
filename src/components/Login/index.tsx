@@ -1,4 +1,5 @@
 "use client";
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
@@ -165,9 +166,11 @@ export function LoginForm() {
                             aria-label={t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}
                             className="mt-6 h-12 w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 motion-reduce:transition-none"
                         >
-                            <span role="status">
-                                {t(form.formState.isSubmitting ? "LoginPage.signingIn" : "LoginPage.login")}
-                            </span>
+                            <SubmitLabel
+                                pending={form.formState.isSubmitting}
+                                label={t("LoginPage.login")}
+                                pendingLabel={t("LoginPage.signingIn")}
+                            />
                             {!form.formState.isSubmitting && <ArrowRight aria-hidden className="rtl:rotate-180" />}
                         </Button>
                     </form>

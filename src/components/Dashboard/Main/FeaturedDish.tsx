@@ -21,9 +21,14 @@ export default function FeaturedDish() {
 
     if (loadingFoods)
         return (
-            <p role="status" className="mt-4 rounded-3xl bg-card p-8 motion-safe:animate-pulse">
-                {t("loading")}
-            </p>
+            <div role="status" className="mt-4 flex min-h-64 flex-col justify-between rounded-3xl border bg-card p-5 sm:p-8">
+                <span className="sr-only">{t("loading")}</span>
+                <div className="h-5 w-1/3 rounded-full bg-muted motion-safe:animate-pulse" />
+                <div className="space-y-3 motion-safe:animate-pulse">
+                    <div className="h-4 w-1/4 rounded-full bg-muted" />
+                    <div className="h-8 w-2/3 rounded-xl bg-muted" />
+                </div>
+            </div>
         );
     if (errorFoods) {
         return (

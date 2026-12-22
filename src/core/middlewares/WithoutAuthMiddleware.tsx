@@ -2,21 +2,13 @@
 import { useRouter } from "@/i18n/routing";
 import React, { useEffect } from "react";
 import useUserStore from "@/lib/utils/userStore";
-import { LoaderCircle } from "lucide-react";
+import PageStatus from "@/core/PageStatus";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 
 export function LoginStatus({ redirecting = false }: { redirecting?: boolean }) {
     const t = useTranslations("LoginPage");
-    return (
-        <div
-            role="status"
-            className="flex min-h-svh items-center justify-center gap-3 bg-background px-6 text-foreground"
-        >
-            <LoaderCircle aria-hidden className="size-6 text-primary motion-safe:animate-spin" />
-            {t(redirecting ? "redirecting" : "checking")}
-        </div>
-    );
+    return <PageStatus label={t(redirecting ? "redirecting" : "checking")} />;
 }
 
 export default function WithoutAuthMiddleware({ children }: { children: React.ReactNode }) {

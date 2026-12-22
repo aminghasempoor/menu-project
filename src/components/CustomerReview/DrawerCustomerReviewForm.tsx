@@ -1,3 +1,4 @@
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
 import ReviewFields from "./ReviewFields";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ const DrawerCustomerReviewForm = ({ form, onSubmit }: DialogCustomerReviewProps)
     const closeDrawer = useCustomerReview((state) => state.closeDrawer);
     return (
         <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-6">
+            <form aria-busy={form.formState.isSubmitting} onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-6">
                 <ReviewFields />
                 <div className="flex items-center gap-3 border-t pt-5">
                     <Button
@@ -27,7 +28,11 @@ const DrawerCustomerReviewForm = ({ form, onSubmit }: DialogCustomerReviewProps)
                         disabled={form.formState.isSubmitting}
                         className="h-12 flex-1 rounded-full text-base font-bold motion-reduce:transition-none"
                     >
-                        {t("submit")}
+                        <SubmitLabel
+                            pending={form.formState.isSubmitting}
+                            label={t("submit")}
+                            pendingLabel={t("submitting")}
+                        />
                     </Button>
                 </div>
             </form>

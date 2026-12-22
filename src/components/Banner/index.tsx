@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import MenuPhoto from "@/components/MenuPhoto";
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
@@ -23,13 +23,11 @@ function DishHero({ food }: { food: Food }) {
         >
             {!failed && (
                 <motion.div className="absolute -inset-y-[10%] inset-x-0 -z-20" style={{ y: reduce ? 0 : y }}>
-                    <Image
+                    <MenuPhoto
+                        backdrop
                         src={food.image.trim()}
-                        alt=""
-                        fill
                         priority
                         sizes="100vw"
-                        className="object-cover"
                         onError={() => setFailed(true)}
                     />
                 </motion.div>

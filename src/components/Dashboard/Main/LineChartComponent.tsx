@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import useReports, { type ReportEntry } from "@/lib/hooks/useReports";
+import { ReportSkeleton } from "../DashboardSkeletons";
 import { Statistics } from "./Statistics";
 
 function lastFiveDays(reports: ReportEntry[], locale: string) {
@@ -25,16 +26,7 @@ export function LineChartComponent() {
     const reduce = useReducedMotion();
     const { reports, foodViews, loadingReports, errorReports, refetchReports } = useReports();
 
-    if (loadingReports) {
-        return (
-            <div role="status" className="grid gap-5 lg:grid-cols-[2fr_1fr]">
-                <span className="sr-only">{t("loading")}</span>
-                {[0, 1].map((key) => (
-                    <div key={key} className="h-72 rounded-3xl border bg-card motion-safe:animate-pulse" />
-                ))}
-            </div>
-        );
-    }
+    if (loadingReports) return <ReportSkeleton />;
 
     if (errorReports) {
         return (

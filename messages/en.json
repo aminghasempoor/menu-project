@@ -5,6 +5,7 @@
   "error": "Error Loading Data",
   "logo": "Menulita",
   "Palettes": {
+    "title": "Color palette",
     "default": "Menulita",
     "midnight": "Midnight",
     "sage": "Sage",
@@ -264,7 +265,7 @@
     "footer": "Footer"
   },
   "AuthMiddleware": {
-    "title": "you don not have permission to this page..."
+    "title": "Opening sign-in…"
   },
   "Settings": {
     "profile": "Account details",
@@ -307,6 +308,7 @@
     "number": "Number :"
   },
   "CustomerReview": {
+    "submitting": "Sending…",
     "rating": "Your rating (required)",
     "score": "{score} out of 5",
     "choose_rating": "Choose a rating from 1 to 5.",

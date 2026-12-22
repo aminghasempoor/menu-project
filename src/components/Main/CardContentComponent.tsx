@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MenuPhoto from "@/components/MenuPhoto";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -20,13 +20,11 @@ export function CardContentComponent({
         <span className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card text-start text-card-foreground">
             {picture && picture !== failedPicture && (
                 <span className="relative block aspect-[16/10] w-full overflow-hidden bg-muted">
-                    <Image
+                    <MenuPhoto
+                        zoom
                         src={picture}
-                        alt=""
-                        fill
                         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                         onError={() => setFailedPicture(picture)}
-                        className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:scale-105"
                     />
                 </span>
             )}

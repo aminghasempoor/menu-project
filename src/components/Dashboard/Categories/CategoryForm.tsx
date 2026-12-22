@@ -1,3 +1,4 @@
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
 import { useTranslations } from "next-intl";
 import type { UseFormReturn } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -62,7 +63,11 @@ export default function CategoryForm({ form, onSubmit, originalName }: Props) {
                         type="submit"
                         className="min-h-12 flex-1 rounded-full font-semibold motion-reduce:transition-none"
                     >
-                        {t(isSubmitting ? "saving" : editing ? "save" : "add_item")}
+                        <SubmitLabel
+                            pending={isSubmitting}
+                            label={t(editing ? "save" : "add_item")}
+                            pendingLabel={t("saving")}
+                        />
                     </Button>
                     {editing && <DeleteCategory name={originalName} />}
                 </div>

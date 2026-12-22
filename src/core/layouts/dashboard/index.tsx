@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 import LanguageSwitcher from "@/core/LanguageToggleButton";
 import { ModeToggle } from "@/core/ThemeToggleButton";
+import { PalettePicker } from "./PalettePicker";
 import { usePathname } from "@/i18n/routing";
 import { getDashboardSidebarItems } from "@/core/utils/dashboardSidebarItems";
 import { DashboardMenu } from "./DashboardMenu";
@@ -36,6 +37,7 @@ function Workspace({ children }: { children: React.ReactNode }) {
                     </button>
                     <h1 className="min-w-0 flex-1 truncate font-serif text-lg rtl:font-doran sm:text-2xl">{title}</h1>
                     <LanguageSwitcher />
+                    <PalettePicker />
                     <ModeToggle />
                 </header>
                 <div className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:p-10">

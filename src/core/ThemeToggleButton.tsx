@@ -21,7 +21,7 @@ export function ModeToggle() {
         <DropdownMenu dir={locale === "fa" ? "rtl" : "ltr"}>
             <DropdownMenuTrigger
                 aria-label={t("theme")}
-                className="grid size-11 place-items-center rounded-full hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                className="grid size-7 place-items-center rounded-full hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
                 <Icon aria-hidden className="size-5" />
             </DropdownMenuTrigger>

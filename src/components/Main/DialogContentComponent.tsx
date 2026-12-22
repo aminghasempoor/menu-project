@@ -1,6 +1,6 @@
 import { BasketControls } from "./BasketControls";
 import { useState } from "react";
-import Image from "next/image";
+import MenuPhoto from "@/components/MenuPhoto";
 import { Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -48,12 +48,9 @@ export function DialogContentComponent({
                 </DialogClose>
                 {showPhoto && (
                     <div className="relative min-h-[min(28rem,80dvh)] bg-muted">
-                        <Image
+                        <MenuPhoto
                             src={picture}
-                            fill
                             sizes="(min-width: 976px) 448px, 46vw"
-                            alt=""
-                            className="object-cover"
                             onError={() => setFailedPicture(picture)}
                         />
                     </div>

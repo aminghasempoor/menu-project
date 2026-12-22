@@ -1,6 +1,6 @@
 import { BasketControls } from "./BasketControls";
 import { useState } from "react";
-import Image from "next/image";
+import MenuPhoto from "@/components/MenuPhoto";
 import { Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
@@ -52,12 +52,9 @@ export function DrawerContentComponent({
                 <div className="min-h-0 overflow-y-auto overscroll-contain text-start [overflow-wrap:anywhere]">
                     {picture && picture !== failedPicture && (
                         <div className="relative aspect-[16/10] max-h-[34dvh] w-full bg-muted">
-                            <Image
+                            <MenuPhoto
                                 src={picture}
-                                fill
                                 sizes="(max-width: 512px) 100vw, 512px"
-                                alt=""
-                                className="object-cover"
                                 onError={() => setFailedPicture(picture)}
                             />
                         </div>

@@ -1,3 +1,4 @@
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -211,7 +212,11 @@ export default function ItemForm({ form, onSubmit, isEdit }: ItemFormProps) {
                         type="submit"
                         className="min-h-12 rounded-full px-6 font-semibold motion-reduce:transition-none"
                     >
-                        {form.formState.isSubmitting ? t("saving") : isEdit ? t("saveChanges") : t("add_item")}
+                        <SubmitLabel
+                            pending={form.formState.isSubmitting}
+                            label={isEdit ? t("saveChanges") : t("add_item")}
+                            pendingLabel={t("saving")}
+                        />
                     </Button>
                 </div>
             </form>

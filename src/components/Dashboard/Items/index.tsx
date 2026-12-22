@@ -9,6 +9,7 @@ import useFoods from "@/lib/hooks/useFoods";
 import { AddItem } from "./Create/AddItem";
 import { ItemContent } from "./ItemContent";
 import { useEditItemStore } from "@/lib/utils/useEditItemStore";
+import { CatalogSkeleton } from "../DashboardSkeletons";
 import { EditController } from "./EditController";
 
 export function ItemsComponent() {
@@ -71,12 +72,7 @@ export function ItemsComponent() {
                 </p>
             )}
             {loadingFoods ? (
-                <div role="status" className="space-y-3">
-                    <span className="sr-only">{t("loading")}</span>
-                    {[0, 1, 2].map((id) => (
-                        <div key={id} className="h-28 rounded-3xl border bg-card motion-safe:animate-pulse" />
-                    ))}
-                </div>
+                <CatalogSkeleton />
             ) : errorFoods ? (
                 <div className="rounded-3xl border bg-card p-6 text-center">
                     <p role="alert">{t("loadError")}</p>

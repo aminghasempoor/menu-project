@@ -1,5 +1,6 @@
 "use client";
 
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
 import { useId, useState, type ReactElement } from "react";
 import { useTranslations } from "next-intl";
 import { isAxiosError } from "axios";
@@ -179,7 +180,11 @@ export default function UserDialog({ user, children, onSaved }: Props) {
                             disabled={isSubmitting}
                             className="min-h-11 rounded-full motion-reduce:transition-none"
                         >
-                            {isSubmitting ? t("saving") : t(user ? "save_change" : "add_user")}
+                            <SubmitLabel
+                                pending={isSubmitting}
+                                label={t(user ? "save_change" : "add_user")}
+                                pendingLabel={t("saving")}
+                            />
                         </Button>
                     </div>
                 </form>

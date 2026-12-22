@@ -25,13 +25,22 @@ function Heading({ title, href }: { title: string; href: string }) {
     );
 }
 
-function PanelStatus({ retry }: { retry?: () => void }) {
+function PanelStatus({ retry, photos = false }: { retry?: () => void; photos?: boolean }) {
     const t = useTranslations("Overview");
     if (!retry)
         return (
-            <p role="status" className="py-6 text-muted-foreground motion-safe:animate-pulse">
-                {t("loading")}
-            </p>
+            <div role="status" className="divide-y">
+                <span className="sr-only">{t("loading")}</span>
+                {[0, 1, 2].map((id) => (
+                    <div key={id} aria-hidden className="flex items-center gap-3 py-4 motion-safe:animate-pulse">
+                        {photos && <div className="size-14 rounded-2xl bg-muted" />}
+                        <div className="flex-1 space-y-3">
+                            <div className="h-4 w-1/2 rounded-full bg-muted" />
+                            <div className="h-3 w-3/4 rounded-full bg-muted" />
+                        </div>
+                    </div>
+                ))}
+            </div>
         );
     return (
         <div className="py-4">
@@ -73,7 +82,7 @@ function MenuPreview() {
     const t = useTranslations("Overview");
     const { foods, loadingFoods, errorFoods, mutateFoods } = useFoods();
     if (errorFoods) return <PanelStatus retry={() => void mutateFoods()} />;
-    if (loadingFoods) return <PanelStatus />;
+    if (loadingFoods) return <PanelStatus photos />;
     if (!foods.length) return <p className="py-6 text-muted-foreground">{t("noItems")}</p>;
 
     return (
