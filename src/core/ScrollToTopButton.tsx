@@ -1,27 +1,28 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { ArrowUp } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 export const ScrollToTopButton = () => {
     const t = useTranslations("ScrollToTopButton");
 
     const scrollToTop = () => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({
             top: 0,
-            behavior: "smooth",
+            behavior: reduce ? "instant" : "smooth",
         });
     };
 
     return (
         <Button
             onClick={scrollToTop}
-            className={cn("w-full p-5 bg-primary text-white hover:bg-primary/90 transition-opacity duration-300")}
-            variant="secondary"
+            type="button"
+            variant="outline"
+            className="h-12 w-full rounded-full px-6 text-base font-semibold focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:transition-none"
         >
             {t("title")}
-            <ArrowUp className="ml-2 h-5 w-5" />
+            <ArrowUp aria-hidden />
         </Button>
     );
 };

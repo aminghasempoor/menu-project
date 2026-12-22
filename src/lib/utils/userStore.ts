@@ -15,7 +15,6 @@ interface UserStoreState {
     errorState: boolean;
     userChangedLanguage: boolean;
     initAuthState: boolean;
-    token: string | null;
     user: User;
     clearUser: () => void;
     changeUser: (user: User) => void;
@@ -23,9 +22,8 @@ interface UserStoreState {
     changeAuthState: (isAuth: boolean) => void;
     changeInitAuth: (initAuthState: boolean) => void;
     changeLanguageState: (userChangedLanguage: boolean) => void;
-    clearToken: () => void;
+    clearSession: () => void;
     logout: () => Promise<void>;
-    setToken: (token: string) => void;
     getUser: () => Promise<void>;
     initialize: () => Promise<void>;
 }
@@ -35,7 +33,6 @@ const useUserStore = create<UserStoreState>((set, get) => ({
     userChangedLanguage: false,
     initAuthState: false,
     errorState: false,
-    token: localStorage.getItem("_token") || null,
     user: {
         username: "",
         email: "",
@@ -66,36 +63,25 @@ const useUserStore = create<UserStoreState>((set, get) => ({
 
     changeLanguageState: (userChangedLanguage: boolean) => set({ userChangedLanguage }),
 
-    clearToken: () => {
-        localStorage.removeItem("_token");
-        set({ token: null });
-        set({ initAuthState: true });
-    },
-
-    setToken: (token: string) => {
-        localStorage.setItem("_token", token);
-        set({ token });
-        set({ initAuthState: true });
-    },
+    // the token lives in an httpOnly cookie (cleared by the server); this only resets client state
+    clearSession: () => set({ isAuth: false, initAuthState: true, errorState: false }),
 
     logout: async () => {
         get().clearUser();
         get().changeAuthState(false);
         get().changeInitAuth(true);
-        get().clearToken();
+        get().clearSession();
     },
 
     getUser: async () => {
-        const token = get().token;
         try {
-            const { data } = await axios.get(GET_USER_ROUTE, {
-                headers: { authorization: `Bearer ${token}` },
-            });
+            const { data } = await axios.get(GET_USER_ROUTE);
             set({ user: data.data, isAuth: true, initAuthState: true, errorState: false });
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 if (error.response && error.response.status === 401) {
-                    get().clearToken();
+                    get().clearSession();
+                    return; // plain logged-out, not an error
                 }
             }
             set({
@@ -106,17 +92,7 @@ const useUserStore = create<UserStoreState>((set, get) => ({
         }
     },
 
-    // Initialize the token and user data on load
-    initialize: async () => {
-        const token = get().token;
-        if (!token) {
-            get().clearUser();
-            get().changeAuthState(false);
-            get().changeInitAuth(true);
-            get().changeLanguageState(false);
-            return;
-        }
-        await get().getUser();
-    },
+    // the cookie is sent automatically; a 401 simply leaves the user logged out
+    initialize: () => get().getUser(),
 }));
 export default useUserStore;

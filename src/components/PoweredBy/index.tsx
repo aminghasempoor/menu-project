@@ -1,28 +1,38 @@
 "use client";
-import { motion } from "framer-motion";
-import React from "react";
 
-const PoweredBy = () => {
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+
+export default function PoweredBy() {
+    const t = useTranslations("MenuFooter");
+    const reduce = useReducedMotion();
+
     return (
-        <motion.div
-            className="flex justify-end items-center mt-8 text-gray-500 dark:text-gray-400 text-sm px-10"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-        >
-            <span className={"px-2"}>توسعه داده شده توسط </span>
-            <motion.a
-                href="https://menulita.ir"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-1 font-semibold text-[#F9A03F] dark:text-[#F9A03F]"
-                whileHover={{ scale: 1.1, color: "#F9A03F" }} // تغییر رنگ و بزرگ شدن هنگام هاور
-                whileTap={{ scale: 0.95 }} // افکت کلیک کوچک شدن
+        <footer className="page-gutter pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <motion.div
+                className="flex flex-wrap items-center justify-center gap-x-2 border-t pt-5 text-sm text-muted-foreground"
+                initial={reduce ? false : { opacity: 0, y: 6 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: reduce ? 0 : 0.3, ease: "easeOut" }}
             >
-                Menulita
-            </motion.a>
-        </motion.div>
+                <span>{t("credit")}</span>
+                <a
+                    href="https://menulita.ir"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-1 rounded-lg px-1 text-base font-bold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                    <bdi dir="ltr">Menulita</bdi>
+                    <ArrowUpRight
+                        aria-hidden
+                        size={16}
+                        className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                    />
+                    <span className="sr-only">{t("new_tab")}</span>
+                </a>
+            </motion.div>
+        </footer>
     );
-};
-
-export default PoweredBy;
+}

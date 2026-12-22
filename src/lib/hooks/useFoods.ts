@@ -1,13 +1,19 @@
 "use client";
+import { useMenuType } from "@/lib/hooks/useMenuType";
+import useUserStore from "@/lib/utils/userStore";
 import useSWR from "swr";
 import useRequest from "@/lib/hooks/useRequest";
 import { GET_FOODS } from "@/lib/utils/apiRoutes";
 
-interface Food {
+export interface Food {
+    category_name_fa?: string | null;
+    name?: string | null;
+    username?: string;
+    is_recommended?: boolean;
     image: string;
     name_fa: string;
     id: number;
-    description: string;
+    description: string | null;
     price: string;
 }
 
@@ -18,19 +24,20 @@ interface ApiResponse {
 }
 
 const useFoods = () => {
+    const menuType = useMenuType();
+    const username = useUserStore((state) => state.user.username);
     const requestServer = useRequest({ notification: false, auth: true });
 
-    // @ts-ignore - no type for response
-    const fetcher = (url: string) => requestServer(url).then((res: ApiResponse) => res.data.data);
+    const fetcher = ([url]: [string, string]) => requestServer(url).then((res: ApiResponse) => res.data.data);
 
     const { data, error, isLoading, mutate } = useSWR<Food[]>(
-        `${GET_FOODS}?menu_type=${localStorage.getItem("menu_type")}`,
+        [`${GET_FOODS}?menu_type=${menuType}`, username],
         fetcher,
         {
             revalidateIfStale: true,
             revalidateOnFocus: false,
             revalidateOnReconnect: true,
-            keepPreviousData: true,
+            keepPreviousData: false,
         }
     );
 

@@ -1,59 +1,96 @@
 "use client";
-import { useTranslations } from "next-intl";
-import { SkeletonCard } from "@/core/SkeletonCard";
+
+import { useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Search, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import useCategories from "@/lib/hooks/useCategories";
+import { AddCategory } from "./Create/AddCategory";
 import { CategoryContent } from "./CategoryContent";
+import useUserStore from "@/lib/utils/userStore";
+import { CatalogSkeleton } from "../DashboardSkeletons";
 import { EditController } from "./EditController";
-import { motion } from "framer-motion";
 
 export function CategoryComponent() {
     const t = useTranslations("Categories");
-    const { categories, loadingCategories, errorCategories } = useCategories();
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.3,
-            },
-        },
-    };
+    const locale = useLocale();
+    const searchRef = useRef<HTMLInputElement>(null);
+    const [query, setQuery] = useState("");
+    const { categories, loadingCategories, errorCategories, mutateCategories } = useCategories();
+    const admin = useUserStore((state) => state.user.role === "admin");
+    const term = query.trim().toLocaleLowerCase(locale);
+    const matches = term
+        ? categories.filter((category) =>
+              [category.name, category.name_fa, admin ? category.username : undefined].some((value) =>
+                  value?.toLocaleLowerCase(locale).includes(term)
+              )
+          )
+        : categories;
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        show: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.6,
-            },
-        },
-    };
     return (
-        <>
-            <h1 className="text-center text-xl scroll-m-20 sm:text-2xl font-bold tracking-tight capitalize pb-3">
-                {t("title")}
-            </h1>
-            <motion.div
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16"
-                variants={containerVariants}
-                initial="hidden"
-                animate="show"
-            >
-                {loadingCategories ? (
-                    <SkeletonCard />
-                ) : errorCategories ? (
-                    <p className="text-center font-bold text-red-700">{t("error")}</p>
-                ) : (
-                    categories.map((category, index: number) => (
-                        <motion.div key={index} variants={itemVariants}>
-                            <CategoryContent id={category.id} title={category.name_fa} />
-                        </motion.div>
-                    ))
-                )}
-            </motion.div>
+        <section aria-label={t("title")} className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="relative min-w-0 flex-auto sm:max-w-md">
+                    <Search aria-hidden className="absolute start-4 top-3.5 size-5 text-muted-foreground" />
+                    <Input
+                        id="category-search"
+                        ref={searchRef}
+                        type="text"
+                        role="searchbox"
+                        aria-label={t(admin ? "adminSearch" : "search")}
+                        placeholder={t("search")}
+                        className="h-12 rounded-full bg-card px-12 md:text-base motion-reduce:transition-none"
+                        value={query}
+                        onChange={(event) => setQuery(event.target.value)}
+                    />
+                    {query && (
+                        <button
+                            type="button"
+                            aria-label={t("clear")}
+                            onClick={() => {
+                                setQuery("");
+                                searchRef.current?.focus();
+                            }}
+                            className="absolute end-0.5 top-0.5 grid size-11 place-items-center rounded-full hover:bg-accent focus-visible:outline"
+                        >
+                            <X aria-hidden className="size-4" />
+                        </button>
+                    )}
+                </div>
+                <AddCategory />
+            </div>
+            {loadingCategories ? (
+                <CatalogSkeleton categories />
+            ) : errorCategories ? (
+                <div className="rounded-3xl border bg-card p-6 text-center">
+                    <p role="alert">{t("loadError")}</p>
+                    <Button
+                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none"
+                        onClick={() => void mutateCategories()}
+                    >
+                        {t("retry")}
+                    </Button>
+                </div>
+            ) : !matches.length ? (
+                <p role="status" className="rounded-3xl border bg-card px-4 py-10 text-center text-muted-foreground">
+                    {t(categories.length ? "noMatches" : "empty")}
+                </p>
+            ) : (
+                <>
+                    <p role="status" className="text-sm text-muted-foreground">
+                        {t("count", { count: matches.length })}
+                    </p>
+                    <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
+                        {matches.map((category) => (
+                            <li key={category.id} className="min-w-0">
+                                <CategoryContent category={category} admin={admin} />
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            )}
             <EditController />
-        </>
+        </section>
     );
 }

@@ -1,12 +1,11 @@
 import { UseFormReturn } from "react-hook-form";
 import { CustomerReviewSchemaForm } from "./index";
 import { Drawer, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer";
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import React from "react";
 import { useTranslations } from "next-intl";
 import { useCustomerReview } from "@/lib/utils/useCustomerReview";
 import { Button } from "@/components/ui/button";
-import { ScrollText } from "lucide-react";
+import { Star } from "lucide-react";
 import DrawerCustomerReviewForm from "@/components/CustomerReview/DrawerCustomerReviewForm";
 
 export type DrawerCustomerReviewProps = {
@@ -28,20 +27,19 @@ const DrawerCustomerReview = ({ form, onSubmit }: DrawerCustomerReviewProps) => 
     };
 
     return (
-        <Drawer open={isOpenDrawer} onOpenChange={handleOpenChange}>
+        <Drawer shouldScaleBackground={false} open={isOpenDrawer} onOpenChange={handleOpenChange}>
             <DrawerTrigger asChild>
-                <Button variant="secondary" className="w-full p-5 capitalize text-xl font-semibold">
-                    <div className="py-2 flex items-center justify-center gap-x-3">
-                        {t("review")}
-                        <ScrollText />
-                    </div>
+                <Button
+                    type="button"
+                    className="h-12 w-full rounded-full text-base font-bold focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:transition-none"
+                >
+                    <Star aria-hidden />
+                    {t("add_review")}
                 </Button>
             </DrawerTrigger>
-            <DrawerContent className="w-full max-w-md mx-auto rounded-t-3xl px-4">
-                <VisuallyHidden>
-                    <DrawerTitle>{t("add_review")}</DrawerTitle>
-                    <DrawerDescription>{t("add_review")}</DrawerDescription>
-                </VisuallyHidden>
+            <DrawerContent className="mx-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain after:!hidden rounded-t-3xl bg-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-start text-card-foreground [&>*]:shrink-0">
+                <DrawerTitle className="mt-5 text-2xl font-bold leading-snug">{t("add_review")}</DrawerTitle>
+                <DrawerDescription className="sr-only">{t("choose_rating")}</DrawerDescription>
                 <DrawerCustomerReviewForm form={form} onSubmit={onSubmit} />
             </DrawerContent>
         </Drawer>

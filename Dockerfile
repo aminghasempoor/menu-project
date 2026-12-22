@@ -4,28 +4,28 @@ WORKDIR /app
 
 RUN npm install -g pnpm@10.10.0
 
-COPY pnpm-lock.yaml ./
-COPY package.json ./
-
+COPY pnpm-lock.yaml package.json ./
 RUN pnpm install --frozen-lockfile
 
-COPY . .
+# NEXT_PUBLIC_* are inlined at build time, so they must be build args
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_VERSION
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_PUBLIC_VERSION=$NEXT_PUBLIC_VERSION
 
+COPY . .
 RUN pnpm build
 
 FROM docker.arvancloud.ir/node:22-alpine AS runner
 
 WORKDIR /app
-
-ENV NODE_ENV=production
-
-RUN npm install -g pnpm@10.10.0
+ENV NODE_ENV=production \
+    HOSTNAME=0.0.0.0 \
+    PORT=3000
 
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/next.config.ts ./next.config.ts
-EXPOSE 3000
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
 
-CMD ["pnpm", "start"]
+EXPOSE 3000
+CMD ["node", "server.js"]

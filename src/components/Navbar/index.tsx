@@ -1,58 +1,74 @@
 "use client";
+import { useState } from "react";
+import Image from "next/image";
 import LanguageSwitcher from "@/core/LanguageToggleButton";
 import { ModeToggle } from "@/core/ThemeToggleButton";
-import Link from "next/link";
+import { Link, usePathname } from "@/i18n/routing";
 import { useTheme } from "next-themes";
-import { useUser } from "@/lib/utils/useUser";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useVenue } from "@/components/VenueProvider";
+import { useTranslations } from "next-intl";
+import { ArrowLeftRight } from "lucide-react";
+import { PalettePicker } from "@/core/layouts/dashboard/PalettePicker";
+import React from "react";
 
 export function Navbar() {
-    const { theme } = useTheme();
-    const user = useUser((state) => state.user);
-    const [menuType, setMenuType] = useState<string | null>(null);
-    const router = useRouter();
-
-    useEffect(() => {
-        if (typeof window !== "undefined") {
-            const type = localStorage.getItem("menu_type");
-            if (type) setMenuType(type);
-        }
-    }, []);
-
-    const switchMenu = (type: string, path: string) => {
-        localStorage.setItem("menu_type", type);
-        setMenuType(type);
-        router.push(path);
-    };
+    const { resolvedTheme } = useTheme();
+    const venue = useVenue();
+    const pathname = usePathname();
+    const t = useTranslations();
+    const isCafe = pathname === "/caffe-menu";
+    const isRestaurant = pathname === "/restaurant-menu";
+    const [failedLogo, setFailedLogo] = useState<string>();
+    const logo = resolvedTheme === "dark" ? venue?.icon_dark || venue?.icon : venue?.icon || venue?.icon_dark;
+    const name = venue?.name_fa || t("Global.appName");
+    const switchLabel = t(isCafe ? "FirstPage.restaurant" : "FirstPage.caffe");
 
     return (
-        <div className="flex mt-2 justify-between px-5 items-center py-2 sm:px-10">
+        <header className="page-gutter relative flex items-center justify-between gap-2 border-b border-border/70 bg-background py-3 text-foreground sm:py-4">
+            <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
+            />
+
             <Link
                 href="/"
-                className="scroll-m-20 capitalize text-2xl tracking-tight lg:text-4xl align-baseline cursor-pointer"
+                className="venue-title bg-primary group inline-flex min-h-12 min-w-0 max-w-[58%] items-center overflow-hidden rounded-xl border border-border/70 px-3 py-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:transition-[border-color,box-shadow] hover:border-primary/50 hover:shadow-[0_2px_12px_hsl(var(--primary)/0.1)] sm:max-w-none"
             >
-                {theme === "dark" ? (
-                    <img src={user?.icon} alt="icon" width={100} height={100} />
+                {logo && logo !== failedLogo ? (
+                    <Image
+                        src={logo}
+                        alt={name}
+                        onError={() => setFailedLogo(logo)}
+                        width={100}
+                        height={48}
+                        unoptimized
+                        loading="eager"
+                        className="h-9 w-auto max-w-[5.5rem] object-contain sm:h-11 sm:max-w-[10rem]"
+                    />
                 ) : (
-                    <img src={user?.icon_dark} alt="icon" width={100} height={100} />
+                    <bdi className="truncate text-primary-foreground">{name}</bdi>
                 )}
             </Link>
 
-            <div className="flex gap-x-3 justify-center items-center">
-                {user?.has_restaurant && menuType === "2" && (
+            <div className="flex shrink-0 items-center gap-1 rounded-full border border-border/70 bg-card p-1 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+                {venue?.has_restaurant && (isCafe || isRestaurant) && (
                     <>
-                        <button onClick={() => switchMenu("1", "/caffe-menu")}>☕ منو کافه</button>
-                    </>
-                )}
-                {user?.has_restaurant && menuType === "1" && (
-                    <>
-                        <button onClick={() => switchMenu("2", "/restaurant-menu")}>🍽️ منو رستوران</button>
+                        <Link
+                            href={isCafe ? "/restaurant-menu" : "/caffe-menu"}
+                            prefetch={false}
+                            aria-label={switchLabel}
+                            className="inline-flex min-h-9 min-w-9 items-center justify-center gap-1 rounded-full bg-primary px-2.5 text-sm font-bold text-primary-foreground shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:transition-[filter,transform] hover:brightness-110 active:scale-[0.97] motion-reduce:transition-none sm:px-4"
+                        >
+                            <ArrowLeftRight aria-hidden className="size-4 shrink-0 rtl:rotate-180" />
+                            <span className="">{switchLabel}</span>
+                        </Link>
+                        <span aria-hidden className="mx-0.5 h-5 w-px bg-border" />
                     </>
                 )}
                 <ModeToggle />
+                <PalettePicker />
                 <LanguageSwitcher />
             </div>
-        </div>
+        </header>
     );
 }

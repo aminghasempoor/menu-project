@@ -16,11 +16,11 @@ const SuccessNotification = (
         description: (
             <div className="flex flex-col items-start justify-start">
                 <div className="flex items-center">
-                    <Check />
+                    <Check aria-hidden className="shrink-0" />
                     <div className="flex">
-                        <h1 className="text-xl">
+                        <span className="text-xl">
                             {t("Notifications.success")} : {status}
-                        </h1>
+                        </span>
                     </div>
                 </div>
             </div>

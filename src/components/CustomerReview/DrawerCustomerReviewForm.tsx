@@ -1,7 +1,6 @@
-import { Label } from "@/components/ui/label";
-import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { Star } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
+import { SubmitLabel } from "@/components/ui/SubmitLabel";
+import ReviewFields from "./ReviewFields";
+import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import React from "react";
 import { DialogCustomerReviewProps } from "@/components/CustomerReview/DialogCustomerReview";
@@ -13,68 +12,27 @@ const DrawerCustomerReviewForm = ({ form, onSubmit }: DialogCustomerReviewProps)
     const closeDrawer = useCustomerReview((state) => state.closeDrawer);
     return (
         <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4">
-                <div>
-                    <div>
-                        <Label>{t("stars")}</Label>
-                        <FormField
-                            control={form.control}
-                            name="stars"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormControl>
-                                        <div className="flex gap-1">
-                                            {[1, 2, 3, 4, 5].map((i) => (
-                                                <Star
-                                                    key={i}
-                                                    className={`w-6 h-6 cursor-pointer transition ${
-                                                        i <= Number(field.value)
-                                                            ? "text-yellow-400 fill-yellow-400"
-                                                            : "text-gray-300"
-                                                    }`}
-                                                    onClick={() => field.onChange(i)}
-                                                />
-                                            ))}
-                                        </div>
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
-                    <div>
-                        <Label>{t("description")}</Label>
-                        <FormField
-                            control={form.control}
-                            name="description"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormControl>
-                                        <Textarea
-                                            value={field.value}
-                                            placeholder={t("description")}
-                                            onChange={field.onChange}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
-                </div>
-                <div className="w-full">
-                    <Button type="submit" className={"w-full mb-5"} disabled={form.formState.isSubmitting}>
-                        {t("submit")}
-                    </Button>
+            <form aria-busy={form.formState.isSubmitting} onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-6">
+                <ReviewFields />
+                <div className="flex items-center gap-3 border-t pt-5">
                     <Button
-                        onClick={() => {
-                            closeDrawer();
-                        }}
                         type="button"
-                        variant={"outline"}
-                        className={"w-full mb-5"}
+                        variant="outline"
+                        onClick={closeDrawer}
+                        className="h-12 rounded-full px-6 font-semibold motion-reduce:transition-none"
                     >
                         {t("close")}
+                    </Button>
+                    <Button
+                        type="submit"
+                        disabled={form.formState.isSubmitting}
+                        className="h-12 flex-1 rounded-full text-base font-bold motion-reduce:transition-none"
+                    >
+                        <SubmitLabel
+                            pending={form.formState.isSubmitting}
+                            label={t("submit")}
+                            pendingLabel={t("submitting")}
+                        />
                     </Button>
                 </div>
             </form>

@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { CREATE_REVIEW } from "@/lib/utils/apiRoutes";
 import { useCustomerReview } from "@/lib/utils/useCustomerReview";
 import useRequest from "@/lib/hooks/useRequest";
-import { useUser } from "@/lib/utils/useUser";
+import { useVenue } from "@/components/VenueProvider";
 
 export type CustomerReviewSchemaForm = z.infer<ReturnType<typeof CustomerReviewSchema>>;
 
@@ -24,7 +24,7 @@ const DrawerCustomerReview = dynamic(() => import("./DrawerCustomerReview"), {
 const CustomerReview = () => {
     const t = useTranslations("CustomerReview");
     const isDesktop = useMediaQuery("(min-width: 768px)");
-    const user = useUser((state) => state.user);
+    const user = useVenue();
     const closeDrawer = useCustomerReview((state) => state.closeDrawer);
     const closeDialog = useCustomerReview((state) => state.closeDialog);
     const schema = CustomerReviewSchema(t);
@@ -43,7 +43,7 @@ const CustomerReview = () => {
     async function onSubmit(values: CustomerReviewSchemaForm) {
         setLoadingData(true);
         try {
-            const response = (await requestServer(`${CREATE_REVIEW}${user?.username}`, "post", {
+            await requestServer(`${CREATE_REVIEW}${user?.username}`, "post", {
                 data: {
                     stars: `${values.stars}`,
                     description: values.description,
@@ -51,8 +51,8 @@ const CustomerReview = () => {
                 success: {
                     notification: { show: true },
                 },
-            })) as { data: { data: { token: string } } };
-            console.log(response);
+            });
+            form.reset();
             closeDialog();
             closeDrawer();
         } catch (error) {

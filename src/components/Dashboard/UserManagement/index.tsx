@@ -1,67 +1,49 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useUserManagement } from "@/lib/hooks/useUserManagement";
 import { DataTable } from "./DataTable";
-import { columns } from "./columns";
-import { motion, AnimatePresence } from "framer-motion";
-import { SkeletonCard } from "@/core/SkeletonCard";
+import TableToolbar from "./TableToolbar";
+import UserSkeleton from "./UserSkeleton";
 
-const UserManagementComponent = () => {
-    const { data, loading, error } = useUserManagement();
-
-    const hasData = Array.isArray(data) && data.length > 0;
+export default function UserManagementComponent() {
+    const t = useTranslations("UserManagement");
+    const common = useTranslations("Overview");
+    const { data, isLoading, error, mutate, isValidating } = useUserManagement();
 
     return (
-        <div className="relative min-h-[200px]">
-            <AnimatePresence mode="wait">
-                {loading ? (
-                    <motion.div
-                        key="loading"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.3 }}
-                        className="text-center text-gray-500 py-4"
+        <section aria-labelledby="users-title" className="min-w-0 space-y-5">
+            <header className="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="users-title" tabIndex={-1} className="text-2xl font-bold tracking-tight sm:text-3xl">
+                    {t("user_management")}
+                </h2>
+                {data && !error && <TableToolbar onCreated={() => void mutate()} />}
+            </header>
+            {error ? (
+                <div className="rounded-3xl border bg-card p-6 text-center">
+                    <p role="alert">{t("loadError")}</p>
+                    <Button
+                        disabled={isValidating}
+                        onClick={() => void mutate()}
+                        className="mt-4 min-h-11 rounded-full motion-reduce:transition-none"
                     >
-                        <SkeletonCard />
-                    </motion.div>
-                ) : error ? (
-                    <motion.div
-                        key="error"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.3 }}
-                        className="text-center text-red-500 py-4"
-                    >
-                        خطا در بارگذاری داده‌ها
-                    </motion.div>
-                ) : hasData ? (
-                    <motion.div
-                        key="table"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                    >
-                        {/* @ts-ignore - no type for request */}
-                        <DataTable data={data} columns={columns} />
-                    </motion.div>
-                ) : (
-                    <motion.div
-                        key="no-data"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="text-center text-gray-500 py-4"
-                    >
-                        هیچ داده‌ای یافت نشد.
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
+                        {isValidating ? common("loading") : common("retry")}
+                    </Button>
+                </div>
+            ) : isLoading || !data ? (
+                <UserSkeleton />
+            ) : data.length === 0 ? (
+                <div role="status" className="rounded-3xl border bg-card px-4 py-10 text-center">
+                    <Users aria-hidden className="mx-auto mb-3 size-7 text-primary" />
+                    {t("empty")}
+                </div>
+            ) : (
+                <div className="min-w-0 motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
+                    <DataTable data={data} onSaved={() => void mutate()} />
+                </div>
+            )}
+        </section>
     );
-};
-
-export default UserManagementComponent;
+}
