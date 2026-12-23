@@ -179,11 +179,7 @@ export default function UserSettings() {
                     disabled={isSubmitting}
                     className="min-h-12 w-full rounded-xl bg-primary px-4 py-3 font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-offset-2 disabled:opacity-60 motion-safe:transition-opacity"
                 >
-                    <SubmitLabel
-                        pending={isSubmitting}
-                        label={t("submit")}
-                        pendingLabel={t("saving")}
-                    />
+                    <SubmitLabel pending={isSubmitting} label={t("submit")} pendingLabel={t("saving")} />
                 </button>
             </form>
         </section>

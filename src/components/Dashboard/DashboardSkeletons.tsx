@@ -10,7 +10,9 @@ export function ReportSkeleton() {
                 <div className="h-10 w-1/3 rounded-xl bg-muted" />
                 <div className="h-48 rounded-2xl bg-muted sm:h-60" />
                 <div className="flex justify-between">
-                    {[0, 1, 2, 3, 4].map((i) => <div key={i} className="h-7 w-[14%] rounded-lg bg-muted" />)}
+                    {[0, 1, 2, 3, 4].map((i) => (
+                        <div key={i} className="h-7 w-[14%] rounded-lg bg-muted" />
+                    ))}
                 </div>
             </div>
             <div aria-hidden className="space-y-5 rounded-3xl border bg-card p-4 motion-safe:animate-pulse sm:p-7">
@@ -41,16 +43,24 @@ export function CatalogSkeleton({ categories = false, toolbar = false }: { categ
             <div aria-hidden className="h-4 w-24 rounded-full bg-muted motion-safe:animate-pulse" />
             <div
                 aria-hidden
-                className={categories ? "grid gap-3 md:grid-cols-2 xl:grid-cols-3" : "divide-y rounded-3xl border bg-card"}
+                className={
+                    categories ? "grid gap-3 md:grid-cols-2 xl:grid-cols-3" : "divide-y rounded-3xl border bg-card"
+                }
             >
                 {[0, 1, 2].map((i) => (
                     <div
                         key={i}
-                        className={categories
-                            ? "flex min-h-24 items-center gap-3 rounded-3xl border bg-card p-4 motion-safe:animate-pulse"
-                            : "flex items-center gap-3 p-2 motion-safe:animate-pulse sm:gap-5 sm:p-4"}
+                        className={
+                            categories
+                                ? "flex min-h-24 items-center gap-3 rounded-3xl border bg-card p-4 motion-safe:animate-pulse"
+                                : "flex items-center gap-3 p-2 motion-safe:animate-pulse sm:gap-5 sm:p-4"
+                        }
                     >
-                        <div className={categories ? "size-11 rounded-2xl bg-muted" : "size-16 rounded-2xl bg-muted sm:size-24"} />
+                        <div
+                            className={
+                                categories ? "size-11 rounded-2xl bg-muted" : "size-16 rounded-2xl bg-muted sm:size-24"
+                            }
+                        />
                         <div className="min-w-0 flex-1 space-y-3">
                             <div className="h-4 w-2/3 rounded-full bg-muted" />
                             <div className="h-3 w-1/2 rounded-full bg-muted" />

@@ -7,7 +7,11 @@ export default function Loading() {
             <span className="sr-only">{t("loading")}</span>
             <div className="h-9 w-40 rounded-full bg-muted motion-safe:animate-pulse lg:col-span-5" />
             {["lg:col-span-2", "lg:col-span-3"].map((span, index) => (
-                <div key={span} aria-hidden className={`space-y-6 rounded-3xl border bg-card p-5 motion-safe:animate-pulse sm:p-6 ${span}`}>
+                <div
+                    key={span}
+                    aria-hidden
+                    className={`space-y-6 rounded-3xl border bg-card p-5 motion-safe:animate-pulse sm:p-6 ${span}`}
+                >
                     <div className="h-6 w-1/2 rounded-full bg-muted" />
                     {[0, 1, 2].map((id) => (
                         <div key={id} className="space-y-2">

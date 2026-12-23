@@ -68,7 +68,11 @@ export function PalettePicker() {
                             onSelect={(event) => event.preventDefault()}
                             className="min-h-12 cursor-pointer gap-3 rounded-xl px-3 [&>span:first-child]:hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[state=checked]:bg-secondary data-[state=checked]:font-semibold motion-reduce:transition-none"
                         >
-                            <span aria-hidden data-palette={name} className="flex items-center gap-1 rounded-full border bg-card p-1">
+                            <span
+                                aria-hidden
+                                data-palette={name}
+                                className="flex items-center gap-1 rounded-full border bg-card p-1"
+                            >
                                 <span className="size-4 rounded-full bg-primary" />
                                 <span className="size-4 rounded-full bg-accent" />
                                 <span className="size-4 rounded-full border bg-background" />

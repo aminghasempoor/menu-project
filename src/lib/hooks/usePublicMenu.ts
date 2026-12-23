@@ -14,21 +14,29 @@ function username() {
 }
 
 export function usePublicVenue() {
-    return useSWR(GET_USER_HOME, async (url) => {
-        const { data } = await axios.get<{ data: Venue }>(url + username());
-        if (!data?.data) throw new Error("Missing venue");
-        return data.data;
-    }, options);
+    return useSWR(
+        GET_USER_HOME,
+        async (url) => {
+            const { data } = await axios.get<{ data: Venue }>(url + username());
+            if (!data?.data) throw new Error("Missing venue");
+            return data.data;
+        },
+        options
+    );
 }
 
 export function usePublicMenu(menuType: 1 | 2) {
-    return useSWR([GET_COFFEE_MENU, menuType], async ([url, type]) => {
-        const { data } = await axios.get<{ data: MenuCategory[] }>(
-            `${url}?username=${username()}&menu_type=${type}`
-        );
-        return data.data.map((category) => ({
-            ...category,
-            foods: category.foods.map((food) => ({ ...food, image: menuPhotoSrc(food.image) })),
-        }));
-    }, options);
+    return useSWR(
+        [GET_COFFEE_MENU, menuType],
+        async ([url, type]) => {
+            const { data } = await axios.get<{ data: MenuCategory[] }>(
+                `${url}?username=${username()}&menu_type=${type}`
+            );
+            return data.data.map((category) => ({
+                ...category,
+                foods: category.foods.map((food) => ({ ...food, image: menuPhotoSrc(food.image) })),
+            }));
+        },
+        options
+    );
 }

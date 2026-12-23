@@ -37,7 +37,10 @@ export function LoginForm() {
     async function onSubmit(values: LoginFormType) {
         setErrorMessage("");
         try {
-            const { data } = await axios.post(GET_LOGIN_ROUTE, { username: values.user_name, password: values.password });
+            const { data } = await axios.post(GET_LOGIN_ROUTE, {
+                username: values.user_name,
+                password: values.password,
+            });
             const token = data?.data?.token;
             if (typeof token !== "string" || !token) {
                 setErrorMessage(t("LoginPage.sessionError"));

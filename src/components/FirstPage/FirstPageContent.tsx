@@ -35,7 +35,15 @@ const FirstPageContent = () => {
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             >
-                <Image src={backGround} alt="" placeholder="blur" priority fill sizes="100vw" className="object-cover" />
+                <Image
+                    src={backGround}
+                    alt=""
+                    placeholder="blur"
+                    priority
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                />
             </motion.div>
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#171311] via-black/50 to-black/30" />
             <div className="page-gutter flex min-h-svh flex-col items-center justify-end gap-8 pb-8 pt-16 text-center">

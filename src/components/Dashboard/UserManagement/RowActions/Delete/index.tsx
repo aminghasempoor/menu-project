@@ -94,11 +94,7 @@ const DeleteForm = ({ user, onDeleted }: RowActionsProps & { onDeleted: () => vo
                         disabled={loading}
                         className="min-h-11 rounded-full motion-reduce:transition-none"
                     >
-                        <SubmitLabel
-                            pending={loading}
-                            label={t("delete")}
-                            pendingLabel={t("deleting")}
-                        />
+                        <SubmitLabel pending={loading} label={t("delete")} pendingLabel={t("deleting")} />
                     </Button>
                 </div>
             </DialogContent>

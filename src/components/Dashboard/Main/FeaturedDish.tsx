@@ -21,7 +21,10 @@ export default function FeaturedDish() {
 
     if (loadingFoods)
         return (
-            <div role="status" className="mt-4 flex min-h-64 flex-col justify-between rounded-3xl border bg-card p-5 sm:p-8">
+            <div
+                role="status"
+                className="mt-4 flex min-h-64 flex-col justify-between rounded-3xl border bg-card p-5 sm:p-8"
+            >
                 <span className="sr-only">{t("loading")}</span>
                 <div className="h-5 w-1/3 rounded-full bg-muted motion-safe:animate-pulse" />
                 <div className="space-y-3 motion-safe:animate-pulse">

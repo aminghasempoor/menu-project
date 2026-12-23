@@ -5,7 +5,10 @@ export default function ReviewSkeleton() {
     return (
         <div role="status" className="space-y-5">
             <span className="sr-only">{t("loading")}</span>
-            <div aria-hidden className="flex items-center justify-between gap-3 rounded-3xl border bg-card p-5 motion-safe:animate-pulse">
+            <div
+                aria-hidden
+                className="flex items-center justify-between gap-3 rounded-3xl border bg-card p-5 motion-safe:animate-pulse"
+            >
                 <div className="h-9 w-1/3 rounded-xl bg-muted" />
                 <div className="h-5 w-1/3 rounded-full bg-muted" />
             </div>
