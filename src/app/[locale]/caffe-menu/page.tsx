@@ -1,7 +1,5 @@
 import { MenuPage } from "@/components/MenuPage";
-import { getMenu } from "@/lib/server/venue";
 
-export default async function CaffeHome({ searchParams }: { searchParams: Promise<{ retryMenu?: string }> }) {
-    const retry = (await searchParams).retryMenu === "1";
-    return <MenuPage menu={await getMenu(1, retry)} />;
+export default function Page() {
+    return <MenuPage menuType={1} />;
 }

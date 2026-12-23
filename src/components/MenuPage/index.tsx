@@ -1,5 +1,10 @@
 "use client";
-import { useEffect } from "react";
+import { Navbar } from "@/components/Navbar";
+import PoweredBy from "@/components/PoweredBy";
+import ErrorComponent from "@/components/FirstPage/Error";
+import { VenueProvider } from "@/components/VenueProvider";
+import { usePublicMenu, usePublicVenue } from "@/lib/hooks/usePublicMenu";
+import LoadingSection from "./LoadingSection";
 import type { MenuCategory } from "@/lib/utils/menuTypes";
 import { BasketProvider } from "@/components/BasketProvider";
 import { Banner } from "@/components/Banner";
@@ -9,7 +14,6 @@ import { Main } from "@/components/Main";
 import dynamic from "next/dynamic";
 import CustomerReview from "@/components/CustomerReview";
 import { ScrollToTopButton } from "@/core/ScrollToTopButton";
-import { useVenue } from "@/components/VenueProvider";
 import { motion, useReducedMotion, type MotionProps } from "framer-motion";
 import MenuState from "./MenuState";
 import { BasketBar } from "./BasketBar";
@@ -26,25 +30,30 @@ const reveal: MotionProps = {
     transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
 };
 
-export function MenuPage({ menu }: { menu: MenuCategory[] | null }) {
-    const user = useVenue();
+export function MenuPage({ menuType }: { menuType: 1 | 2 }) {
+    const { data: venue, error: venueError } = usePublicVenue();
+    const { data: menu, error, mutate, isValidating } = usePublicMenu(menuType);
+
+    if (!venue) return venueError ? <ErrorComponent /> : <LoadingSection />;
+
+    return (
+        <VenueProvider venue={venue}>
+            <Navbar />
+            {menu?.length ? (
+                <MenuContent menu={menu} venueId={venue.id} />
+            ) : isValidating || (!menu && !error) ? (
+                <LoadingSection />
+            ) : (
+                <MenuState kind={error ? "error" : "empty"} retry={() => void mutate()} />
+            )}
+            <PoweredBy />
+        </VenueProvider>
+    );
+}
+
+function MenuContent({ menu, venueId }: { menu: MenuCategory[]; venueId: number }) {
     const locale = useLocale();
     const entrance = useReducedMotion() ? {} : reveal;
-
-    useEffect(() => {
-        const url = new URL(window.location.href);
-        if (url.searchParams.get("retryMenu") !== "1") return;
-        url.searchParams.delete("retryMenu");
-        window.history.replaceState(window.history.state, "", url.href);
-    }, []);
-
-    if (menu === null || !user) {
-        return <MenuState kind="error" />;
-    }
-
-    if (menu.length === 0) {
-        return <MenuState kind="empty" />;
-    }
 
     const categories = menu.map(({ id, name, name_fa }) => ({
         id: `category-${id}`,
@@ -52,7 +61,7 @@ export function MenuPage({ menu }: { menu: MenuCategory[] | null }) {
     }));
 
     return (
-        <BasketProvider key={user.id} venueId={user.id}>
+        <BasketProvider key={venueId} venueId={venueId}>
             <motion.div {...entrance}>
                 <Banner menu={menu} />
             </motion.div>

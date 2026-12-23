@@ -9,13 +9,10 @@ for (const locale of ["en", "fa"] as const) {
         test("retry, local filters and keyboard reset preserve the venue summary", async ({ page }) => {
             const { DashboardReviews: reviews, Overview: overview } = locale === "fa" ? fa : en;
             await page.route((url) => url.hostname !== "localhost", (route) => route.abort());
-            const login = await page.request.post("/api/auth/login", {
-                data: { username: "demo", password: "goodpass" },
-            });
-            expect(login.ok()).toBeTruthy();
+            await page.addInitScript(() => sessionStorage.setItem("_token", "TEST_TOKEN"));
 
             const requests: (string | null)[] = [];
-            await page.route("**/api/proxy/ratings**", (route) => {
+            await page.route("**/api/ratings**", (route) => {
                 requests.push(new URL(route.request().url()).searchParams.get("username"));
                 if (requests.length === 1) return route.fulfill({ status: 503, json: {} });
                 const data = [

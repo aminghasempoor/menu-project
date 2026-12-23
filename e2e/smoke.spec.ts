@@ -8,17 +8,23 @@ test.beforeEach(async ({ page }) => {
     );
 });
 
-test("home shows the venue loaded on the server", async ({ page }) => {
+test("home loads the venue directly in the browser", async ({ page }) => {
+    const venue = page.waitForResponse("http://localhost:4010/api/home/menu_types?username=localhost");
     await page.goto("/fa");
+    expect((await (await venue).json()).data.username).toBe("demo");
     await expect(page.getByText("02112345678")).toBeVisible();
     await expect(page.getByRole("link", { name: "منو کافه" })).toBeVisible();
 });
 
-test("cafe menu renders categories and items", async ({ page }) => {
-    await page.goto("/fa/caffe-menu");
-    await expect(page.getByRole("heading", { name: "قهوه" })).toBeVisible();
-    await expect(page.getByText("اسپرسو تست")).toBeVisible();
-});
+for (const [path, type] of [["caffe-menu", 1], ["restaurant-menu", 2]] as const) {
+    test(`${path} loads menu items directly in the browser`, async ({ page }) => {
+        const items = page.waitForResponse(`http://localhost:4010/api/home/menu_items?username=localhost&menu_type=${type}`);
+        await page.goto(`/fa/${path}`);
+        expect((await (await items).json()).data[0].foods[0].id).toBe(1);
+        await expect(page.getByRole("heading", { name: "قهوه" })).toBeVisible();
+        await expect(page.getByText("اسپرسو تست")).toBeVisible();
+    });
+}
 
 test("dashboard redirects to login without a session", async ({ page }) => {
     await page.goto("/fa/dashboard");
@@ -37,16 +43,17 @@ test("bad password stays on login", async ({ page }) => {
     await expect(page).toHaveURL(/\/fa\/login$/);
 });
 
-test("login sets an httpOnly cookie and opens the dashboard", async ({ page, context }) => {
+test("login calls Laravel directly and opens the dashboard", async ({ page }) => {
     await page.goto("/fa/login");
     await page.locator("input:not([type=password]):not([type=checkbox])").fill("demo");
     await page.locator("input[type=password]").fill("goodpass");
     await page.getByRole("button", { name: "ورود" }).click();
     await expect(page).toHaveURL(/\/fa\/dashboard/);
 
-    const [cookie] = (await context.cookies()).filter((c) => c.name === "_token");
-    expect(cookie.httpOnly).toBe(true);
-    expect(await page.evaluate(() => document.cookie)).not.toContain("_token");
+    expect(await page.evaluate(() => sessionStorage.getItem("_token"))).toBe("TEST_TOKEN");
+    const profile = page.waitForRequest("http://localhost:4010/api/profile/info");
+    await page.reload();
+    expect((await profile).headers().authorization).toBe("Bearer TEST_TOKEN");
 });
 
 test("basket controls stay separate from details and survive a menu and language change", async ({ page }) => {
@@ -113,7 +120,10 @@ test("basket bar shows the saved total and restores focus on close", async ({ pa
     await page.keyboard.press("Escape");
     await expect(bar).toBeFocused();
 
+    // The drawer and dialog both use aria-haspopup="dialog". Wait for React to swap triggers.
+    const drawerTrigger = await bar.elementHandle();
     await page.setViewportSize({ width: 1440, height: 900 });
+    await drawerTrigger.waitForElementState("hidden");
     await expect(page.locator("button[aria-haspopup=dialog]").filter({ hasText: /View basket/ })).toBeVisible();
     await bar.press("Enter");
     await expect(dialog).toBeVisible();

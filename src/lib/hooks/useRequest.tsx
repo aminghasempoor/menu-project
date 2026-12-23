@@ -56,7 +56,9 @@ const useRequest = (initOptions: RequestOptions = {}) => {
         // merged per call so options from one request never leak into the next
         let _options: RequestOptions = { ...defaultOptions, ...initOptions, ...options };
 
-        if (_options.auth) {
+        const base = process.env.NEXT_PUBLIC_API_URL;
+        if (_options.auth && base && url.startsWith(base + "/")) {
+            const token = sessionStorage.getItem("_token");
             const isFormData = _options.data instanceof FormData;
             _options = {
                 ..._options,
@@ -64,15 +66,12 @@ const useRequest = (initOptions: RequestOptions = {}) => {
                     ...(_options.requestOptions || {}),
                     headers: {
                         ...(_options.requestOptions?.headers || {}),
+                        ...(token ? { Authorization: `Bearer ${token}` } : {}),
                         ...(isFormData ? {} : { "Content-Type": "application/json" }), // فقط اگه FormData نیست
                     },
                 },
             };
         }
-
-        // authenticated calls go through the Next proxy, which adds the token from the httpOnly cookie
-        const base = process.env.NEXT_PUBLIC_API_URL;
-        if (_options.auth && base && url.startsWith(base)) url = "/api/proxy" + url.slice(base.length);
 
         const showFailed = (_options.notification ?? true) && (_options.failed?.notification?.show ?? true);
 

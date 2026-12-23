@@ -6,18 +6,12 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/routing";
 
-export default function MenuState({ kind }: { kind: "empty" | "error" }) {
+export default function MenuState({ kind, retry }: { kind: "empty" | "error"; retry: () => void }) {
     const t = useTranslations("MenuState");
     const reduce = useReducedMotion();
     const failed = kind === "error";
     const Icon = failed ? TriangleAlert : Utensils;
     const action = "h-12 rounded-full px-6 text-base font-semibold focus-visible:ring-2 motion-reduce:transition-none";
-
-    function retry() {
-        const url = new URL(window.location.href);
-        url.searchParams.set("retryMenu", "1");
-        window.location.replace(url.href);
-    }
 
     return (
         <motion.section

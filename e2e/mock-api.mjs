@@ -37,6 +37,10 @@ const menu = [
 import http from "node:http";
 
 http.createServer((req, res) => {
+    res.setHeader("Access-Control-Allow-Origin", "http://localhost:3111");
+    res.setHeader("Access-Control-Allow-Headers", "authorization, content-type");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE");
+    if (req.method === "OPTIONS") return res.writeHead(204).end();
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {

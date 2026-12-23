@@ -12,10 +12,10 @@ for (const locale of ["en", "fa"] as const) {
         let deleted = false;
 
         await page.route((url) => url.hostname !== "localhost", (route) => route.abort());
-        await page.route("**/api/proxy/users**", (route) => {
+        await page.route("**/api/users**", (route) => {
             const request = route.request();
             const path = new URL(request.url()).pathname;
-            if (request.method() === "GET" && path === "/api/proxy/users") {
+            if (request.method() === "GET" && path === "/api/users") {
                 reads++;
                 return route.fulfill({ json: { data: deleted ? [admin] : [admin, manager] } });
             }
@@ -24,16 +24,13 @@ for (const locale of ["en", "fa"] as const) {
             deleted = true;
             return route.fulfill({ status: 204 });
         });
-        const login = await page.request.post("/api/auth/login", {
-            data: { username: "demo", password: "goodpass" },
-        });
-        expect(login.ok()).toBeTruthy();
+        await page.addInitScript(() => sessionStorage.setItem("_token", "TEST_TOKEN"));
         await page.goto(`/${locale}/dashboard/user-management`);
 
         const row = (name: string) => page.getByRole("group", { name, exact: true });
         const trigger = row(manager.username).getByRole("button", { name: t.delete });
         const dialog = page.getByRole("dialog", { name: t.delete });
-        const confirm = dialog.getByRole("button", { name: t.delete, exact: true });
+        const confirm = dialog.getByRole("button").filter({ hasText: t.delete });
         await expect(row(admin.username)).toBeVisible();
         await expect(row(admin.username).getByRole("button", { name: t.delete })).toHaveCount(0);
 
@@ -54,6 +51,6 @@ for (const locale of ["en", "fa"] as const) {
         await expect(row(admin.username)).toBeVisible();
         await expect(page.locator("#users-title")).toBeFocused();
         expect(reads).toBe(2);
-        expect(requests).toEqual(["DELETE /api/proxy/users/37", "DELETE /api/proxy/users/37"]);
+        expect(requests).toEqual(["DELETE /api/users/37", "DELETE /api/users/37"]);
     });
 }

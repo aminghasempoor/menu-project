@@ -37,7 +37,13 @@ export function LoginForm() {
     async function onSubmit(values: LoginFormType) {
         setErrorMessage("");
         try {
-            await axios.post(GET_LOGIN_ROUTE, { username: values.user_name, password: values.password });
+            const { data } = await axios.post(GET_LOGIN_ROUTE, { username: values.user_name, password: values.password });
+            const token = data?.data?.token;
+            if (typeof token !== "string" || !token) {
+                setErrorMessage(t("LoginPage.sessionError"));
+                return;
+            }
+            sessionStorage.setItem("_token", token);
             await getUser();
             if (!useUserStore.getState().isAuth) setErrorMessage(t("LoginPage.sessionError"));
         } catch (error) {

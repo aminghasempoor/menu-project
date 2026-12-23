@@ -5,21 +5,18 @@ test.use({ reducedMotion: "reduce", viewport: { width: 320, height: 568 } });
 
 test("category edits stay in the selected menu and survive a failed save", async ({ page }) => {
     await page.route((url) => url.hostname !== "localhost", (route) => route.abort());
-    const login = await page.request.post("/api/auth/login", {
-        data: { username: "demo", password: "goodpass" },
-    });
-    expect(login.ok()).toBeTruthy();
+    await page.addInitScript(() => sessionStorage.setItem("_token", "TEST_TOKEN"));
 
     const category = { id: 7, name: "Hot drinks", name_fa: "نوشیدنی گرم", menu_type: "1" };
     let details = 0;
     const writes: unknown[] = [];
-    await page.route("**/api/proxy/categories**", async (route) => {
+    await page.route("**/api/categories**", async (route) => {
         const request = route.request();
         const url = new URL(request.url());
-        if (url.pathname === "/api/proxy/categories" && request.method() === "GET") {
+        if (url.pathname === "/api/categories" && request.method() === "GET") {
             return route.fulfill({ json: { data: url.searchParams.get("menu_type") === "1" ? [category] : [] } });
         }
-        if (url.pathname !== "/api/proxy/categories/7") return route.abort();
+        if (url.pathname !== "/api/categories/7") return route.abort();
         if (request.method() === "GET") {
             const data = ++details === 1 ? { ...category, menu_type: "2" } : category;
             return route.fulfill({ json: { data } });
@@ -43,7 +40,7 @@ test("category edits stay in the selected menu and survive a failed save", async
 
     const persian = dialog.getByLabel(Categories.persianName);
     const english = dialog.getByLabel(Categories.englishName);
-    const save = dialog.getByRole("button", { name: Categories.save });
+    const save = dialog.getByRole("button").filter({ hasText: Categories.save });
     await expect(english).toHaveValue("Hot drinks");
     await persian.fill("   ");
     await save.click();

@@ -60,7 +60,7 @@ export function Navbar() {
                             className="inline-flex min-h-9 min-w-9 items-center justify-center gap-1 rounded-full bg-primary px-2.5 text-sm font-bold text-primary-foreground shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:transition-[filter,transform] hover:brightness-110 active:scale-[0.97] motion-reduce:transition-none sm:px-4"
                         >
                             <ArrowLeftRight aria-hidden className="size-4 shrink-0 rtl:rotate-180" />
-                            <span className="">{switchLabel}</span>
+                            <span className="text-xs md:text-sm">{switchLabel}</span>
                         </Link>
                         <span aria-hidden className="mx-0.5 h-5 w-px bg-border" />
                     </>

@@ -17,18 +17,18 @@ Digital menu SaaS for cafés/restaurants (Persian-first, RTL). Each venue gets a
 
 ## Routes (`src/app/[locale]/`)
 
-- `/` — **FirstPage**: derives venue username from `window.location.hostname.split(".")[0]`, calls `GET /home/menu_types?username=`, stores venue in `useUser` (persisted in localStorage as `user-storage`), shows cafe/restaurant chooser.
-- `/caffe-menu`, `/restaurant-menu` — public menu: Banner (category chips) → `Main` sections per category (cards, recommended items, dialog on desktop / drawer on mobile) → CustomerReview → map. Data from `GET /home/menu_items?username=&menu_type=1`.
+- `/` — **FirstPage**: derives venue username from `window.location.hostname.split(".")[0]`, calls `GET /home/menu_types?username=`, shares the result through `VenueProvider`, shows cafe/restaurant chooser.
+- `/caffe-menu`, `/restaurant-menu` — public menu: Banner (category chips) → `Main` sections per category (cards, recommended items, dialog on desktop / drawer on mobile) → CustomerReview → map. The browser requests `/home/menu_types` and `/home/menu_items` in parallel via `usePublicMenu.ts`. Both use the hostname’s first label as `username`, with `menu_type=1` for café items and `menu_type=2` for restaurant items.
 - `/login` — wrapped by `WithoutAuthMiddleware`.
 - `/dashboard/*` (admin panel, `WithAuthMiddleware`): main stats/charts, `items`, `categories`, `user-management`, `customer-review`, `settings`.
 
 ## Architecture notes
 
 - **Two separate user stores** (confusing names):
-  - `lib/utils/useUser.ts` → the *venue* shown to customers (public side).
-  - `lib/utils/userStore.ts` → the *logged-in admin* + JWT (`localStorage["_token"]`), `initialize()` run by `InitUser` in the root layout.
+  - `components/VenueProvider.tsx` → the venue shown to customers.
+  - `lib/utils/userStore.ts` → the *logged-in admin* + JWT (`sessionStorage["_token"]`), `initialize()` run by `InitUser` in the root layout.
 - **`useRequest`** (`lib/hooks/useRequest.tsx`): axios wrapper that adds Bearer token, shows pending/error/success toasts (`ToastStore` + `core/components/notifications`), clears token on 401. Returns a promise that **never rejects** (errors are swallowed → callers' `catch` never runs).
-- API URLs are all in `lib/utils/apiRoutes.ts`, built from `NEXT_PUBLIC_API_URL`.
+- API URLs are in `lib/utils/apiRoutes.ts`, built from `NEXT_PUBLIC_API_URL`. Login, profile, dashboard and logout requests go directly from the browser to Laravel. Laravel must allow the frontend origin, Authorization and Content-Type headers, and the required methods via CORS. Use HTTPS for the API when serving the frontend over HTTPS.
 - Create/Edit forms are duplicated per viewport: `Dialog*` vs `Drawer*` variants for items, categories, reviews, recommended items.
 - Edit flows use extra zustand stores (`useEditItemStore`, `useEditCategoryStore`) + `useGetEdit*` hooks.
 - `middleware.ts` is only the next-intl locale middleware (`localeDetection: false`); **auth is entirely client-side**.
@@ -39,7 +39,7 @@ Digital menu SaaS for cafés/restaurants (Persian-first, RTL). Each venue gets a
 **Correctness / robustness**
 1. `userStore.ts` reads `localStorage` at module scope (`token: localStorage.getItem(...)`) and `useCategories`/`useFoods` call it during render → SSR-unsafe; works only by luck of client-only paths. Use zustand `persist` or read in an effect.
 2. `useRequest` swallows errors (promise only resolves) and mutates a shared `_options` closure across calls (`_options = {..._options, ...options}`) → per-call options leak into later calls. Callers then do `res.data` on `undefined` on failure.
-3. Auth token in `localStorage` (XSS-readable); guards are client-only, so dashboard HTML/JS is served to anyone. Prefer httpOnly cookie + middleware check.
+3. Auth token in `sessionStorage` (XSS-readable); guards are client-only, so dashboard HTML/JS is served to anyone. Prefer httpOnly cookie + middleware check.
 4. Login `password` zod: `.min(6).max(10)` — odd cap, weakens passwords.
 5. Venue resolved from `hostname.split(".")[0]` → breaks on `localhost`, `www.`, and custom domains.
 6. `useGetCoffee` hard-codes `menu_type=1`; `useMenuStore` file is named `"useMenuStore .ts"` (trailing space in filename!) and imported with the space.
