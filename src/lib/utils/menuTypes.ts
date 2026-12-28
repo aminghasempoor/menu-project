@@ -6,6 +6,7 @@ export type Food = {
     ingredients: string;
     description: string;
     is_recommended: boolean;
+    is_available: boolean;
     category_id: number;
     category_name_fa: string | null;
     user_id: number;

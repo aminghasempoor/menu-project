@@ -27,7 +27,7 @@ export function DrawerContentComponent({
     const t = useTranslations("Items");
     const badge = useTranslations("RecommendedItem");
     const [failedPicture, setFailedPicture] = useState<string | null>(null);
-    const Card = recommended ? RecommendedItem : CardContentComponent;
+    const Card = recommended && food.is_available !== false ? RecommendedItem : CardContentComponent;
 
     return (
         <Drawer shouldScaleBackground={false}>
@@ -36,7 +36,7 @@ export function DrawerContentComponent({
             </DrawerTrigger>
             <DrawerContent className="mx-auto max-h-[92dvh] w-full max-w-lg overflow-hidden rounded-t-3xl bg-card text-card-foreground">
                 <div className="flex shrink-0 items-center justify-between gap-3 px-5 py-2">
-                    {recommended && (
+                    {recommended && food.is_available !== false && (
                         <span className="flex items-center gap-2 text-sm font-bold text-primary">
                             <Star aria-hidden size={16} fill="currentColor" />
                             {badge("name")}
@@ -81,7 +81,7 @@ export function DrawerContentComponent({
                     </div>
                 </div>
                 <div className="shrink-0 border-t border-border px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-start flex flex-wrap items-center justify-between gap-3">
-                    <p className="min-w-0 text-2xl font-bold tabular-nums text-primary [overflow-wrap:anywhere]">
+                    <p className={`min-w-0 text-2xl font-bold tabular-nums [overflow-wrap:anywhere] ${food.is_available === false ? "text-muted-foreground" : "text-primary"}`}>
                         <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
                     </p>
                     <div data-vaul-no-drag="" className="flex w-[120px] shrink-0 justify-end">

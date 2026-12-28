@@ -18,7 +18,7 @@ export type FoodDetailsProps = {
 export function CardItems(props: FoodDetailsProps) {
     const isDesktop = useMediaQuery("(min-width: 768px)");
     return (
-        <div className="relative h-full">
+        <div className={`relative h-full ${props.food.is_available === false ? "grayscale [&>button]:opacity-70" : ""}`}>
             {isDesktop ? <DialogContentComponent {...props} /> : <DrawerContentComponent {...props} />}
             <div
                 className={

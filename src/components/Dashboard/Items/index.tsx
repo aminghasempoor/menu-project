@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import useFoods from "@/lib/hooks/useFoods";
 import { AddItem } from "./Create/AddItem";
 import { ItemContent } from "./ItemContent";
+import { AvailabilitySwitch } from "./AvailabilitySwitch";
 import { useEditItemStore } from "@/lib/utils/useEditItemStore";
 import { CatalogSkeleton } from "../DashboardSkeletons";
 import { EditController } from "./EditController";
@@ -94,8 +95,11 @@ export function ItemsComponent() {
                     </p>
                     <ul className="divide-y rounded-3xl border bg-card text-card-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:[animation-duration:300ms]">
                         {matches.map((food) => (
-                            <li key={food.id} className="p-1">
-                                <ItemContent food={food} />
+                            <li key={food.id} className="flex items-center gap-1 p-1 sm:gap-3">
+                                <div className="min-w-0 flex-1">
+                                    <ItemContent food={food} />
+                                </div>
+                                <AvailabilitySwitch food={food} mutateFoods={mutateFoods} />
                             </li>
                         ))}
                     </ul>

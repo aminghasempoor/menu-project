@@ -23,12 +23,15 @@ import {
 } from "@/components/ui/drawer";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { basketTotals } from "@/lib/utils/basket";
+import type { MenuCategory } from "@/lib/utils/menuTypes";
 
-export function BasketBar() {
+export function BasketBar({ menu }: { menu: MenuCategory[] }) {
     const items = useBasket((state) => state.items);
     const clear = useBasket((state) => state.clear);
     const t = useTranslations("Basket");
     const unit = useTranslations("Items")("unit");
+    const labels = useTranslations("Items");
+    const soldOut = new Set(menu.flatMap((category) => category.foods.filter((food) => food.is_available === false).map((food) => food.id)));
     const format = useFormatter();
     const locale = useLocale();
     const desktop = useMediaQuery("(min-width: 768px)");
@@ -100,13 +103,16 @@ export function BasketBar() {
                             >
                                 <div className="min-w-0">
                                     <bdi>{title}</bdi>
+                                    {soldOut.has(item.id) && (
+                                        <span className="block text-xs font-semibold text-muted-foreground">{labels("soldOut")}</span>
+                                    )}
                                     <bdi className="mt-1 block text-sm font-normal text-muted-foreground">
                                         {format.number(Number(item.price) * item.quantity)} {unit}
                                     </bdi>
                                 </div>
                                 <div data-vaul-no-drag="" className="shrink-0">
                                     <BasketControls
-                                        food={item}
+                                        food={{ ...item, is_available: !soldOut.has(item.id) }}
                                         title={title}
                                         onRemove={() => {
                                             emptied.current = items.length === 1;

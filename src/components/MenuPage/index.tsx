@@ -81,7 +81,7 @@ function MenuContent({ menu, venueId }: { menu: MenuCategory[]; venueId: number 
                 </section>
             ))}
 
-            <BasketBar />
+            <BasketBar menu={menu} />
 
             <motion.div {...entrance}>
                 <div className="page-gutter flex flex-col gap-3 py-6 sm:flex-row sm:items-center">

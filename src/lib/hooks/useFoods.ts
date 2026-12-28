@@ -10,6 +10,7 @@ export interface Food {
     name?: string | null;
     username?: string;
     is_recommended?: boolean;
+    is_available: boolean;
     image: string;
     name_fa: string;
     id: number;

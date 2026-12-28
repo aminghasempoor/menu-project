@@ -9,7 +9,7 @@ import ToastStore from "@/lib/utils/ToastStore";
 
 export interface RequestOptions {
     auth?: boolean;
-    data?: Record<string, string> | FormData;
+    data?: Record<string, string | boolean> | FormData;
     requestOptions?: {
         headers?: Record<string, string>;
     };

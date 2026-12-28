@@ -50,6 +50,7 @@ export function Banner({ menu }: { menu: MenuCategory[] }) {
     const t = useTranslations("Banner");
     const photos = menu
         .flatMap((category) => category.foods)
+        .filter((food) => food.is_available !== false)
         .filter(
             (food) =>
                 /\.(jpe?g|png|webp)(?:[?#]|$)/i.test(food.image?.trim()) ||

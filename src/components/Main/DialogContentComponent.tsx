@@ -28,7 +28,7 @@ export function DialogContentComponent({
     const badge = useTranslations("RecommendedItem");
     const [failedPicture, setFailedPicture] = useState<string | null>(null);
     const showPhoto = picture && picture !== failedPicture;
-    const Card = recommended ? RecommendedItem : CardContentComponent;
+    const Card = recommended && food.is_available !== false ? RecommendedItem : CardContentComponent;
 
     return (
         <Dialog>
@@ -56,7 +56,7 @@ export function DialogContentComponent({
                     </div>
                 )}
                 <div className="max-h-[85dvh] overflow-y-auto overscroll-contain px-8 pb-9 pt-20 text-start [overflow-wrap:anywhere]">
-                    {recommended && (
+                    {recommended && food.is_available !== false && (
                         <p className="mb-4 flex items-center gap-2 text-sm font-bold text-primary">
                             <Star aria-hidden size={16} fill="currentColor" />
                             {badge("name")}
@@ -79,7 +79,7 @@ export function DialogContentComponent({
                         </div>
                     )}
                     <div className="mt-8 border-t border-border pt-5 flex flex-wrap items-center justify-between gap-3">
-                        <p className="min-w-0 text-2xl font-bold tabular-nums text-primary [overflow-wrap:anywhere]">
+                        <p className={`min-w-0 text-2xl font-bold tabular-nums [overflow-wrap:anywhere] ${food.is_available === false ? "text-muted-foreground" : "text-primary"}`}>
                             <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
                         </p>
                         <div className="flex w-[120px] shrink-0 justify-end">
