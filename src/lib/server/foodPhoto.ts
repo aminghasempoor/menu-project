@@ -1,4 +1,4 @@
-const origin = "http://37.152.179.23:8000/storage/food/";
+const origin = "http://api.addresscafe.ir/storage/food/";
 const photoPath = /^\d+\/[a-zA-Z0-9_-]+\.(?:jpe?g|png|webp|heic)$/i;
 
 export function menuPhotoSrc(src: string) {

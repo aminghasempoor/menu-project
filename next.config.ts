@@ -22,6 +22,10 @@ const nextConfig = {
             },
             {
                 protocol: "http",
+                hostname: "api.addresscafe.ir",
+            },
+            {
+                protocol: "http",
                 hostname: "37.152.179.23",
             },
         ],

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { menuPhotoSrc } from "../src/lib/server/foodPhoto";
 import { GET } from "../src/app/api/food-photo/[owner]/[file]/route";
 
-const url = "http://37.152.179.23:8000/storage/food/2/dish-1.webp";
+const url = "http://api.addresscafe.ir/storage/food/2/dish-1.webp";
 
 test("only known public food photos use the local optimizer source", async () => {
     expect(menuPhotoSrc(url)).toBe("/api/food-photo/2/dish-1.webp");
