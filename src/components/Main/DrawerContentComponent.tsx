@@ -81,7 +81,9 @@ export function DrawerContentComponent({
                     </div>
                 </div>
                 <div className="shrink-0 border-t border-border px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-start flex flex-wrap items-center justify-between gap-3">
-                    <p className={`min-w-0 text-2xl font-bold tabular-nums [overflow-wrap:anywhere] ${food.is_available === false ? "text-muted-foreground" : "text-primary"}`}>
+                    <p
+                        className={`min-w-0 text-2xl font-bold tabular-nums [overflow-wrap:anywhere] ${food.is_available === false ? "text-muted-foreground" : "text-primary"}`}
+                    >
                         <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
                     </p>
                     <div data-vaul-no-drag="" className="flex w-[120px] shrink-0 justify-end">

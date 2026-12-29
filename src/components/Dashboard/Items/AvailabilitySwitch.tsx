@@ -31,15 +31,11 @@ export function AvailabilitySwitch({ food, mutateFoods }: Props) {
                 data: { is_available: checked },
             });
             await mutateFoods(
-                (foods) => foods?.map((item) =>
-                    item.id === food.id ? { ...item, is_available: checked } : item
-                ),
+                (foods) => foods?.map((item) => (item.id === food.id ? { ...item, is_available: checked } : item)),
                 { revalidate: false }
             );
         } catch (cause) {
-            const message = isAxiosError(cause)
-                ? cause.response?.data?.errors?.is_available?.[0]
-                : undefined;
+            const message = isAxiosError(cause) ? cause.response?.data?.errors?.is_available?.[0] : undefined;
             setError(typeof message === "string" ? message : t("availabilityError"));
         } finally {
             setPending(false);
@@ -57,12 +53,18 @@ export function AvailabilitySwitch({ food, mutateFoods }: Props) {
                     onCheckedChange={update}
                     className="data-[state=checked]:bg-emerald-600 data-[state=unchecked]:bg-muted-foreground"
                 />
-                <span className={`flex items-center gap-1 text-xs font-semibold ${available ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}`}>
+                <span
+                    className={`flex items-center gap-1 text-xs font-semibold ${available ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}`}
+                >
                     {pending && <LoaderCircle aria-hidden className="size-3 motion-safe:animate-spin" />}
                     {t(available ? "available" : "soldOut")}
                 </span>
             </label>
-            {error && <span role="alert" className="text-center text-xs text-destructive">{error}</span>}
+            {error && (
+                <span role="alert" className="text-center text-xs text-destructive">
+                    {error}
+                </span>
+            )}
         </div>
     );
 }

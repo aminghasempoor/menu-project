@@ -79,7 +79,9 @@ export function DialogContentComponent({
                         </div>
                     )}
                     <div className="mt-8 border-t border-border pt-5 flex flex-wrap items-center justify-between gap-3">
-                        <p className={`min-w-0 text-2xl font-bold tabular-nums [overflow-wrap:anywhere] ${food.is_available === false ? "text-muted-foreground" : "text-primary"}`}>
+                        <p
+                            className={`min-w-0 text-2xl font-bold tabular-nums [overflow-wrap:anywhere] ${food.is_available === false ? "text-muted-foreground" : "text-primary"}`}
+                        >
                             <bdi>{price}</bdi> <span className="text-base font-normal">{t("unit")}</span>
                         </p>
                         <div className="flex w-[120px] shrink-0 justify-end">
