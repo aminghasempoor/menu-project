@@ -1,21 +1,36 @@
+@import "leaflet/dist/leaflet.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --radius: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+    .page-gutter {
+        padding-inline: clamp(1.25rem, 5vw, 5rem);
+    }
+
+    .venue-title,
+    .section-title {
+        @apply font-doran font-bold;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+    }
 }
