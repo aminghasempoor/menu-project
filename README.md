@@ -14,8 +14,9 @@
 ## ⚙️ نصب و راه‌اندازی
 
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+git clone https://github.com/aminghasempoor/menu-project.git
+cd menu-project
+cp .env.local.example .env.local   # آدرس API لاراول را تنظیم کنید
 pnpm install
 pnpm dev
 

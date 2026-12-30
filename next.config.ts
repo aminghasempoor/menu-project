@@ -4,6 +4,13 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+    // Only the Docker image needs standalone; pm2 runs `next start`.
+    output: process.env.DOCKER_BUILD ? "standalone" : undefined,
+    logging: {
+        fetches: {
+            fullUrl: true,
+        },
+    },
     images: {
         remotePatterns: [
             {
@@ -13,6 +20,10 @@ const nextConfig = {
             {
                 protocol: "http",
                 hostname: "addresscafe.ir",
+            },
+            {
+                protocol: "http",
+                hostname: "api.addresscafe.ir",
             },
             {
                 protocol: "http",

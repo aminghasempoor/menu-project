@@ -1,6 +1,6 @@
 "use client";
+import { useMenuType } from "@/lib/hooks/useMenuType";
 import React from "react";
-import { useMediaQuery } from "@/hooks/use-media-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { addItemSchema } from "@/lib/utils/schemas";
@@ -10,21 +10,17 @@ import { CREATE_ITEM } from "@/lib/utils/apiRoutes";
 import useRequest from "@/lib/hooks/useRequest";
 import dynamic from "next/dynamic";
 import { useEditItemStore } from "@/lib/utils/useEditItemStore";
+import { showItemErrors } from "../itemErrors";
 import useFoods from "@/lib/hooks/useFoods";
 
-const DialogContentController = dynamic(() => import("./DialogContentController"), {
-    ssr: false,
-});
+const ItemPanel = dynamic(() => import("../ItemPanel"), { ssr: false });
 
-const DrawerContentController = dynamic(() => import("./DrawerContentController"), {
-    ssr: false,
-});
 export type AddItemFormValues = z.infer<ReturnType<typeof addItemSchema>>;
 
 export function AddItem() {
     const t = useTranslations("Items");
-    const requestServer = useRequest({ notification: true, auth: true });
-    const isDesktop = useMediaQuery("(min-width: 768px)");
+    const menuType = useMenuType();
+    const requestServer = useRequest({ notification: false, auth: true });
     const setLoadingData = useEditItemStore((state) => state.setLoadingData);
     const schema = addItemSchema(t);
     type AddItemFormValues = z.infer<typeof schema>;
@@ -34,6 +30,7 @@ export function AddItem() {
         resolver: zodResolver(schema),
         mode: "all",
         defaultValues: {
+            name: "",
             name_fa: "",
             price: "",
             ingredients: "",
@@ -41,14 +38,14 @@ export function AddItem() {
             is_recommended: false,
             image: undefined,
             category_id: "",
-            menu_type: localStorage.getItem("menu_type"),
+            menu_type: menuType,
         },
     });
 
     async function onSubmit(values: AddItemFormValues) {
         setLoadingData(true);
         const formData = new FormData();
-        Object.entries(values).forEach(([key, value]) => {
+        Object.entries({ ...values, menu_type: menuType }).forEach(([key, value]) => {
             if (value instanceof File) {
                 formData.append(key, value);
             } else if (typeof value === "boolean") {
@@ -58,24 +55,18 @@ export function AddItem() {
             }
         });
         try {
-            const response = (await requestServer(CREATE_ITEM, "post", {
+            await requestServer(CREATE_ITEM, "post", {
                 data: formData,
-                success: {
-                    notification: { show: true },
-                },
-            })) as { data: { data: { token: string } } };
-            console.log(response);
-            mutateFoods();
+            });
+            void mutateFoods();
+            return true;
         } catch (error) {
-            console.log(error);
+            showItemErrors(error, form.setError, t("saveError"));
+            return false;
         } finally {
             setLoadingData(false);
         }
     }
 
-    if (isDesktop) {
-        return <DialogContentController form={form} onSubmit={onSubmit} />;
-    }
-
-    return <DrawerContentController form={form} onSubmit={onSubmit} />;
+    return <ItemPanel form={form} onSubmit={onSubmit} />;
 }

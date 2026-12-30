@@ -1,36 +1,45 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import useSWR from "swr";
 import useRequest from "@/lib/hooks/useRequest";
 import { GET_USERS } from "@/lib/utils/apiRoutes";
+import useUserStore from "@/lib/utils/userStore";
 
 export type User = {
     username: string;
+    id: number;
     email: string | null;
     phone_number: string | null;
     role: string | null;
+    lat: string;
+    lng: string;
+    address: string;
+    telephone: string;
+    icon?: string;
+    name_fa: string;
 };
 
-export const useUserManagement = () => {
-    const requestServer = useRequest({ auth: true, notification: true });
-    const [data, setData] = useState<User[] | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<Error | null>(null);
+export function useUserManagement() {
+    const { username, role } = useUserStore((state) => state.user);
+    const request = useRequest({ auth: true, notification: false });
+    const key = role === "admin" && username ? ["dashboard-users", username] : null;
 
-    useEffect(() => {
-        const fetchUsers = async () => {
-            try {
-                setLoading(true);
-                const response = (await requestServer(GET_USERS)) as { data: { data: User[] } };
-                setData(response.data.data);
-            } catch (err) {
-                setError(err as Error);
-            } finally {
-                setLoading(false);
+    return useSWR<User[]>(
+        key,
+        async () => {
+            const response = await request(GET_USERS);
+            const users = response.data?.data;
+            if (
+                !Array.isArray(users) ||
+                users.some((user) => !Number.isInteger(user?.id) || typeof user.username !== "string")
+            ) {
+                throw new Error("Invalid users response");
             }
-        };
-
-        fetchUsers();
-    }, []);
-
-    return { data, loading, error };
-};
+            return users;
+        },
+        {
+            revalidateOnFocus: false,
+            shouldRetryOnError: false,
+        }
+    );
+}

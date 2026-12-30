@@ -1,6 +1,6 @@
 "use client";
+import { useMenuType } from "@/lib/hooks/useMenuType";
 import React from "react";
-import { useMediaQuery } from "@/hooks/use-media-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { addItemSchema } from "@/lib/utils/schemas";
@@ -10,36 +10,33 @@ import { GET_EDIT_ITEM } from "@/lib/utils/apiRoutes";
 import useRequest from "@/lib/hooks/useRequest";
 import dynamic from "next/dynamic";
 import { useEditItemStore } from "@/lib/utils/useEditItemStore";
+import { showItemErrors } from "../itemErrors";
 import useFoods from "@/lib/hooks/useFoods";
 
-const DialogContentController = dynamic(() => import("./DialogContentController"), {
-    ssr: false,
-});
+const ItemPanel = dynamic(() => import("../ItemPanel"), { ssr: false });
 
-const DrawerContentController = dynamic(() => import("./DrawerContentController"), {
-    ssr: false,
-});
 export type EditItemFormValues = z.infer<ReturnType<typeof addItemSchema>>;
 
 export interface EditItemProps {
     id?: number;
+    name?: string | null;
     name_fa: string;
     price: string;
     ingredients: string;
-    description: string;
-    menu_type: string;
+    description: string | null;
+    menu_type: string | number;
     is_recommended: boolean;
-    image: string | File;
-    category_id: string;
+    image: string | null;
+    category_id: string | number;
 }
 
 export function EditItem({ data }: { data: EditItemProps }) {
     const t = useTranslations("Items");
-    const requestServer = useRequest({ notification: true, auth: true });
+    const menuType = useMenuType();
+    const requestServer = useRequest({ notification: false, auth: true });
     const editID = useEditItemStore((state) => state.id);
-    const isDesktop = useMediaQuery("(min-width: 768px)");
     const setLoadingData = useEditItemStore((state) => state.setLoadingData);
-    const schema = addItemSchema(t);
+    const schema = addItemSchema(t, true);
     type EditItemFormValues = z.infer<typeof schema>;
     const { mutateFoods } = useFoods();
 
@@ -47,14 +44,15 @@ export function EditItem({ data }: { data: EditItemProps }) {
         resolver: zodResolver(schema),
         mode: "onBlur",
         defaultValues: {
+            name: data.name ?? "",
             name_fa: data.name_fa || "",
             price: data.price || "",
             ingredients: data.ingredients || "",
             description: data.description || "",
             is_recommended: data.is_recommended || false,
             image: data.image || undefined,
-            menu_type: localStorage.getItem("menu_type"),
-            category_id: String(data.category_id) || "",
+            menu_type: String(data.menu_type ?? menuType),
+            category_id: String(data.category_id ?? ""),
         },
     });
 
@@ -64,7 +62,7 @@ export function EditItem({ data }: { data: EditItemProps }) {
 
         Object.entries(values).forEach(([key, value]) => {
             if (key === "image") {
-                if (value instanceof File && value.name !== data.image) {
+                if (value instanceof File) {
                     formData.append("image", value);
                 }
             } else if (typeof value === "boolean") {
@@ -75,24 +73,18 @@ export function EditItem({ data }: { data: EditItemProps }) {
         });
 
         try {
-            const response = await requestServer(`${GET_EDIT_ITEM}/${editID}`, "post", {
+            await requestServer(`${GET_EDIT_ITEM}/${editID}`, "post", {
                 data: formData,
-                success: {
-                    notification: { show: true },
-                },
             });
-            console.log(response);
-            mutateFoods();
+            void mutateFoods();
+            return true;
         } catch (error) {
-            console.log(error);
+            showItemErrors(error, form.setError, t("saveError"));
+            return false;
         } finally {
             setLoadingData(false);
         }
     }
 
-    if (isDesktop) {
-        return <DialogContentController form={form} onSubmit={onSubmit} />;
-    }
-
-    return <DrawerContentController form={form} onSubmit={onSubmit} />;
+    return <ItemPanel isEdit form={form} onSubmit={onSubmit} />;
 }

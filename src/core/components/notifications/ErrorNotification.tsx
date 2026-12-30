@@ -1,6 +1,6 @@
 "use client";
 import { toast } from "@/hooks/use-toast";
-import { Check } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import React from "react";
 type ToastType = "pending" | "error" | "warning" | "success";
 
@@ -16,12 +16,12 @@ const ErrorNotification = (
         description: (
             <div className="flex flex-col items-start justify-start text-red-600">
                 <div className="flex items-center">
-                    <Check />
+                    <CircleAlert aria-hidden className="shrink-0" />
                     <div>
-                        <h1 className="text-xl">
+                        <span className="text-xl">
                             {t("Notifications.error")} : {status}
-                        </h1>
-                        <h6 className={"pr-2"}>{message}</h6>
+                        </span>
+                        <p>{message}</p>
                     </div>
                 </div>
             </div>

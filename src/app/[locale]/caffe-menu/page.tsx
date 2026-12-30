@@ -1,9 +1,5 @@
-import { CaffeMenuPage } from "@/components/CaffeMenuPage";
+import { MenuPage } from "@/components/MenuPage";
 
-export default function CaffeHome() {
-    return (
-        <>
-            <CaffeMenuPage />
-        </>
-    );
+export default function Page() {
+    return <MenuPage menuType={1} />;
 }

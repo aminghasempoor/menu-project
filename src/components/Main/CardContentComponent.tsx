@@ -1,8 +1,6 @@
-import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
-import React from "react";
+import MenuPhoto from "@/components/MenuPhoto";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 
 export function CardContentComponent({
     title,
@@ -16,41 +14,31 @@ export function CardContentComponent({
     price: string;
 }) {
     const t = useTranslations("Items");
+    const [failedPicture, setFailedPicture] = useState<string | null>(null);
 
     return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            whileHover={{ scale: 1.03 }}
-            className="cursor-pointer"
-        >
-            <Card className="transition-none">
-                <CardContent className="p-0 h-[120px] flex flex-row items-stretch gap-x-2">
-                    <div className="w-1/2 relative aspect-[5/1.5]">
-                        <Image
-                            loading="lazy"
-                            fill
-                            className="object-cover rounded-lg w-48 h-48"
-                            src={picture}
-                            alt="picture"
-                        />
-                    </div>
-                    <div className="w-1/2 px-1 flex flex-col justify-between">
-                        <div>
-                            <h4 className="text-start px-1 text-sm sm:text-md lg:text-xl font-bold lg:font-semibold tracking-tight pt-2 truncate">
-                                {title}
-                            </h4>
-                            <p className="font-pinar px-1 truncate text-start text-xs sm:text-sm leading-6 mt-2 line-clamp-2">
-                                {description}
-                            </p>
-                        </div>
-                        <h3 className="text-sm sm:text-md sm:font-semibold text-left mt-2 pb-2 px-2">
-                            {price} {t("unit")}
-                        </h3>
-                    </div>
-                </CardContent>
-            </Card>
-        </motion.div>
+        <span className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card text-start text-card-foreground">
+            {picture && picture !== failedPicture && (
+                <span className="relative block aspect-[16/10] w-full overflow-hidden bg-muted">
+                    <MenuPhoto
+                        zoom
+                        src={picture}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                        onError={() => setFailedPicture(picture)}
+                    />
+                </span>
+            )}
+            <span className="flex flex-1 flex-col gap-2 p-5 [overflow-wrap:anywhere]">
+                <bdi className="line-clamp-2 text-2xl font-bold leading-snug">{title}</bdi>
+                {description && (
+                    <bdi className="line-clamp-2 font-pinar text-sm leading-6 text-muted-foreground">{description}</bdi>
+                )}
+                <span className="mt-auto flex min-h-14 items-center pe-32 pt-3">
+                    <span className="text-lg font-bold tabular-nums text-primary">
+                        <bdi>{price}</bdi> <span className="text-sm font-normal">{t("unit")}</span>
+                    </span>
+                </span>
+            </span>
+        </span>
     );
 }

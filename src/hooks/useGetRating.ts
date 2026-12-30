@@ -2,12 +2,12 @@ import useSWR from "swr";
 import { useCustomerReview } from "@/lib/utils/useCustomerReview";
 import React from "react";
 import { GET_RATING } from "@/lib/utils/apiRoutes";
-import { useUser } from "@/lib/utils/useUser";
+import { useVenue } from "@/components/VenueProvider";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export const useCustomerReviewData = () => {
-    const user = useUser((state) => state.user);
+    const user = useVenue();
     const { setRatings, setLoadingData, setError } = useCustomerReview();
 
     const { data, isLoading, mutate, error } = useSWR(`${GET_RATING}${user?.username}`, fetcher, {
@@ -28,7 +28,7 @@ export const useCustomerReviewData = () => {
 
     React.useEffect(() => {
         setLoadingData(isLoading);
-    }, [isLoading]);
+    }, [isLoading, setLoadingData]);
 
     return {
         data,

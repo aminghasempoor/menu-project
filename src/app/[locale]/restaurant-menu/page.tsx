@@ -1,9 +1,5 @@
-import { RestaurantMenuPage } from "@/components/RestaurantMenuPage";
+import { MenuPage } from "@/components/MenuPage";
 
-export default function RestaurantHome() {
-    return (
-        <>
-            <RestaurantMenuPage />
-        </>
-    );
+export default function Page() {
+    return <MenuPage menuType={2} />;
 }

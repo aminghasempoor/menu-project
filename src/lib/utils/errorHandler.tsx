@@ -15,7 +15,7 @@ type TranslationFunction = (key: string) => string;
 
 type DismissToastFunction = (toast_types: ToastType[]) => void;
 type PushToastFunction = (type: ToastType, message: string) => void;
-type ClearTokenFunction = () => void;
+type ClearSessionFunction = () => void;
 
 export const errorSetting = (
     dismissToastList: DismissToastFunction,
@@ -41,7 +41,7 @@ export const errorResponse = (
     pushToastList: PushToastFunction,
     dismissToastList: DismissToastFunction,
     response: ApiResponse,
-    clearToken: ClearTokenFunction,
+    clearSession: ClearSessionFunction,
     t: TranslationFunction,
     notification: boolean
 ): void => {
@@ -52,7 +52,7 @@ export const errorResponse = (
     if (isServerError(response.status)) {
         errorServer(pushToastList, response, t, notification);
     } else if (isClientError(response.status)) {
-        errorClient(pushToastList, response, clearToken, t, notification);
+        errorClient(pushToastList, response, clearSession, t, notification);
     }
 };
 
@@ -68,16 +68,17 @@ const errorServer = (
 const errorClient = (
     pushToastList: PushToastFunction,
     response: ApiResponse,
-    clearToken: ClearTokenFunction,
+    clearSession: ClearSessionFunction,
     t: TranslationFunction,
     notification: boolean
 ): void => {
     switch (response.status) {
         case 401:
-            clearToken();
+            clearSession();
             if (notification) Notifications(pushToastList, "error", t, response.status);
             break;
         case 422:
+            if (!notification) break;
             if (response.data?.message) {
                 Notifications(pushToastList, "error", t, response.status, response.data.message as string);
                 break;

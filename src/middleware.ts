@@ -9,6 +9,6 @@ export default createMiddleware({
 export const config = {
     matcher: [
         // بررسی همه‌ی مسیرها به جز:
-        "/((?!_next|favicon.ico|telescope).*)",
+        "/((?!api|_next|favicon.ico|telescope|.*\\..*).*)",
     ],
 };

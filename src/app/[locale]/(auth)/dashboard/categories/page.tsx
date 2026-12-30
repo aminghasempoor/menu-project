@@ -1,14 +1,11 @@
-import React from "react";
+import { getTranslations } from "next-intl/server";
 import { CategoryComponent } from "@/components/Dashboard/Categories";
-import { AddCategory } from "@/components/Dashboard/Categories/Create/AddCategory";
-export const metadata = {
-    title: "دسته بندی ها",
-};
+
+export async function generateMetadata() {
+    const t = await getTranslations("Categories");
+    return { title: t("title") };
+}
+
 export default function Dashboard() {
-    return (
-        <>
-            <CategoryComponent />
-            <AddCategory />
-        </>
-    );
+    return <CategoryComponent />;
 }

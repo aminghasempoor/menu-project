@@ -1,8 +1,8 @@
 "use client";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter, usePathname } from "@/i18n/routing";
 import React, { useEffect } from "react";
 import useUserStore from "@/lib/utils/userStore";
-import SvgAuth from "@/core/components/svgs/SvgAuth";
+import PageStatus from "@/core/PageStatus";
 import { useTranslations } from "next-intl";
 
 function WithAuthMiddleware({ children }: { children: React.ReactNode }) {
@@ -20,13 +20,7 @@ function WithAuthMiddleware({ children }: { children: React.ReactNode }) {
             router.replace("/login");
         }
     }, [isAuth, initAuthState, pathName, router]);
-    if (!initAuthState || !isAuth)
-        return (
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center space-y-4">
-                <SvgAuth width={200} height={200} />
-                <p className="text-lg text-foreground capitalize">{t("title")}</p>
-            </div>
-        );
+    if (!initAuthState || !isAuth) return <PageStatus label={t("title")} />;
 
     return <>{children}</>;
 }

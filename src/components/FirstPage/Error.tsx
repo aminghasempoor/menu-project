@@ -1,53 +1,38 @@
+"use client";
+
 import Image from "next/image";
-import backGround from "../../../public/random.jpg";
-import { motion } from "framer-motion";
-import { AlertTriangle } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
+import backGround from "/public/random.jpg";
 
-const ErrorComponent = () => {
+export default function ErrorComponent() {
     const t = useTranslations("FirstPage");
+    const reduce = useReducedMotion();
+
     return (
-        <>
-            <div className="relative w-full h-screen overflow-hidden z-50">
-                {/* Background Image */}
-                <Image
-                    className="absolute top-0 left-0 w-full h-full object-cover z-0"
-                    src={backGround}
-                    alt="background"
-                    priority
-                    fill
-                />
-                {/* Dark Overlay */}
-                <div className="absolute inset-0 bg-black/60 z-10" />
-
-                <motion.div
-                    className="relative z-20 flex flex-col items-center justify-center h-full text-red-500 text-center space-y-4"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
+        <div className="page-gutter relative isolate flex min-h-svh items-center justify-center bg-[#171311] py-12 text-center text-[#fff6e6]">
+            <Image src={backGround} alt="" fill priority sizes="100vw" className="object-cover -z-20" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#171311] via-black/75 to-black/60" />
+            <motion.div
+                className="max-w-lg"
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduce ? 0 : 0.3, ease: "easeOut" }}
+            >
+                <div role="alert">
+                    <h1 className="section-title">{t("venue_error")}</h1>
+                    <p className="mt-3 text-base leading-7 text-white/90">{t("venue_hint")}</p>
+                </div>
+                <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#fff6e6] px-6 font-bold text-[#171311] hover:bg-[#efbf80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition-colors"
                 >
-                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2 }}>
-                        <AlertTriangle size={48} />
-                    </motion.div>
-                    <motion.p
-                        className="text-xl font-semibold"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.4 }}
-                    >
-                        {t("error")}
-                    </motion.p>
-
-                    <motion.button
-                        onClick={() => window.location.reload()}
-                        className="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition"
-                        whileHover={{ scale: 1.05 }}
-                    >
-                        {t("retry")}
-                    </motion.button>
-                </motion.div>
-            </div>
-        </>
+                    <RefreshCw aria-hidden size={18} />
+                    {t("retry")}
+                </button>
+            </motion.div>
+        </div>
     );
-};
-export default ErrorComponent;
+}

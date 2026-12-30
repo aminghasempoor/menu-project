@@ -7,10 +7,12 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Earth } from "lucide-react";
 import Cookies from "js-cookie";
 
 const LanguageSwitcher = () => {
+    const t = useTranslations("MenuControls");
     const router = useRouter();
     const pathname = usePathname();
     const locales = ["en", "fa"];
@@ -31,15 +33,15 @@ const LanguageSwitcher = () => {
     };
 
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger className="flex gap-x-1 items-center cursor-pointer">
-                <p className="p-0 text-sm sm:text-md">{currentLocale === "en" ? "En" : "فارسی"}</p>
-                <Earth className="w-4 h-4 sm:w-5 sm:h-5" />
+        <DropdownMenu dir={currentLocale === "fa" ? "rtl" : "ltr"}>
+            <DropdownMenuTrigger className="flex min-h-7 min-w-7 items-center justify-center gap-1 rounded-full text-sm hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span className="sr-only">{t("language")} </span>
+                <Earth aria-hidden className="size-4 sm:size-5" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-32">
+            <DropdownMenuContent className="w-32 rounded-2xl motion-reduce:!animate-none">
                 {locales.map((locale) => (
                     <DropdownMenuItem
-                        className="text-center cursor-pointer"
+                        className="min-h-11 cursor-pointer rounded-xl"
                         key={locale}
                         onClick={() => changeLanguage(locale)}
                     >

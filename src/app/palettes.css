@@ -1,0 +1,229 @@
+/* Recompute aliases on each preview as well as the document so a swatch
+   never inherits resolved colors from the active palette. */
+:root,
+[data-palette] {
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --ring: var(--primary);
+    --sidebar: var(--card);
+    --sidebar-background: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --chart-1: var(--primary);
+    --chart-2: 166 55% 29%;
+    --chart-3: 34 84% 34%;
+    --chart-4: 268 40% 43%;
+    --chart-5: 342 55% 41%;
+    --primary-foreground: 38 100% 95%;
+    --destructive: 3 65% 36%;
+    --destructive-foreground: 0 0% 100%;
+}
+
+.dark,
+.dark [data-palette] {
+    --chart-2: 166 50% 64%;
+    --chart-3: 34 86% 67%;
+    --chart-4: 268 64% 76%;
+    --chart-5: 342 73% 74%;
+    --primary-foreground: 18 28% 12%;
+    --destructive: 5 88% 75%;
+    --destructive-foreground: 18 28% 12%;
+}
+
+:root,
+[data-palette] {
+    --background: 42 56% 92%;
+    --foreground: 18 28% 12%;
+    --card: 40 100% 97%;
+    --primary: 12 55% 30%;
+    --secondary: 36 42% 85%;
+    --muted: 38 34% 87%;
+    --muted-foreground: 20 15% 36%;
+    --accent: 34 78% 79%;
+    --border: 32 25% 77%;
+    --input: 25 17% 45%;
+}
+
+.dark,
+.dark [data-palette] {
+    --background: 20 15% 8%;
+    --foreground: 38 100% 95%;
+    --card: 20 16% 13%;
+    --primary: 34 78% 72%;
+    --secondary: 20 18% 21%;
+    --muted: 20 12% 18%;
+    --muted-foreground: 32 24% 74%;
+    --accent: 18 36% 26%;
+    --border: 22 14% 28%;
+    --input: 26 15% 56%;
+}
+
+[data-palette="midnight"] {
+    --background: 225 55% 97%;
+    --foreground: 224 48% 15%;
+    --card: 220 80% 99%;
+    --primary: 222 75% 35%;
+    --secondary: 222 49% 91%;
+    --muted: 224 36% 93%;
+    --muted-foreground: 222 20% 35%;
+    --accent: 217 86% 88%;
+    --border: 221 28% 80%;
+    --input: 221 22% 44%;
+}
+
+.dark[data-palette="midnight"],
+.dark [data-palette="midnight"] {
+    --background: 225 50% 8%;
+    --foreground: 221 63% 94%;
+    --card: 221 46% 13%;
+    --primary: 221 100% 76%;
+    --secondary: 221 44% 20%;
+    --muted: 222 35% 17%;
+    --muted-foreground: 221 30% 73%;
+    --accent: 223 51% 25%;
+    --border: 223 30% 30%;
+    --input: 223 22% 58%;
+}
+
+[data-palette="sage"] {
+    --background: 45 24% 96%;
+    --foreground: 153 24% 12%;
+    --card: 48 36% 99%;
+    --primary: 145 31% 26%;
+    --secondary: 130 17% 88%;
+    --muted: 100 14% 91%;
+    --muted-foreground: 142 10% 32%;
+    --accent: 133 30% 82%;
+    --border: 130 10% 77%;
+    --input: 145 10% 42%;
+}
+
+.dark[data-palette="sage"],
+.dark [data-palette="sage"] {
+    --background: 140 9% 7%;
+    --foreground: 120 17% 95%;
+    --card: 135 11% 12%;
+    --primary: 139 28% 70%;
+    --secondary: 140 12% 19%;
+    --muted: 140 10% 16%;
+    --muted-foreground: 138 13% 72%;
+    --accent: 145 22% 23%;
+    --border: 143 10% 29%;
+    --input: 145 11% 55%;
+}
+
+[data-palette="terracotta"] {
+    --background: 44 42% 96%;
+    --foreground: 36 21% 17%;
+    --card: 42 69% 99%;
+    --primary: 15 65% 32%;
+    --secondary: 38 42% 89%;
+    --muted: 42 32% 92%;
+    --muted-foreground: 28 14% 34%;
+    --accent: 22 74% 85%;
+    --border: 36 27% 79%;
+    --input: 26 18% 44%;
+}
+
+.dark[data-palette="terracotta"],
+.dark [data-palette="terracotta"] {
+    --background: 30 7% 10%;
+    --foreground: 42 31% 91%;
+    --card: 36 7% 15%;
+    --primary: 15 84% 74%;
+    --secondary: 32 10% 21%;
+    --muted: 36 8% 19%;
+    --muted-foreground: 38 16% 73%;
+    --accent: 14 32% 24%;
+    --border: 30 9% 30%;
+    --input: 25 15% 58%;
+}
+
+[data-palette="asphalt"] {
+    --background: 210 18% 96%;
+    --foreground: 212 33% 11%;
+    --card: 210 25% 99%;
+    --primary: 184 78% 21%;
+    --secondary: 207 16% 88%;
+    --muted: 210 18% 92%;
+    --muted-foreground: 211 14% 33%;
+    --accent: 43 95% 81%;
+    --border: 210 14% 78%;
+    --input: 210 14% 43%;
+}
+
+.dark[data-palette="asphalt"],
+.dark [data-palette="asphalt"] {
+    --background: 210 20% 6%;
+    --foreground: 210 21% 93%;
+    --card: 210 19% 10%;
+    --primary: 177 53% 63%;
+    --secondary: 210 20% 18%;
+    --muted: 210 16% 15%;
+    --muted-foreground: 211 16% 71%;
+    --accent: 184 35% 20%;
+    --border: 210 13% 29%;
+    --input: 210 15% 56%;
+}
+
+[data-palette="dusk"] {
+    --background: 246 51% 97%;
+    --foreground: 245 39% 13%;
+    --card: 255 100% 99%;
+    --primary: 247 59% 42%;
+    --secondary: 251 55% 91%;
+    --muted: 245 40% 93%;
+    --muted-foreground: 247 16% 36%;
+    --accent: 332 73% 89%;
+    --border: 248 31% 81%;
+    --input: 245 17% 45%;
+}
+
+.dark[data-palette="dusk"],
+.dark [data-palette="dusk"] {
+    --background: 249 41% 7%;
+    --foreground: 249 80% 96%;
+    --card: 248 38% 12%;
+    --primary: 249 100% 80%;
+    --secondary: 248 35% 20%;
+    --muted: 249 31% 17%;
+    --muted-foreground: 247 29% 75%;
+    --accent: 285 34% 23%;
+    --border: 252 25% 32%;
+    --input: 245 25% 59%;
+}
+
+[data-palette="ocean"] {
+    --background: 206 46% 96%;
+    --foreground: 209 58% 11%;
+    --card: 204 80% 99%;
+    --primary: 205 90% 28%;
+    --secondary: 204 41% 89%;
+    --muted: 204 35% 92%;
+    --muted-foreground: 210 21% 34%;
+    --accent: 36 80% 84%;
+    --border: 205 32% 78%;
+    --input: 205 25% 42%;
+}
+
+.dark[data-palette="ocean"],
+.dark [data-palette="ocean"] {
+    --background: 210 53% 6%;
+    --foreground: 210 59% 93%;
+    --card: 210 46% 10%;
+    --primary: 204 100% 70%;
+    --secondary: 208 45% 18%;
+    --muted: 208 38% 15%;
+    --muted-foreground: 210 26% 72%;
+    --accent: 205 48% 22%;
+    --border: 208 30% 29%;
+    --input: 207 24% 55%;
+}

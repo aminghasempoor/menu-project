@@ -8,9 +8,15 @@ export interface ReportEntry {
     sum: number;
 }
 
+export interface FoodView {
+    id: number;
+    name: string;
+    sum: number;
+}
+
 interface ApiResponse {
     data: {
-        data: { site_view: ReportEntry[] };
+        data: { site_view: ReportEntry[]; food_views?: FoodView[] };
     };
 }
 
@@ -18,6 +24,7 @@ const useReports = () => {
     const requestServer = useRequest({ notification: false, auth: true });
 
     const [reports, setReports] = useState<ReportEntry[]>([]);
+    const [foodViews, setFoodViews] = useState<FoodView[]>([]);
     const [loadingReports, setLoadingReports] = useState<boolean>(true);
     const [errorReports, setErrorReports] = useState<boolean>(false);
 
@@ -26,7 +33,10 @@ const useReports = () => {
         setErrorReports(false);
         try {
             const response = (await requestServer(GET_REPORTS)) as ApiResponse;
-            setReports(response.data.data.site_view);
+            const views = response.data.data?.site_view;
+            const foods = response.data.data?.food_views;
+            setReports(Array.isArray(views) ? views : []);
+            setFoodViews(Array.isArray(foods) ? foods : []);
         } catch (error) {
             console.error(error);
             setErrorReports(true);
@@ -42,6 +52,7 @@ const useReports = () => {
 
     return {
         reports,
+        foodViews,
         loadingReports,
         errorReports,
         refetchReports: fetchReports,

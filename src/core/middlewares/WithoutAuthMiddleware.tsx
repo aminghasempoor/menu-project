@@ -1,33 +1,46 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import React, { useEffect } from "react";
 import useUserStore from "@/lib/utils/userStore";
-import SvgAuth from "@/core/components/svgs/SvgAuth";
+import PageStatus from "@/core/PageStatus";
+import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 
-function WithoutAuthMiddleware({ children }: { children: React.ReactNode }) {
-    const t = useTranslations("NotAuthMiddleware");
-    const router = useRouter();
-
-    const isAuth = useUserStore((state) => state.isAuth);
-    const initAuthState = useUserStore((state) => state.initAuthState);
-    useEffect(() => {
-        if (!initAuthState) return;
-
-        if (isAuth) {
-            router.replace("/dashboard");
-        }
-    }, [isAuth, initAuthState, router]);
-    if (!initAuthState) return null;
-    if (isAuth)
-        return (
-            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center space-y-4">
-                <SvgAuth width={200} height={200} />
-                <p className="text-lg text-foreground capitalize">{t("title")}</p>
-            </div>
-        );
-
-    return <>{children}</>;
+export function LoginStatus({ redirecting = false }: { redirecting?: boolean }) {
+    const t = useTranslations("LoginPage");
+    return <PageStatus label={t(redirecting ? "redirecting" : "checking")} />;
 }
 
-export default WithoutAuthMiddleware;
+export default function WithoutAuthMiddleware({ children }: { children: React.ReactNode }) {
+    const t = useTranslations("LoginPage");
+    const router = useRouter();
+    const { isAuth, initAuthState, errorState, getUser } = useUserStore();
+    const [retrying, setRetrying] = React.useState(false);
+
+    useEffect(() => {
+        if (initAuthState && isAuth) router.replace("/dashboard");
+    }, [isAuth, initAuthState, router]);
+
+    if (!initAuthState || isAuth || retrying) return <LoginStatus redirecting={isAuth} />;
+    if (errorState) {
+        return (
+            <div className="flex min-h-svh flex-col items-center justify-center gap-5 bg-background px-6 text-center">
+                <p role="alert">{t("sessionError")}</p>
+                <Button
+                    className="min-h-11 rounded-xl motion-reduce:transition-none"
+                    onClick={async () => {
+                        setRetrying(true);
+                        try {
+                            await getUser();
+                        } finally {
+                            setRetrying(false);
+                        }
+                    }}
+                >
+                    {t("retry")}
+                </Button>
+            </div>
+        );
+    }
+    return <>{children}</>;
+}
