@@ -4,7 +4,8 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
-    // output: "standalone",
+    // Only the Docker image needs standalone; pm2 runs `next start`.
+    output: process.env.DOCKER_BUILD ? "standalone" : undefined,
     logging: {
         fetches: {
             fullUrl: true,
